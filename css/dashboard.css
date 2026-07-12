@@ -1,0 +1,140 @@
+/* dashboard.css - Specific styles for the Dashboard layout */
+
+.dashboard-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.dashboard-card {
+    background-color: var(--surface);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.dashboard-card h3 {
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    color: var(--text-primary);
+}
+
+/* Custom Chart CSS Placeholder */
+.chart-placeholder {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    background-color: var(--background);
+    border-radius: var(--radius-md);
+    padding: 1rem;
+    min-height: 250px;
+    border: 1px dashed var(--border);
+}
+
+.bar-chart {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+    height: 200px;
+    width: 100%;
+    margin-bottom: 1rem;
+}
+
+.bar-group {
+    display: flex;
+    gap: 0.25rem;
+    align-items: flex-end;
+    height: 100%;
+    width: 12%;
+}
+
+.bar {
+    width: 100%;
+    border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+    transition: height 0.3s ease, background-color 0.3s ease;
+}
+
+.bar.rev {
+    background-color: var(--secondary);
+}
+
+.bar.exp {
+    background-color: #EF4444; /* red for expenses */
+}
+
+.bar:hover {
+    filter: brightness(1.1);
+}
+
+.chart-labels {
+    display: flex;
+    justify-content: space-around;
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+/* Activity List */
+.activity-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.activity-list li {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+}
+
+.activity-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+}
+
+.activity-icon.info {
+    background-color: var(--status-trip-bg);
+    color: var(--status-trip-text);
+}
+
+.activity-icon.warning {
+    background-color: var(--status-shop-bg);
+    color: var(--status-shop-text);
+}
+
+.activity-icon.success {
+    background-color: var(--status-available-bg);
+    color: var(--status-available-text);
+}
+
+.activity-details p {
+    font-size: 0.875rem;
+    color: var(--text-primary);
+    margin-bottom: 0.25rem;
+    line-height: 1.4;
+}
+
+.activity-details span {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+/* Mobile Responsiveness for Dashboard */
+@media (max-width: 992px) {
+    .dashboard-layout {
+        grid-template-columns: 1fr;
+    }
+}

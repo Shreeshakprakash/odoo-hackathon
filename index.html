@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | TransitOps</title>
+    <link rel="stylesheet" href="css/vehicle-reg.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">T</div>
+            <div class="sidebar-title">TransitOps</div>
+        </div>
+        <nav class="nav-links">
+            <a href="index.html" class="nav-link active">
+                <i class="ph ph-squares-four"></i> Dashboard
+            </a>
+            <a href="vehicle-reg.html" class="nav-link">
+                <i class="ph ph-truck"></i> Vehicle Registry
+            </a>
+            <a href="driver-mgn.html" class="nav-link">
+                <i class="ph ph-steering-wheel"></i> Drivers
+            </a>
+            <a href="trip-mng.html" class="nav-link">
+                <i class="ph ph-map-pin-line"></i> Trips & Dispatch
+            </a>
+            <a href="maintenance.html" class="nav-link">
+                <i class="ph ph-wrench"></i> Maintenance
+            </a>
+            <a href="expense-mgn.html" class="nav-link">
+                <i class="ph ph-receipt"></i> Expenses & Fuel
+            </a>
+            <a href="report-analy.html" class="nav-link">
+                <i class="ph ph-chart-bar"></i> Reports
+            </a>
+            <div style="flex-grow: 1;"></div>
+            <a href="login.html" class="nav-link" style="color: #EF4444; margin-top: 2rem;">
+                <i class="ph ph-sign-out"></i> Sign Out
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Navigation -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <button id="mobileMenuBtn" class="btn-icon mobile-menu-btn">
+                    <i class="ph ph-list" style="font-size: 1.5rem;"></i>
+                </button>
+                <div class="search-box">
+                    <i class="ph ph-magnifying-glass"></i>
+                    <input type="text" id="searchInput" placeholder="Search operations...">
+                </div>
+            </div>
+            <div class="user-profile">
+                <button id="themeToggleBtn" class="btn-icon theme-toggle" title="Toggle Dark Mode">
+                    <i class="ph ph-moon" style="font-size: 1.25rem;"></i>
+                </button>
+                <div class="user-info">
+                    <div class="name">Sarah Jenkins</div>
+                    <div class="role">Fleet Manager</div>
+                </div>
+                <div class="user-avatar">SJ</div>
+            </div>
+        </header>
+
+        <!-- Dashboard Body -->
+        <div class="dashboard-container">
+            <div class="page-header">
+                <div class="page-title">
+                    <h1>Dashboard Overview</h1>
+                    <p>Monitor your fleet's real-time performance and key metrics.</p>
+                </div>
+                <button class="btn-primary">
+                    <i class="ph ph-download-simple"></i> Export Report
+                </button>
+            </div>
+
+            <!-- Metrics Grid -->
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-title">Active Trips</div>
+                    <div class="metric-value">14</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-title">Total Revenue (This Month)</div>
+                    <div class="metric-value" style="color: var(--secondary);">$45,200</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-title">Fuel & Expenses</div>
+                    <div class="metric-value" style="color: #EF4444;">$8,450</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-title">Fleet Efficiency</div>
+                    <div class="metric-value" style="color: var(--primary);">87%</div>
+                </div>
+            </div>
+
+            <!-- Dashboard Layout (Charts & Activity) -->
+            <div class="dashboard-layout">
+                <div class="dashboard-card chart-section">
+                    <h3>Revenue vs Expenses</h3>
+                    <div class="chart-placeholder">
+                        <div class="bar-chart">
+                            <div class="bar-group">
+                                <div class="bar rev" style="height: 40%;" title="Revenue"></div>
+                                <div class="bar exp" style="height: 20%;" title="Expenses"></div>
+                            </div>
+                            <div class="bar-group">
+                                <div class="bar rev" style="height: 60%;"></div>
+                                <div class="bar exp" style="height: 30%;"></div>
+                            </div>
+                            <div class="bar-group">
+                                <div class="bar rev" style="height: 50%;"></div>
+                                <div class="bar exp" style="height: 25%;"></div>
+                            </div>
+                            <div class="bar-group">
+                                <div class="bar rev" style="height: 80%;"></div>
+                                <div class="bar exp" style="height: 40%;"></div>
+                            </div>
+                            <div class="bar-group">
+                                <div class="bar rev" style="height: 70%;"></div>
+                                <div class="bar exp" style="height: 35%;"></div>
+                            </div>
+                            <div class="bar-group">
+                                <div class="bar rev" style="height: 90%;"></div>
+                                <div class="bar exp" style="height: 45%;"></div>
+                            </div>
+                        </div>
+                        <div class="chart-labels">
+                            <span>Mon</span>
+                            <span>Tue</span>
+                            <span>Wed</span>
+                            <span>Thu</span>
+                            <span>Fri</span>
+                            <span>Sat</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-card activity-section">
+                    <h3>Recent Activities</h3>
+                    <ul class="activity-list">
+                        <li>
+                            <div class="activity-icon info"><i class="ph ph-truck"></i></div>
+                            <div class="activity-details">
+                                <p><strong>Truck XYZ-9012</strong> completed trip to Boston.</p>
+                                <span>10 mins ago</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="activity-icon warning"><i class="ph ph-warning-circle"></i></div>
+                            <div class="activity-details">
+                                <p><strong>Van ABC-1234</strong> reported engine warning.</p>
+                                <span>2 hours ago</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="activity-icon success"><i class="ph ph-check-circle"></i></div>
+                            <div class="activity-details">
+                                <p><strong>Maintenance</strong> completed for Fleet #42.</p>
+                                <span>5 hours ago</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="activity-icon info"><i class="ph ph-map-pin-line"></i></div>
+                            <div class="activity-details">
+                                <p><strong>New Trip</strong> assigned to Driver Mike.</p>
+                                <span>8 hours ago</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Simple script for sidebar and theme toggle on the dashboard
+        document.addEventListener('DOMContentLoaded', () => {
+            const themeToggleBtn = document.getElementById('themeToggleBtn');
+            const htmlElement = document.documentElement;
+            const themeIcon = themeToggleBtn.querySelector('i');
+
+            const currentTheme = localStorage.getItem('theme') || 'light';
+            if (currentTheme === 'dark') {
+                htmlElement.setAttribute('data-theme', 'dark');
+                themeIcon.classList.replace('ph-moon', 'ph-sun');
+            }
+
+            themeToggleBtn.addEventListener('click', () => {
+                if (htmlElement.getAttribute('data-theme') === 'dark') {
+                    htmlElement.removeAttribute('data-theme');
+                    localStorage.setItem('theme', 'light');
+                    themeIcon.classList.replace('ph-sun', 'ph-moon');
+                } else {
+                    htmlElement.setAttribute('data-theme', 'dark');
+                    localStorage.setItem('theme', 'dark');
+                    themeIcon.classList.replace('ph-moon', 'ph-sun');
+                }
+            });
+
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const sidebar = document.querySelector('.sidebar');
+
+            if (mobileMenuBtn) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    sidebar.classList.toggle('active');
+                });
+
+                document.addEventListener('click', (e) => {
+                    if (window.innerWidth <= 768 && !sidebar.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+                        sidebar.classList.remove('active');
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>
