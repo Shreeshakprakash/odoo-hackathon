@@ -248,6 +248,47 @@
         </div>
     </div>
 
+            <!-- Expenses & Fuel Modal -->
+            <div class="modal-overlay" id="expenseModal">
+                <div class="modal">
+                    <div class="modal-header">
+                        <h2>Fuel & Expenses — <span id="expenseVehicleId"></span></h2>
+                        <button class="modal-close" id="closeExpenseModalBtn">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Add Fuel Log</label>
+                                <input type="date" id="fuelDate">
+                                <input type="number" id="fuelLiters" placeholder="Liters" step="0.01">
+                                <input type="number" id="fuelCost" placeholder="Cost ($)" step="0.01">
+                                <button class="btn-primary" id="addFuelBtn">Add Fuel</button>
+                            </div>
+                            <div class="form-group">
+                                <label>Add Expense</label>
+                                <input type="date" id="expDate">
+                                <input type="text" id="expCategory" placeholder="Category (e.g., Toll, Maintenance)">
+                                <input type="number" id="expAmount" placeholder="Amount ($)" step="0.01">
+                                <button class="btn-primary" id="addExpenseBtn">Add Expense</button>
+                            </div>
+                            <div class="form-group full-width" style="margin-top:1rem;">
+                                <h3>Summary</h3>
+                                <div>Total Fuel Cost: $<span id="totalFuelCost">0.00</span></div>
+                                <div>Total Maintenance/Other: $<span id="totalOtherCost">0.00</span></div>
+                                <div><strong>Total Operational Cost:</strong> $<span id="totalOperational">0.00</span></div>
+                            </div>
+                            <div class="form-group full-width" style="margin-top:1rem;">
+                                <h3>Recent Entries</h3>
+                                <div id="entriesList"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn-secondary" id="closeExpenseFooterBtn">Close</button>
+                    </div>
+                </div>
+            </div>
+
     <script src="js/vehicle-reg.js"></script>
 </body>
 
