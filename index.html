@@ -99,7 +99,7 @@
 
         <!-- KPI CARDS -->
 
-        <div class="dashboard-metrics">
+        <div class="dashboard-metrics animate-container">
 
             <div class="dashboard-metric-card">
                 <div class="metric-icon purple">
@@ -158,7 +158,7 @@
 
         <!-- MAIN DASHBOARD -->
 
-        <div class="dashboard-main-grid">
+        <div class="dashboard-main-grid animate-container">
 
             <!-- CHART -->
 
@@ -270,7 +270,7 @@
 
                 <div class="card-heading">
                     <h3>Recent Activities</h3>
-                    <a href="#">View All</a>
+                    <a href="#" id="viewRecentActivitiesBtn">View All</a>
                 </div>
 
                 <div class="activity-item">
@@ -332,7 +332,7 @@
 
         <!-- BOTTOM CARDS -->
 
-        <div class="dashboard-bottom-grid">
+        <div class="dashboard-bottom-grid animate-container">
 
             <div class="dashboard-card">
 
@@ -380,7 +380,7 @@
 
                 <div class="card-heading">
                     <h3>Top Performing Vehicles</h3>
-                    <a href="#">View All</a>
+                    <a href="#" id="viewTopVehiclesBtn">View All</a>
                 </div>
 
                 <div class="vehicle-rank">
@@ -434,17 +434,17 @@
                     <div class="expense-list">
 
                         <p>
-                            <span>🟣 Fuel</span>
+                            <span>🟣 Fuel <span class="negative" style="margin-left: 0.5rem;">↓ 2%</span></span>
                             <strong>$3,570</strong>
                         </p>
 
                         <p>
-                            <span>🔵 Maintenance</span>
+                            <span>🔵 Maintenance <span class="positive" style="margin-left: 0.5rem;">↑ 5%</span></span>
                             <strong>$2,380</strong>
                         </p>
 
                         <p>
-                            <span>🟢 Repairs</span>
+                            <span>🟢 Repairs <span class="negative" style="margin-left: 0.5rem;">↓ 12%</span></span>
                             <strong>$1,690</strong>
                         </p>
 
@@ -459,11 +459,175 @@
 
             </div>
 
+            <div class="dashboard-card">
+                <div class="card-heading">
+                    <h3>Maintenance Alerts</h3>
+                    <a href="maintenance.html">View All</a>
+                </div>
+                
+                <div class="activity-item" style="padding-top: 1rem; border-bottom: none;">
+                    <div class="activity-icon orange">
+                        <i class="ph ph-warning"></i>
+                    </div>
+                    <div>
+                        <p><strong>Van ABC-1234</strong></p>
+                        <small>Oil Change Due (800 km)</small>
+                    </div>
+                    <button class="btn-secondary" style="font-size: 0.75rem; padding: 0.25rem 0.5rem;">Schedule</button>
+                </div>
+                
+                <div class="activity-item" style="border-bottom: none;">
+                    <div class="activity-icon red">
+                        <i class="ph ph-wrench"></i>
+                    </div>
+                    <div>
+                        <p><strong>Truck XYZ-9012</strong></p>
+                        <small>Brake Pad Replacement</small>
+                    </div>
+                    <button class="btn-secondary" style="font-size: 0.75rem; padding: 0.25rem 0.5rem;">Schedule</button>
+                </div>
+            </div>
+
+            <div class="dashboard-card">
+                <div class="card-heading">
+                    <h3>Driver Status</h3>
+                    <a href="driver-mgn.html">View All</a>
+                </div>
+                
+                <div class="fleet-status-grid" style="grid-template-columns: repeat(3, 1fr);">
+                    <div class="fleet-status available">
+                        <i class="ph ph-steering-wheel"></i>
+                        <strong>12</strong>
+                        <span>Active</span>
+                    </div>
+                    <div class="fleet-status shop">
+                        <i class="ph ph-coffee"></i>
+                        <strong>4</strong>
+                        <span>Resting</span>
+                    </div>
+                    <div class="fleet-status retired">
+                        <i class="ph ph-house"></i>
+                        <strong>2</strong>
+                        <span>Off-Duty</span>
+                    </div>
+                </div>
+            </div>
+
         </div>
 
     </div>
 
     </main>
+
+    <!-- Activity Drawer Overlay -->
+    <div id="activityDrawerOverlay" class="modal-overlay">
+        <div class="activity-drawer">
+            <div class="activity-drawer-header">
+                <h2>All Recent Activities</h2>
+                <button id="closeActivityDrawerBtn" class="modal-close">
+                    <i class="ph ph-x" style="font-size: 1.25rem;"></i>
+                </button>
+            </div>
+            <div class="activity-drawer-body">
+                <div class="activity-item" style="border-bottom: 1px solid var(--border); padding-bottom: 1rem; margin-bottom: 1rem;">
+                    <div class="activity-icon blue"><i class="ph ph-truck"></i></div>
+                    <div>
+                        <p><strong>Truck XYZ-9012</strong> completed trip to Boston.</p>
+                        <small>Trip #TRP-3487</small>
+                    </div>
+                    <span>10 mins ago</span>
+                </div>
+                <div class="activity-item" style="border-bottom: 1px solid var(--border); padding-bottom: 1rem; margin-bottom: 1rem;">
+                    <div class="activity-icon orange"><i class="ph ph-warning"></i></div>
+                    <div>
+                        <p><strong>Van ABC-1234</strong> reported engine warning.</p>
+                        <small>Maintenance required</small>
+                    </div>
+                    <span>2 hours ago</span>
+                </div>
+                <div class="activity-item" style="border-bottom: 1px solid var(--border); padding-bottom: 1rem; margin-bottom: 1rem;">
+                    <div class="activity-icon green"><i class="ph ph-check-circle"></i></div>
+                    <div>
+                        <p><strong>Maintenance</strong> completed for Fleet #42.</p>
+                        <small>Oil change & inspection</small>
+                    </div>
+                    <span>5 hours ago</span>
+                </div>
+                <div class="activity-item" style="border-bottom: 1px solid var(--border); padding-bottom: 1rem; margin-bottom: 1rem;">
+                    <div class="activity-icon purple"><i class="ph ph-map-pin"></i></div>
+                    <div>
+                        <p><strong>New Trip</strong> assigned to Driver Mike.</p>
+                        <small>Bangalore → Mangalore</small>
+                    </div>
+                    <span>8 hours ago</span>
+                </div>
+                <div class="activity-item" style="border-bottom: 1px solid var(--border); padding-bottom: 1rem; margin-bottom: 1rem;">
+                    <div class="activity-icon blue"><i class="ph ph-gas-pump"></i></div>
+                    <div>
+                        <p><strong>Fuel Logged</strong> for Truck LMN-5678.</p>
+                        <small>42 Liters ($150)</small>
+                    </div>
+                    <span>Yesterday</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Top Vehicles Drawer Overlay -->
+    <div id="topVehiclesDrawerOverlay" class="modal-overlay">
+        <div class="activity-drawer">
+            <div class="activity-drawer-header">
+                <h2>Top Performing Vehicles</h2>
+                <button id="closeTopVehiclesDrawerBtn" class="modal-close">
+                    <i class="ph ph-x" style="font-size: 1.25rem;"></i>
+                </button>
+            </div>
+            <div class="activity-drawer-body">
+                <div class="vehicle-rank" style="margin-top: 0; border-bottom: 1px solid var(--border); padding-bottom: 1rem; margin-bottom: 1rem;">
+                    <span>1</span>
+                    <div style="flex: 1;">
+                        <p>Truck XYZ-9012 <strong>92%</strong></p>
+                        <div class="rank-bar"><div style="width:92%"></div></div>
+                    </div>
+                </div>
+                <div class="vehicle-rank" style="margin-top: 0; border-bottom: 1px solid var(--border); padding-bottom: 1rem; margin-bottom: 1rem;">
+                    <span>2</span>
+                    <div style="flex: 1;">
+                        <p>Van ABC-1234 <strong>88%</strong></p>
+                        <div class="rank-bar"><div style="width:88%"></div></div>
+                    </div>
+                </div>
+                <div class="vehicle-rank" style="margin-top: 0; border-bottom: 1px solid var(--border); padding-bottom: 1rem; margin-bottom: 1rem;">
+                    <span>3</span>
+                    <div style="flex: 1;">
+                        <p>Truck LMN-5678 <strong>85%</strong></p>
+                        <div class="rank-bar"><div style="width:85%"></div></div>
+                    </div>
+                </div>
+                <div class="vehicle-rank" style="margin-top: 0; border-bottom: 1px solid var(--border); padding-bottom: 1rem; margin-bottom: 1rem;">
+                    <span>4</span>
+                    <div style="flex: 1;">
+                        <p>Truck PQR-3456 <strong>81%</strong></p>
+                        <div class="rank-bar"><div style="width:81%"></div></div>
+                    </div>
+                </div>
+                <div class="vehicle-rank" style="margin-top: 0; border-bottom: 1px solid var(--border); padding-bottom: 1rem; margin-bottom: 1rem;">
+                    <span>5</span>
+                    <div style="flex: 1;">
+                        <p>Van DEF-7890 <strong>76%</strong></p>
+                        <div class="rank-bar"><div style="width:76%"></div></div>
+                    </div>
+                </div>
+                <div class="vehicle-rank" style="margin-top: 0; padding-bottom: 1rem;">
+                    <span>6</span>
+                    <div style="flex: 1;">
+                        <p>Truck JKL-2345 <strong>72%</strong></p>
+                        <div class="rank-bar"><div style="width:72%"></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <script>
         // Simple script for sidebar and theme toggle on the dashboard
@@ -504,6 +668,72 @@
                     }
                 });
             }
+
+            // Activity Drawer Logic
+            const viewRecentActivitiesBtn = document.getElementById('viewRecentActivitiesBtn');
+            const closeActivityDrawerBtn = document.getElementById('closeActivityDrawerBtn');
+            const activityDrawerOverlay = document.getElementById('activityDrawerOverlay');
+
+            if (viewRecentActivitiesBtn && activityDrawerOverlay) {
+                viewRecentActivitiesBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    activityDrawerOverlay.classList.add('active');
+                });
+            }
+
+            if (closeActivityDrawerBtn && activityDrawerOverlay) {
+                closeActivityDrawerBtn.addEventListener('click', () => {
+                    activityDrawerOverlay.classList.remove('active');
+                });
+            }
+
+            // Close drawer when clicking outside
+            if (activityDrawerOverlay) {
+                activityDrawerOverlay.addEventListener('click', (e) => {
+                    if (e.target === activityDrawerOverlay) {
+                        activityDrawerOverlay.classList.remove('active');
+                    }
+                });
+            }
+            // Top Vehicles Drawer Logic
+            const viewTopVehiclesBtn = document.getElementById('viewTopVehiclesBtn');
+            const closeTopVehiclesDrawerBtn = document.getElementById('closeTopVehiclesDrawerBtn');
+            const topVehiclesDrawerOverlay = document.getElementById('topVehiclesDrawerOverlay');
+
+            if (viewTopVehiclesBtn && topVehiclesDrawerOverlay) {
+                viewTopVehiclesBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    topVehiclesDrawerOverlay.classList.add('active');
+                });
+            }
+
+            if (closeTopVehiclesDrawerBtn && topVehiclesDrawerOverlay) {
+                closeTopVehiclesDrawerBtn.addEventListener('click', () => {
+                    topVehiclesDrawerOverlay.classList.remove('active');
+                });
+            }
+
+            if (topVehiclesDrawerOverlay) {
+                topVehiclesDrawerOverlay.addEventListener('click', (e) => {
+                    if (e.target === topVehiclesDrawerOverlay) {
+                        topVehiclesDrawerOverlay.classList.remove('active');
+                    }
+                });
+            }
+
+            // Scroll Animation Observer
+            const animateObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                    }
+                });
+            }, {
+                threshold: 0.1 // Triggers when 10% of the container is visible
+            });
+
+            const animateContainers = document.querySelectorAll('.animate-container');
+            animateContainers.forEach(container => animateObserver.observe(container));
         });
     </script>
 </body>
