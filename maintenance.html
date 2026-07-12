@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maintenance | TransitOps</title>
+    <link rel="stylesheet" href="css/vehicle-reg.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">T</div>
+            <div class="sidebar-title">TransitOps</div>
+        </div>
+        <nav class="nav-links">
+            <a href="index.html" class="nav-link">
+                <i class="ph ph-squares-four"></i> Dashboard
+            </a>
+            <a href="vehicle-reg.html" class="nav-link">
+                <i class="ph ph-truck"></i> Vehicle Registry
+            </a>
+            <a href="driver-mgn.html" class="nav-link">
+                <i class="ph ph-steering-wheel"></i> Drivers
+            </a>
+            <a href="trip-mng.html" class="nav-link">
+                <i class="ph ph-map-pin-line"></i> Trips & Dispatch
+            </a>
+            <a href="maintenance.html" class="nav-link active">
+                <i class="ph ph-wrench"></i> Maintenance
+            </a>
+            <a href="expense-mgn.html" class="nav-link">
+                <i class="ph ph-receipt"></i> Expenses & Fuel
+            </a>
+            <a href="report-analy.html" class="nav-link">
+                <i class="ph ph-chart-bar"></i> Reports
+            </a>
+            <div style="flex-grow: 1;"></div>
+            <a href="login.html" class="nav-link" style="color: #EF4444; margin-top: 2rem;">
+                <i class="ph ph-sign-out"></i> Sign Out
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Navigation -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <button id="mobileMenuBtn" class="btn-icon mobile-menu-btn">
+                    <i class="ph ph-list" style="font-size: 1.5rem;"></i>
+                </button>
+                <div class="search-box">
+                    <i class="ph ph-magnifying-glass"></i>
+                    <input type="text" id="searchInput" placeholder="Search maintenance records, vehicles...">
+                </div>
+            </div>
+            <div class="user-profile">
+                <button class="btn-icon notification-bell" title="Notifications">
+                    <i class="ph ph-bell" style="font-size: 1.25rem;"></i>
+                    <span class="notification-badge">5</span>
+                </button>
+                <button id="themeToggleBtn" class="btn-icon theme-toggle" title="Toggle Dark Mode">
+                    <i class="ph ph-moon" style="font-size: 1.25rem;"></i>
+                </button>
+                <div class="user-info">
+                    <div class="name">Sarah Jenkins</div>
+                    <div class="role">Fleet Manager</div>
+                </div>
+                <div class="user-avatar">SJ</div>
+            </div>
+        </header>
+
+        <!-- Dashboard Body -->
+        <div class="dashboard-container">
+            <div class="page-header">
+                <div class="page-title">
+                    <h1>Maintenance Management</h1>
+                    <p>Schedule service, track repairs, and manage fleet health.</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn-primary" id="scheduleMaintenanceBtn">
+                        <i class="ph ph-plus"></i> Schedule Maintenance
+                    </button>
+                    <button class="date-filter">
+                        <i class="ph ph-calendar-blank"></i>
+                        This Month
+                    </button>
+                </div>
+            </div>
+
+            <!-- Metrics -->
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-title">Pending Service</div>
+                    <div class="metric-value" style="color: #F59E0B;">8</div>
+                    <small style="color: var(--text-secondary);">Vehicles due for service</small>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-title">In Progress</div>
+                    <div class="metric-value" style="color: var(--primary);">3</div>
+                    <small style="color: var(--text-secondary);">Active work orders</small>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-title">Completed This Month</div>
+                    <div class="metric-value" style="color: var(--secondary);">12</div>
+                    <small style="color: var(--text-secondary);">Services finished</small>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-title">Total Cost (MTD)</div>
+                    <div class="metric-value" style="color: #EF4444;">$4,280</div>
+                    <small style="color: var(--text-secondary);">Maintenance expenses</small>
+                </div>
+            </div>
+
+            <!-- Main Grid -->
+            <div class="dashboard-main-grid animate-container">
+                
+                <!-- Maintenance Schedule Table -->
+                <div class="dashboard-card">
+                    <div class="card-heading">
+                        <h3>Upcoming Maintenance</h3>
+                        <div class="tab-buttons">
+                            <button class="tab-btn active" data-tab="upcoming">Upcoming</button>
+                            <button class="tab-btn" data-tab="in-progress">In Progress</button>
+                            <button class="tab-btn" data-tab="completed">Completed</button>
+                        </div>
+                    </div>
+
+                    <div class="maintenance-list" id="maintenanceList">
+                        <!-- Maintenance items will be populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Maintenance Alerts -->
+                <div class="dashboard-card">
+                    <div class="card-heading">
+                        <h3>Urgent Alerts</h3>
+                        <a href="#" id="viewAllAlertsBtn">View All</a>
+                    </div>
+
+                    <div class="alert-item critical">
+                        <div class="alert-icon">
+                            <i class="ph ph-warning-octagon"></i>
+                        </div>
+                        <div class="alert-content">
+                            <p><strong>Van ABC-1234</strong></p>
+                            <small>Brake failure detected - Immediate action required</small>
+                            <span class="alert-time">2 hours ago</span>
+                        </div>
+                        <button class="btn-secondary" style="font-size: 0.75rem;">Schedule</button>
+                    </div>
+
+                    <div class="alert-item high">
+                        <div class="alert-icon">
+                            <i class="ph ph-warning"></i>
+                        </div>
+                        <div class="alert-content">
+                            <p><strong>Truck XYZ-9012</strong></p>
+                            <small>Engine oil level critically low</small>
+                            <span class="alert-time">5 hours ago</span>
+                        </div>
+                        <button class="btn-secondary" style="font-size: 0.75rem;">Schedule</button>
+                    </div>
+
+                    <div class="alert-item medium">
+                        <div class="alert-icon">
+                            <i class="ph ph-info"></i>
+                        </div>
+                        <div class="alert-content">
+                            <p><strong>Truck LMN-5678</strong></p>
+                            <small>Tire replacement due (15,000 km overdue)</small>
+                            <span class="alert-time">1 day ago</span>
+                        </div>
+                        <button class="btn-secondary" style="font-size: 0.75rem;">Schedule</button>
+                    </div>
+
+                    <div class="alert-item low">
+                        <div class="alert-icon">
+                            <i class="ph ph-clock"></i>
+                        </div>
+                        <div class="alert-content">
+                            <p><strong>Van DEF-7890</strong></p>
+                            <small>Routine inspection due in 3 days</small>
+                            <span class="alert-time">2 days ago</span>
+                        </div>
+                        <button class="btn-secondary" style="font-size: 0.75rem;">Schedule</button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Bottom Grid -->
+            <div class="dashboard-bottom-grid animate-container">
+                
+                <!-- Maintenance Statistics -->
+                <div class="dashboard-card">
+                    <div class="card-heading">
+                        <h3>Maintenance Overview</h3>
+                    </div>
+
+                    <div class="maintenance-stats">
+                        <div class="stat-row">
+                            <span class="stat-label">Preventive Maintenance</span>
+                            <div class="stat-bar">
+                                <div class="stat-fill" style="width: 75%; background: #10B981;"></div>
+                            </div>
+                            <span class="stat-value">75%</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-label">Corrective Repairs</span>
+                            <div class="stat-bar">
+                                <div class="stat-fill" style="width: 15%; background: #F59E0B;"></div>
+                            </div>
+                            <span class="stat-value">15%</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-label">Emergency Repairs</span>
+                            <div class="stat-bar">
+                                <div class="stat-fill" style="width: 10%; background: #EF4444;"></div>
+                            </div>
+                            <span class="stat-value">10%</span>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);">
+                        <h4 style="font-size: 0.875rem; font-weight: 600; margin-bottom: 1rem;">Cost Distribution</h4>
+                        <div style="display: grid; gap: 0.75rem; font-size: 0.875rem;">
+                            <div style="display: flex; justify-content: space-between;">
+                                <span style="color: var(--text-secondary);">Parts & Materials</span>
+                                <span style="font-weight: 500;">$2,450</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between;">
+                                <span style="color: var(--text-secondary);">Labor Costs</span>
+                                <span style="font-weight: 500;">$1,380</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between;">
+                                <span style="color: var(--text-secondary);">External Services</span>
+                                <span style="font-weight: 500;">$450</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service History -->
+                <div class="dashboard-card">
+                    <div class="card-heading">
+                        <h3>Recent Service History</h3>
+                        <a href="#" id="viewAllHistoryBtn">View All</a>
+                    </div>
+
+                    <div class="service-history-item">
+                        <div class="service-icon completed">
+                            <i class="ph ph-check-circle"></i>
+                        </div>
+                        <div class="service-content">
+                            <p><strong>Truck XYZ-9012</strong> - Oil Change</p>
+                            <small>Completed on Jul 10, 2025</small>
+                            <span class="service-cost">$120</span>
+                        </div>
+                    </div>
+
+                    <div class="service-history-item">
+                        <div class="service-icon completed">
+                            <i class="ph ph-check-circle"></i>
+                        </div>
+                        <div class="service-content">
+                            <p><strong>Van ABC-1234</strong> - Brake Inspection</p>
+                            <small>Completed on Jul 8, 2025</small>
+                            <span class="service-cost">$85</span>
+                        </div>
+                    </div>
+
+                    <div class="service-history-item">
+                        <div class="service-icon completed">
+                            <i class="ph ph-check-circle"></i>
+                        </div>
+                        <div class="service-content">
+                            <p><strong>Truck LMN-5678</strong> - Tire Rotation</p>
+                            <small>Completed on Jul 5, 2025</small>
+                            <span class="service-cost">$60</span>
+                        </div>
+                    </div>
+
+                    <div class="service-history-item">
+                        <div class="service-icon completed">
+                            <i class="ph ph-check-circle"></i>
+                        </div>
+                        <div class="service-content">
+                            <p><strong>Van DEF-7890</strong> - AC Repair</p>
+                            <small>Completed on Jul 3, 2025</small>
+                            <span class="service-cost">$340</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fleet Health -->
+                <div class="dashboard-card">
+                    <div class="card-heading">
+                        <h3>Fleet Health Status</h3>
+                    </div>
+
+                    <div class="fleet-health-grid">
+                        <div class="health-item excellent">
+                            <div class="health-indicator"></div>
+                            <div class="health-info">
+                                <strong>Excellent</strong>
+                                <small>28 vehicles</small>
+                            </div>
+                            <span class="health-percent">67%</span>
+                        </div>
+
+                        <div class="health-item good">
+                            <div class="health-indicator"></div>
+                            <div class="health-info">
+                                <strong>Good</strong>
+                                <small>8 vehicles</small>
+                            </div>
+                            <span class="health-percent">19%</span>
+                        </div>
+
+                        <div class="health-item fair">
+                            <div class="health-indicator"></div>
+                            <div class="health-info">
+                                <strong>Fair</strong>
+                                <small>4 vehicles</small>
+                            </div>
+                            <span class="health-percent">10%</span>
+                        </div>
+
+                        <div class="health-item poor">
+                            <div class="health-indicator"></div>
+                            <div class="health-info">
+                                <strong>Poor</strong>
+                                <small>2 vehicles</small>
+                            </div>
+                            <span class="health-percent">4%</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Schedule Maintenance Modal -->
+    <div class="modal-overlay" id="maintenanceModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="maintenanceModalTitle">Schedule Maintenance</h2>
+                <button class="modal-close" id="closeMaintenanceModalBtn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="maintenanceForm">
+                    <input type="hidden" id="editMaintenanceId">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Vehicle *</label>
+                            <select id="maintenanceVehicle" class="form-control" required>
+                                <option value="">Select vehicle...</option>
+                                <option value="ABC-1234">Van ABC-1234</option>
+                                <option value="XYZ-9012">Truck XYZ-9012</option>
+                                <option value="LMN-5678">Truck LMN-5678</option>
+                                <option value="DEF-7890">Van DEF-7890</option>
+                                <option value="PQR-3456">Truck PQR-3456</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Maintenance Type *</label>
+                            <select id="maintenanceType" class="form-control" required>
+                                <option value="">Select type...</option>
+                                <option value="Preventive">Preventive Maintenance</option>
+                                <option value="Corrective">Corrective Repair</option>
+                                <option value="Emergency">Emergency Repair</option>
+                                <option value="Inspection">Routine Inspection</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Service Category *</label>
+                            <select id="maintenanceCategory" class="form-control" required>
+                                <option value="">Select category...</option>
+                                <option value="Oil Change">Oil Change</option>
+                                <option value="Brake Service">Brake Service</option>
+                                <option value="Tire Service">Tire Service</option>
+                                <option value="Engine Repair">Engine Repair</option>
+                                <option value="Transmission">Transmission</option>
+                                <option value="Electrical">Electrical System</option>
+                                <option value="AC/Heating">AC/Heating</option>
+                                <option value="Inspection">General Inspection</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Priority Level *</label>
+                            <select id="maintenancePriority" class="form-control" required>
+                                <option value="Low">Low</option>
+                                <option value="Medium">Medium</option>
+                                <option value="High">High</option>
+                                <option value="Critical">Critical</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Scheduled Date *</label>
+                            <input type="date" id="maintenanceDate" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Estimated Cost ($)</label>
+                            <input type="number" id="maintenanceCost" class="form-control" placeholder="0.00" step="0.01">
+                        </div>
+                        <div class="form-group">
+                            <label>Assigned Mechanic/Shop</label>
+                            <input type="text" id="maintenanceMechanic" class="form-control" placeholder="Enter name or shop">
+                        </div>
+                        <div class="form-group">
+                            <label>Current Odometer (km)</label>
+                            <input type="number" id="maintenanceOdometer" class="form-control" placeholder="Current reading">
+                        </div>
+                        <div class="form-group full-width">
+                            <label>Description / Notes</label>
+                            <textarea id="maintenanceNotes" class="form-control" rows="3" placeholder="Describe the maintenance work needed..."></textarea>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" id="cancelMaintenanceBtn">Cancel</button>
+                <button class="btn-primary" type="submit" form="maintenanceForm" id="saveMaintenanceBtn">Schedule Maintenance</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- View Maintenance Details Drawer -->
+    <div class="modal-overlay" id="viewMaintenanceDrawer">
+        <div class="drawer">
+            <div class="drawer-header">
+                <div>
+                    <h2 id="viewMaintenanceTitle" style="margin-bottom: 0.25rem; font-size: 1.5rem; font-weight: 700;">Maintenance Details</h2>
+                    <div style="display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap;">
+                        <span id="viewMaintenanceVehicle" style="color: var(--text-secondary); font-weight: 500;">-</span>
+                        <span style="color: var(--border);">|</span>
+                        <span id="viewMaintenanceType" style="color: var(--text-secondary);"></span>
+                        <span style="color: var(--border);">|</span>
+                        <span id="viewMaintenanceStatus" class="badge"></span>
+                    </div>
+                </div>
+                <button class="modal-close" id="closeViewDrawerBtn">&times;</button>
+            </div>
+            <div class="drawer-body">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Vehicle</label>
+                        <div id="viewVehicle" style="font-weight: 600; padding-top: 0.25rem;">-</div>
+                    </div>
+                    <div class="form-group">
+                        <label>Maintenance Type</label>
+                        <div id="viewType" style="padding-top: 0.25rem;">-</div>
+                    </div>
+                    <div class="form-group">
+                        <label>Service Category</label>
+                        <div id="viewCategory" style="padding-top: 0.25rem;">-</div>
+                    </div>
+                    <div class="form-group">
+                        <label>Priority</label>
+                        <div id="viewPriority" style="padding-top: 0.25rem;">-</div>
+                    </div>
+                    <div class="form-group">
+                        <label>Scheduled Date</label>
+                        <div id="viewDate" style="padding-top: 0.25rem;">-</div>
+                    </div>
+                    <div class="form-group">
+                        <label>Estimated Cost</label>
+                        <div id="viewCost" style="padding-top: 0.25rem;">-</div>
+                    </div>
+                    <div class="form-group">
+                        <label>Assigned Mechanic</label>
+                        <div id="viewMechanic" style="padding-top: 0.25rem;">-</div>
+                    </div>
+                    <div class="form-group">
+                        <label>Odometer Reading</label>
+                        <div id="viewOdometer" style="padding-top: 0.25rem;">-</div>
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Description / Notes</label>
+                        <div id="viewNotes" style="padding-top: 0.25rem; line-height: 1.6;">-</div>
+                    </div>
+                </div>
+
+                <div id="maintenanceActions" style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);">
+                    <h4 style="font-size: 0.875rem; font-weight: 600; margin-bottom: 1rem;">Actions</h4>
+                    <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+                        <button class="btn-primary" id="startMaintenanceBtn">Start Work</button>
+                        <button class="btn-secondary" id="completeMaintenanceBtn">Mark Complete</button>
+                        <button class="btn-secondary" id="editMaintenanceBtn">Edit</button>
+                        <button class="btn-secondary" style="background-color: #EF4444; color: white;" id="deleteMaintenanceBtn">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alerts Drawer -->
+    <div class="modal-overlay" id="alertsDrawer">
+        <div class="drawer">
+            <div class="drawer-header">
+                <h2>All Maintenance Alerts</h2>
+                <button class="modal-close" id="closeAlertsDrawerBtn">&times;</button>
+            </div>
+            <div class="drawer-body" id="alertsList">
+                <!-- Alerts will be populated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Service History Drawer -->
+    <div class="modal-overlay" id="historyDrawer">
+        <div class="drawer">
+            <div class="drawer-header">
+                <h2>Complete Service History</h2>
+                <button class="modal-close" id="closeHistoryDrawerBtn">&times;</button>
+            </div>
+            <div class="drawer-body" id="historyList">
+                <!-- History will be populated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Maintenance Data Store
+        let maintenanceData = [
+            {
+                id: 1,
+                vehicle: 'Van ABC-1234',
+                type: 'Preventive',
+                category: 'Oil Change',
+                priority: 'Medium',
+                date: '2025-07-15',
+                cost: 120,
+                mechanic: 'QuickLube Service Center',
+                odometer: 45000,
+                notes: 'Regular oil change and filter replacement',
+                status: 'upcoming'
+            },
+            {
+                id: 2,
+                vehicle: 'Truck XYZ-9012',
+                type: 'Corrective',
+                category: 'Brake Service',
+                priority: 'High',
+                date: '2025-07-14',
+                cost: 350,
+                mechanic: 'Brake Masters',
+                odometer: 78000,
+                notes: 'Brake pad replacement and rotor resurfacing',
+                status: 'in-progress'
+            },
+            {
+                id: 3,
+                vehicle: 'Truck LMN-5678',
+                type: 'Preventive',
+                category: 'Tire Service',
+                priority: 'Low',
+                date: '2025-07-20',
+                cost: 600,
+                mechanic: 'Tire Kingdom',
+                odometer: 52000,
+                notes: 'Four tire replacement and alignment',
+                status: 'upcoming'
+            },
+            {
+                id: 4,
+                vehicle: 'Van DEF-7890',
+                type: 'Emergency',
+                category: 'Engine Repair',
+                priority: 'Critical',
+                date: '2025-07-13',
+                cost: 1200,
+                mechanic: 'Engine Specialists Inc',
+                odometer: 38000,
+                notes: 'Engine overheating issue - coolant system repair',
+                status: 'in-progress'
+            },
+            {
+                id: 5,
+                vehicle: 'Truck PQR-3456',
+                type: 'Preventive',
+                category: 'Inspection',
+                priority: 'Medium',
+                date: '2025-07-25',
+                cost: 150,
+                mechanic: 'Fleet Inspection Services',
+                odometer: 65000,
+                notes: 'Annual safety inspection and documentation check',
+                status: 'upcoming'
+            }
+        ];
+
+        let completedData = [
+            {
+                id: 101,
+                vehicle: 'Truck XYZ-9012',
+                type: 'Preventive',
+                category: 'Oil Change',
+                priority: 'Medium',
+                date: '2025-07-10',
+                cost: 120,
+                mechanic: 'QuickLube Service Center',
+                odometer: 75000,
+                notes: 'Regular oil change completed',
+                status: 'completed'
+            },
+            {
+                id: 102,
+                vehicle: 'Van ABC-1234',
+                type: 'Preventive',
+                category: 'Brake Inspection',
+                priority: 'Low',
+                date: '2025-07-08',
+                cost: 85,
+                mechanic: 'Brake Masters',
+                odometer: 44000,
+                notes: 'Brake system inspection - no issues found',
+                status: 'completed'
+            },
+            {
+                id: 103,
+                vehicle: 'Truck LMN-5678',
+                type: 'Preventive',
+                category: 'Tire Rotation',
+                priority: 'Low',
+                date: '2025-07-05',
+                cost: 60,
+                mechanic: 'Tire Kingdom',
+                odometer: 50000,
+                notes: 'Tire rotation and pressure check',
+                status: 'completed'
+            },
+            {
+                id: 104,
+                vehicle: 'Van DEF-7890',
+                type: 'Corrective',
+                category: 'AC/Heating',
+                priority: 'Medium',
+                date: '2025-07-03',
+                cost: 340,
+                mechanic: 'Auto Climate Control',
+                odometer: 37000,
+                notes: 'AC compressor replacement',
+                status: 'completed'
+            }
+        ];
+
+        let currentTab = 'upcoming';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Theme Toggle
+            const themeToggleBtn = document.getElementById('themeToggleBtn');
+            const htmlElement = document.documentElement;
+            const themeIcon = themeToggleBtn.querySelector('i');
+
+            const currentTheme = localStorage.getItem('theme') || 'light';
+            if (currentTheme === 'dark') {
+                htmlElement.setAttribute('data-theme', 'dark');
+                themeIcon.classList.replace('ph-moon', 'ph-sun');
+            }
+
+            themeToggleBtn.addEventListener('click', () => {
+                if (htmlElement.getAttribute('data-theme') === 'dark') {
+                    htmlElement.removeAttribute('data-theme');
+                    localStorage.setItem('theme', 'light');
+                    themeIcon.classList.replace('ph-sun', 'ph-moon');
+                } else {
+                    htmlElement.setAttribute('data-theme', 'dark');
+                    localStorage.setItem('theme', 'dark');
+                    themeIcon.classList.replace('ph-moon', 'ph-sun');
+                }
+            });
+
+            // Mobile Menu
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const sidebar = document.querySelector('.sidebar');
+
+            if (mobileMenuBtn) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    sidebar.classList.toggle('active');
+                });
+
+                document.addEventListener('click', (e) => {
+                    if (window.innerWidth <= 768 && !sidebar.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+                        sidebar.classList.remove('active');
+                    }
+                });
+            }
+
+            // Tab Navigation
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            tabButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    tabButtons.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    currentTab = btn.dataset.tab;
+                    renderMaintenanceList();
+                });
+            });
+
+            // Schedule Maintenance Modal
+            const scheduleMaintenanceBtn = document.getElementById('scheduleMaintenanceBtn');
+            const maintenanceModal = document.getElementById('maintenanceModal');
+            const closeMaintenanceModalBtn = document.getElementById('closeMaintenanceModalBtn');
+            const cancelMaintenanceBtn = document.getElementById('cancelMaintenanceBtn');
+            const maintenanceForm = document.getElementById('maintenanceForm');
+
+            scheduleMaintenanceBtn.addEventListener('click', () => {
+                document.getElementById('maintenanceModalTitle').textContent = 'Schedule Maintenance';
+                document.getElementById('editMaintenanceId').value = '';
+                maintenanceForm.reset();
+                document.getElementById('maintenanceDate').valueAsDate = new Date();
+                maintenanceModal.classList.add('active');
+            });
+
+            closeMaintenanceModalBtn.addEventListener('click', () => {
+                maintenanceModal.classList.remove('active');
+            });
+
+            cancelMaintenanceBtn.addEventListener('click', () => {
+                maintenanceModal.classList.remove('active');
+            });
+
+            maintenanceForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                saveMaintenance();
+            });
+
+            // View Details Drawer
+            const viewMaintenanceDrawer = document.getElementById('viewMaintenanceDrawer');
+            const closeViewDrawerBtn = document.getElementById('closeViewDrawerBtn');
+
+            closeViewDrawerBtn.addEventListener('click', () => {
+                viewMaintenanceDrawer.classList.remove('active');
+            });
+
+            // Alerts Drawer
+            const viewAllAlertsBtn = document.getElementById('viewAllAlertsBtn');
+            const alertsDrawer = document.getElementById('alertsDrawer');
+            const closeAlertsDrawerBtn = document.getElementById('closeAlertsDrawerBtn');
+
+            viewAllAlertsBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                renderAlertsList();
+                alertsDrawer.classList.add('active');
+            });
+
+            closeAlertsDrawerBtn.addEventListener('click', () => {
+                alertsDrawer.classList.remove('active');
+            });
+
+            // History Drawer
+            const viewAllHistoryBtn = document.getElementById('viewAllHistoryBtn');
+            const historyDrawer = document.getElementById('historyDrawer');
+            const closeHistoryDrawerBtn = document.getElementById('closeHistoryDrawerBtn');
+
+            viewAllHistoryBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                renderHistoryList();
+                historyDrawer.classList.add('active');
+            });
+
+            closeHistoryDrawerBtn.addEventListener('click', () => {
+                historyDrawer.classList.remove('active');
+            });
+
+            // Close drawers on overlay click
+            [viewMaintenanceDrawer, alertsDrawer, historyDrawer].forEach(drawer => {
+                drawer.addEventListener('click', (e) => {
+                    if (e.target === drawer) {
+                        drawer.classList.remove('active');
+                    }
+                });
+            });
+
+            // Maintenance Actions
+            document.getElementById('startMaintenanceBtn').addEventListener('click', () => {
+                const id = parseInt(document.getElementById('editMaintenanceId').value);
+                updateMaintenanceStatus(id, 'in-progress');
+            });
+
+            document.getElementById('completeMaintenanceBtn').addEventListener('click', () => {
+                const id = parseInt(document.getElementById('editMaintenanceId').value);
+                updateMaintenanceStatus(id, 'completed');
+            });
+
+            document.getElementById('editMaintenanceBtn').addEventListener('click', () => {
+                const id = parseInt(document.getElementById('editMaintenanceId').value);
+                viewMaintenanceDrawer.classList.remove('active');
+                editMaintenance(id);
+            });
+
+            document.getElementById('deleteMaintenanceBtn').addEventListener('click', () => {
+                const id = parseInt(document.getElementById('editMaintenanceId').value);
+                if (confirm('Are you sure you want to cancel this maintenance?')) {
+                    deleteMaintenance(id);
+                    viewMaintenanceDrawer.classList.remove('active');
+                }
+            });
+
+            // Initial Render
+            renderMaintenanceList();
+
+            // Scroll Animation
+            const animateObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.animate-container').forEach(container => animateObserver.observe(container));
+        });
+
+        function renderMaintenanceList() {
+            const container = document.getElementById('maintenanceList');
+            let data = [];
+
+            if (currentTab === 'completed') {
+                data = completedData;
+            } else {
+                data = maintenanceData.filter(item => item.status === currentTab);
+            }
+
+            if (data.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align: center; padding: 3rem; color: var(--text-secondary);">
+                        <i class="ph ph-wrench" style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.5;"></i>
+                        <p>No ${currentTab.replace('-', ' ')} maintenance records</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = data.map(item => `
+                <div class="maintenance-item" onclick="viewMaintenanceDetails(${item.id})">
+                    <div class="maintenance-info">
+                        <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 0.5rem;">
+                            <div>
+                                <strong style="font-size: 1rem; color: var(--text-primary);">${item.vehicle}</strong>
+                                <span class="priority-badge priority-${item.priority.toLowerCase()}">${item.priority}</span>
+                            </div>
+                            <small style="color: var(--text-secondary);">${formatDate(item.date)}</small>
+                        </div>
+                        <p style="font-size: 0.875rem; color: var(--text-secondary); margin-bottom: 0.5rem;">${item.category}</p>
+                        <div style="display: flex; gap: 1rem; font-size: 0.875rem; color: var(--text-secondary);">
+                            <span><i class="ph ph-user"></i> ${item.mechanic}</span>
+                            <span><i class="ph ph-currency-dollar"></i> ${item.cost.toFixed(2)}</span>
+                        </div>
+                    </div>
+                    <button class="btn-icon" style="color: var(--text-secondary);">
+                        <i class="ph ph-caret-right"></i>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function viewMaintenanceDetails(id) {
+            const item = [...maintenanceData, ...completedData].find(m => m.id === id);
+            if (!item) return;
+
+            document.getElementById('editMaintenanceId').value = item.id;
+            document.getElementById('viewMaintenanceTitle').textContent = 'Maintenance Details';
+            document.getElementById('viewMaintenanceVehicle').textContent = item.vehicle;
+            document.getElementById('viewMaintenanceType').textContent = item.type;
+            document.getElementById('viewMaintenanceStatus').textContent = item.status;
+            document.getElementById('viewMaintenanceStatus').className = `badge badge-${item.status === 'completed' ? 'available' : item.status === 'in-progress' ? 'trip' : 'shop'}`;
+            document.getElementById('viewVehicle').textContent = item.vehicle;
+            document.getElementById('viewType').textContent = item.type;
+            document.getElementById('viewCategory').textContent = item.category;
+            document.getElementById('viewPriority').textContent = item.priority;
+            document.getElementById('viewDate').textContent = formatDate(item.date);
+            document.getElementById('viewCost').textContent = `$${item.cost.toFixed(2)}`;
+            document.getElementById('viewMechanic').textContent = item.mechanic;
+            document.getElementById('viewOdometer').textContent = `${item.odometer.toLocaleString()} km`;
+            document.getElementById('viewNotes').textContent = item.notes;
+
+            // Show/hide actions based on status
+            const actionsDiv = document.getElementById('maintenanceActions');
+            if (item.status === 'completed') {
+                actionsDiv.style.display = 'none';
+            } else {
+                actionsDiv.style.display = 'block';
+            }
+
+            document.getElementById('viewMaintenanceDrawer').classList.add('active');
+        }
+
+        function saveMaintenance() {
+            const editId = document.getElementById('editMaintenanceId').value;
+            const maintenance = {
+                vehicle: document.getElementById('maintenanceVehicle').value,
+                type: document.getElementById('maintenanceType').value,
+                category: document.getElementById('maintenanceCategory').value,
+                priority: document.getElementById('maintenancePriority').value,
+                date: document.getElementById('maintenanceDate').value,
+                cost: parseFloat(document.getElementById('maintenanceCost').value) || 0,
+                mechanic: document.getElementById('maintenanceMechanic').value || 'TBD',
+                odometer: parseInt(document.getElementById('maintenanceOdometer').value) || 0,
+                notes: document.getElementById('maintenanceNotes').value,
+                status: 'upcoming'
+            };
+
+            if (editId) {
+                const index = maintenanceData.findIndex(m => m.id === parseInt(editId));
+                if (index !== -1) {
+                    maintenanceData[index] = { ...maintenanceData[index], ...maintenance, id: parseInt(editId) };
+                }
+            } else {
+                maintenance.id = Date.now();
+                maintenanceData.push(maintenance);
+            }
+
+            document.getElementById('maintenanceModal').classList.remove('active');
+            renderMaintenanceList();
+        }
+
+        function editMaintenance(id) {
+            const item = maintenanceData.find(m => m.id === id);
+            if (!item) return;
+
+            document.getElementById('maintenanceModalTitle').textContent = 'Edit Maintenance';
+            document.getElementById('editMaintenanceId').value = item.id;
+            document.getElementById('maintenanceVehicle').value = item.vehicle;
+            document.getElementById('maintenanceType').value = item.type;
+            document.getElementById('maintenanceCategory').value = item.category;
+            document.getElementById('maintenancePriority').value = item.priority;
+            document.getElementById('maintenanceDate').value = item.date;
+            document.getElementById('maintenanceCost').value = item.cost;
+            document.getElementById('maintenanceMechanic').value = item.mechanic;
+            document.getElementById('maintenanceOdometer').value = item.odometer;
+            document.getElementById('maintenanceNotes').value = item.notes;
+
+            document.getElementById('maintenanceModal').classList.add('active');
+        }
+
+        function updateMaintenanceStatus(id, newStatus) {
+            const index = maintenanceData.findIndex(m => m.id === id);
+            if (index !== -1) {
+                if (newStatus === 'completed') {
+                    const item = maintenanceData.splice(index, 1)[0];
+                    item.status = 'completed';
+                    completedData.unshift(item);
+                } else {
+                    maintenanceData[index].status = newStatus;
+                }
+                renderMaintenanceList();
+                document.getElementById('viewMaintenanceDrawer').classList.remove('active');
+            }
+        }
+
+        function deleteMaintenance(id) {
+            const index = maintenanceData.findIndex(m => m.id === id);
+            if (index !== -1) {
+                maintenanceData.splice(index, 1);
+                renderMaintenanceList();
+            }
+        }
+
+        function renderAlertsList() {
+            const container = document.getElementById('alertsList');
+            const alerts = [
+                { vehicle: 'Van ABC-1234', message: 'Brake failure detected - Immediate action required', priority: 'critical', time: '2 hours ago' },
+                { vehicle: 'Truck XYZ-9012', message: 'Engine oil level critically low', priority: 'high', time: '5 hours ago' },
+                { vehicle: 'Truck LMN-5678', message: 'Tire replacement due (15,000 km overdue)', priority: 'medium', time: '1 day ago' },
+                { vehicle: 'Van DEF-7890', message: 'Routine inspection due in 3 days', priority: 'low', time: '2 days ago' },
+                { vehicle: 'Truck PQR-3456', message: 'Battery voltage low - replacement recommended', priority: 'medium', time: '3 days ago' }
+            ];
+
+            container.innerHTML = alerts.map(alert => `
+                <div class="alert-item ${alert.priority}">
+                    <div class="alert-icon">
+                        <i class="ph ${alert.priority === 'critical' ? 'ph-warning-octagon' : alert.priority === 'high' ? 'ph-warning' : alert.priority === 'medium' ? 'ph-info' : 'ph-clock'}"></i>
+                    </div>
+                    <div class="alert-content">
+                        <p><strong>${alert.vehicle}</strong></p>
+                        <small>${alert.message}</small>
+                        <span class="alert-time">${alert.time}</span>
+                    </div>
+                    <button class="btn-secondary" style="font-size: 0.75rem;">Schedule</button>
+                </div>
+            `).join('');
+        }
+
+        function renderHistoryList() {
+            const container = document.getElementById('historyList');
+            container.innerHTML = completedData.map(item => `
+                <div class="service-history-item">
+                    <div class="service-icon completed">
+                        <i class="ph ph-check-circle"></i>
+                    </div>
+                    <div class="service-content">
+                        <p><strong>${item.vehicle}</strong> - ${item.category}</p>
+                        <small>Completed on ${formatDate(item.date)}</small>
+                        <span class="service-cost">$${item.cost.toFixed(2)}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function formatDate(dateStr) {
+            const date = new Date(dateStr);
+            return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+        }
+    </script>
+
+    <style>
+        .tab-buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .tab-btn {
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--border);
+            background: transparent;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            transition: all 0.2s;
+        }
+
+        .tab-btn:hover {
+            background: var(--background);
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .maintenance-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .maintenance-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background: var(--background);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .maintenance-item:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .priority-badge {
+            padding: 0.25rem 0.5rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-left: 0.5rem;
+        }
+
+        .priority-low { background: #10B981; color: white; }
+        .priority-medium { background: #F59E0B; color: white; }
+        .priority-high { background: #EF4444; color: white; }
+        .priority-critical { background: #7C3AED; color: white; }
+
+        .alert-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+            align-items: center;
+        }
+
+        .alert-item:last-child {
+            border-bottom: none;
+        }
+
+        .alert-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .alert-item.critical .alert-icon { background: #FEE2E2; color: #EF4444; }
+        .alert-item.high .alert-icon { background: #FEF3C7; color: #F59E0B; }
+        .alert-item.medium .alert-icon { background: #DBEAFE; color: #3B82F6; }
+        .alert-item.low .alert-icon { background: #E5E7EB; color: #6B7280; }
+
+        .alert-content {
+            flex: 1;
+        }
+
+        .alert-content p {
+            margin: 0 0 0.25rem 0;
+            font-size: 0.875rem;
+        }
+
+        .alert-content small {
+            color: var(--text-secondary);
+            font-size: 0.75rem;
+        }
+
+        .alert-time {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin-top: 0.25rem;
+        }
+
+        .maintenance-stats {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .stat-row {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .stat-label {
+            flex: 0 0 140px;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        .stat-bar {
+            flex: 1;
+            height: 8px;
+            background: var(--border);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .stat-fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.3s;
+        }
+
+        .stat-value {
+            flex: 0 0 40px;
+            font-weight: 600;
+            font-size: 0.875rem;
+            text-align: right;
+        }
+
+        .service-history-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border);
+            align-items: center;
+        }
+
+        .service-history-item:last-child {
+            border-bottom: none;
+        }
+
+        .service-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.125rem;
+        }
+
+        .service-icon.completed {
+            background: #D1FAE5;
+            color: #10B981;
+        }
+
+        .service-content {
+            flex: 1;
+        }
+
+        .service-content p {
+            margin: 0 0 0.25rem 0;
+            font-size: 0.875rem;
+        }
+
+        .service-content small {
+            color: var(--text-secondary);
+            font-size: 0.75rem;
+        }
+
+        .service-cost {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .fleet-health-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .health-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.75rem;
+            border-radius: var(--radius-md);
+            background: var(--background);
+        }
+
+        .health-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .health-item.excellent .health-indicator { background: #10B981; }
+        .health-item.good .health-indicator { background: #3B82F6; }
+        .health-item.fair .health-indicator { background: #F59E0B; }
+        .health-item.poor .health-indicator { background: #EF4444; }
+
+        .health-info {
+            flex: 1;
+        }
+
+        .health-info strong {
+            display: block;
+            font-size: 0.875rem;
+        }
+
+        .health-info small {
+            color: var(--text-secondary);
+            font-size: 0.75rem;
+        }
+
+        .health-percent {
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+
+        .badge {
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .badge-available { background: #D1FAE5; color: #10B981; }
+        .badge-trip { background: #DBEAFE; color: #3B82F6; }
+        .badge-shop { background: #FEF3C7; color: #F59E0B; }
+    </style>
+</body>
+
+</html>
