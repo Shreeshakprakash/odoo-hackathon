@@ -101,9 +101,42 @@ function seedSampleData() {
                     { date: '2026-06-29', category: 'Toll', amount: 80.00 },
                     { date: '2026-04-10', category: 'Other', amount: 150.00 }
                 ]
+            },
+            'JKL-3456': {
+                fuel: [
+                    { date: '2026-07-01', liters: 120, cost: 180.00 },
+                    { date: '2026-06-15', liters: 110, cost: 165.00 },
+                    { date: '2026-05-20', liters: 130, cost: 195.00 }
+                ],
+                other: [
+                    { date: '2026-07-10', category: 'Insurance', amount: 400.00 },
+                    { date: '2026-06-05', category: 'Maintenance', amount: 800.00 }
+                ]
+            },
+            'MNO-7890': {
+                fuel: [
+                    { date: '2026-07-09', liters: 40, cost: 60.00 },
+                    { date: '2026-06-21', liters: 45, cost: 67.50 },
+                    { date: '2026-05-12', liters: 38, cost: 57.00 }
+                ],
+                other: [
+                    { date: '2026-07-08', category: 'Toll', amount: 12.00 },
+                    { date: '2026-06-10', category: 'Other', amount: 50.00 }
+                ]
             }
         };
-        localStorage.setItem('fleetExpenses', JSON.stringify(seeded));
+
+    // Merge seeded data with existing store if missing
+    let updated = false;
+    Object.keys(seeded).forEach(vid => {
+        if (!store[vid]) {
+            store[vid] = seeded[vid];
+            updated = true;
+        }
+    });
+
+    if (!hasData || updated) {
+        localStorage.setItem('fleetExpenses', JSON.stringify(store));
     }
 }
 

@@ -745,7 +745,7 @@ tbody tr:hover {
 
 .svg-donut-segment:hover {
     stroke-width: 28;
-    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.15));
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.15));
 }
 
 .chart-legend {
@@ -811,11 +811,30 @@ tbody tr:hover {
     font-size: 1.25rem;
 }
 
-.icon-fuel { background-color: #fef3c7; color: #d97706; }
-.icon-maintenance { background-color: #fee2e2; color: #dc2626; }
-.icon-toll { background-color: #dbeafe; color: #2563eb; }
-.icon-insurance { background-color: #e0f2fe; color: #0284c7; }
-.icon-other { background-color: #f3e8ff; color: #7c3aed; }
+.icon-fuel {
+    background-color: #fef3c7;
+    color: #d97706;
+}
+
+.icon-maintenance {
+    background-color: #fee2e2;
+    color: #dc2626;
+}
+
+.icon-toll {
+    background-color: #dbeafe;
+    color: #2563eb;
+}
+
+.icon-insurance {
+    background-color: #e0f2fe;
+    color: #0284c7;
+}
+
+.icon-other {
+    background-color: #f3e8ff;
+    color: #7c3aed;
+}
 
 .log-info {
     display: flex;
@@ -971,7 +990,8 @@ tbody tr:hover {
     position: relative;
     width: 100%;
     height: 380px;
-    background-color: #0f172a; /* Dark sleek slate theme map background */
+    background-color: #0f172a;
+    /* Dark sleek slate theme map background */
     border-radius: var(--radius-md);
     overflow: hidden;
     margin-top: 1rem;
@@ -1021,7 +1041,7 @@ tbody tr:hover {
 .map-tooltip {
     position: absolute;
     background: rgba(15, 23, 42, 0.95);
-    border: 1px solid rgba(255,255,255,0.15);
+    border: 1px solid rgba(255, 255, 255, 0.15);
     color: white;
     padding: 0.75rem;
     border-radius: var(--radius-md);
@@ -1146,6 +1166,7 @@ tbody tr:hover {
         opacity: 0;
         transform: translateY(-10px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
@@ -1221,4 +1242,3 @@ tbody tr:hover {
 .action-card i {
     font-size: 1.5rem;
 }
-
