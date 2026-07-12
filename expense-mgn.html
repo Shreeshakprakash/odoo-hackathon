@@ -44,7 +44,7 @@
         <header class="topbar">
             <div class="search-box">
                 <i class="ph ph-magnifying-glass"></i>
-                <input type="text" placeholder="Search expense entry...">
+                <input type="text" id="globalSearchInput" placeholder="Search expense entry...">
             </div>
             <div class="user-profile">
                 <div class="user-info user-info-right">
@@ -79,6 +79,54 @@
                 <div class="metric-card">
                     <div class="metric-title">Total Operational Cost</div>
                     <div class="metric-value" id="operationalCostValue">$0.00</div>
+                </div>
+            </div>
+
+            <div class="insight-grid">
+                <div class="table-container chart-card">
+                    <div class="table-header">
+                        <div>
+                            <h2 class="section-title">Spending Breakdown</h2>
+                            <p class="section-subtitle">Where the fleet budget is going this month</p>
+                        </div>
+                    </div>
+                    <div class="chart-shell">
+                        <svg id="svgDonutChart" class="chart-svg" viewBox="0 0 220 220"></svg>
+                        <div id="donutLegend" class="legend-list"></div>
+                        <div id="donutTooltip" class="chart-tooltip"></div>
+                    </div>
+                </div>
+
+                <div class="table-container chart-card">
+                    <div class="table-header">
+                        <div>
+                            <h2 class="section-title">6-Month Trend</h2>
+                            <p class="section-subtitle">Fuel and operating cost momentum</p>
+                        </div>
+                    </div>
+                    <div class="chart-shell">
+                        <svg id="svgLineChart" class="chart-svg line-chart" viewBox="0 0 500 210">
+                            <g id="lineChartPaths"></g>
+                            <g id="lineChartPoints"></g>
+                        </svg>
+                        <div id="lineTooltip" class="chart-tooltip"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="budget-card table-container">
+                <div class="table-header">
+                    <div>
+                        <h2 class="section-title">Budget Pulse</h2>
+                        <p class="section-subtitle">Keep monthly operations on track</p>
+                    </div>
+                </div>
+                <div class="modal-body budget-body">
+                    <div class="budget-pill">Monthly operating budget</div>
+                    <div class="progress-container">
+                        <div class="progress-bar" id="fleetBudgetBar"></div>
+                    </div>
+                    <div class="budget-caption">Tracking spend against the planned monthly cap.</div>
                 </div>
             </div>
 
@@ -175,9 +223,20 @@
 
             <div class="table-container">
                 <div class="table-header">
-                    <h2 class="section-title">Recent Activity</h2>
+                    <div>
+                        <h2 class="section-title">Recent Activity</h2>
+                        <p class="section-subtitle">A live feed of fleet expense events</p>
+                    </div>
+                    <div class="filter-tabs" role="tablist">
+                        <button class="filter-tab active" data-filter="all">All</button>
+                        <button class="filter-tab" data-filter="Fuel">Fuel</button>
+                        <button class="filter-tab" data-filter="Maintenance">Maintenance</button>
+                        <button class="filter-tab" data-filter="Toll">Tolls</button>
+                        <button class="filter-tab" data-filter="Insurance">Insurance</button>
+                        <button class="filter-tab" data-filter="Other">Other</button>
+                    </div>
                 </div>
-                <ul id="activityList" class="activity-list"></ul>
+                <ul id="timelineList" class="activity-list"></ul>
             </div>
         </div>
     </main>

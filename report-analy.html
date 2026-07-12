@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports & Analytics | TransitOps</title>
+    <meta name="description"
+        content="Fleet analytics dashboard with fuel efficiency, utilization, operational cost and vehicle ROI reports.">
+    <link rel="stylesheet" href="css/vehicle-reg.css">
+    <link rel="stylesheet" href="css/reports.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">T</div>
+            <div class="sidebar-title">TransitOps</div>
+        </div>
+        <nav class="nav-links">
+            <a href="index.html" class="nav-link">
+                <i class="ph ph-squares-four"></i> Dashboard
+            </a>
+            <a href="vehicle-reg.html" class="nav-link">
+                <i class="ph ph-truck"></i> Vehicle Registry
+            </a>
+            <a href="driver-mgn.html" class="nav-link">
+                <i class="ph ph-steering-wheel"></i> Drivers
+            </a>
+            <a href="trip-mng.html" class="nav-link">
+                <i class="ph ph-map-pin-line"></i> Trips & Dispatch
+            </a>
+            <a href="maintenance.html" class="nav-link">
+                <i class="ph ph-wrench"></i> Maintenance
+            </a>
+            <a href="expense-mgn.html" class="nav-link">
+                <i class="ph ph-receipt"></i> Expenses & Fuel
+            </a>
+            <a href="report-analy.html" class="nav-link active">
+                <i class="ph ph-chart-bar"></i> Reports
+            </a>
+            <div style="flex-grow: 1;"></div>
+            <a href="login.html" class="nav-link" style="color: #EF4444; margin-top: 2rem;">
+                <i class="ph ph-sign-out"></i> Sign Out
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Navigation -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <button id="mobileMenuBtn" class="btn-icon mobile-menu-btn">
+                    <i class="ph ph-list" style="font-size: 1.5rem;"></i>
+                </button>
+                <div class="search-box">
+                    <i class="ph ph-magnifying-glass"></i>
+                    <input type="text" id="searchInput" placeholder="Search reports...">
+                </div>
+            </div>
+            <div class="user-profile">
+                <button id="themeToggleBtn" class="btn-icon theme-toggle" title="Toggle Dark Mode">
+                    <i class="ph ph-moon" style="font-size: 1.25rem;"></i>
+                </button>
+                <div class="user-info">
+                    <div class="name">Sarah Jenkins</div>
+                    <div class="role">Fleet Manager</div>
+                </div>
+                <div class="user-avatar">SJ</div>
+            </div>
+        </header>
+
+        <div class="dashboard-container">
+            <!-- Page Header -->
+            <div class="page-header">
+                <div class="page-title">
+                    <h1>Reports & Analytics</h1>
+                    <p>Fuel efficiency, fleet utilization, operational cost & vehicle ROI insights.</p>
+                </div>
+                <div class="header-actions">
+                    <select id="dateRangeFilter" class="report-select">
+                        <option value="month">This Month</option>
+                        <option value="quarter" selected>This Quarter</option>
+                        <option value="year">This Year</option>
+                        <option value="all">All Time</option>
+                    </select>
+                    <button id="exportCsvBtn" class="btn-primary">
+                        <i class="ph ph-file-csv"></i> Export CSV
+                    </button>
+                    <button id="exportPdfBtn" class="btn-secondary">
+                        <i class="ph ph-file-pdf"></i> Export PDF
+                    </button>
+                </div>
+            </div>
+
+            <!-- KPI Summary Cards -->
+            <div class="metrics-grid" id="kpiGrid">
+                <div class="metric-card kpi-card">
+                    <div class="kpi-header">
+                        <div class="kpi-icon fuel"><i class="ph ph-gas-pump"></i></div>
+                        <span class="kpi-trend up"><i class="ph ph-trend-up"></i> 8.2%</span>
+                    </div>
+                    <div class="metric-value" id="kpiFuelEff">6.8 km/L</div>
+                    <div class="metric-title">Avg Fuel Efficiency</div>
+                    <div class="kpi-subtitle">Distance / Fuel consumed</div>
+                </div>
+                <div class="metric-card kpi-card">
+                    <div class="kpi-header">
+                        <div class="kpi-icon utilization"><i class="ph ph-chart-pie-slice"></i></div>
+                        <span class="kpi-trend up"><i class="ph ph-trend-up"></i> 3.1%</span>
+                    </div>
+                    <div class="metric-value" id="kpiUtilization">78%</div>
+                    <div class="metric-title">Fleet Utilization</div>
+                    <div class="kpi-subtitle">Active vehicles / Total fleet</div>
+                </div>
+                <div class="metric-card kpi-card">
+                    <div class="kpi-header">
+                        <div class="kpi-icon cost"><i class="ph ph-currency-dollar"></i></div>
+                        <span class="kpi-trend down"><i class="ph ph-trend-down"></i> 4.5%</span>
+                    </div>
+                    <div class="metric-value" id="kpiOpCost">$12,840</div>
+                    <div class="metric-title">Operational Cost</div>
+                    <div class="kpi-subtitle">Fuel + Maintenance + Misc</div>
+                </div>
+                <div class="metric-card kpi-card">
+                    <div class="kpi-header">
+                        <div class="kpi-icon roi"><i class="ph ph-chart-line-up"></i></div>
+                        <span class="kpi-trend up"><i class="ph ph-trend-up"></i> 12.7%</span>
+                    </div>
+                    <div class="metric-value" id="kpiROI">24.3%</div>
+                    <div class="metric-title">Avg Vehicle ROI</div>
+                    <div class="kpi-subtitle">(Revenue − Costs) / Acquisition</div>
+                </div>
+            </div>
+
+            <!-- Charts Row -->
+            <div class="report-grid">
+                <!-- Fuel Efficiency Chart -->
+                <div class="report-card">
+                    <div class="report-card-header">
+                        <h3>Fuel Efficiency Trend</h3>
+                        <div class="filter-tabs">
+                            <button class="filter-tab active" data-chart="fuel" data-range="6m">6M</button>
+                            <button class="filter-tab" data-chart="fuel" data-range="1y">1Y</button>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <svg id="fuelChart" class="svg-chart" viewBox="0 0 560 220" preserveAspectRatio="none"></svg>
+                        <div class="chart-legend">
+                            <span class="legend-dot" style="background:#4F46E5"></span> km/L
+                            <span class="legend-dot" style="background:#10B981; margin-left: 1rem;"></span> Target
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fleet Utilization Chart -->
+                <div class="report-card">
+                    <div class="report-card-header">
+                        <h3>Fleet Utilization</h3>
+                    </div>
+                    <div class="chart-container">
+                        <div class="donut-wrapper">
+                            <svg id="utilizationDonut" viewBox="0 0 160 160" class="donut-svg">
+                                <circle cx="80" cy="80" r="60" fill="none" stroke="var(--border)" stroke-width="6"
+                                    opacity="0.3" />
+                                <circle id="donutActive" cx="80" cy="80" r="60" fill="none" stroke="#4F46E5"
+                                    stroke-width="18" stroke-dasharray="0 377" stroke-dashoffset="94.25"
+                                    stroke-linecap="round"
+                                    style="transition: stroke-dasharray 1.5s ease, stroke-dashoffset 1.5s ease;" />
+                                <circle id="donutIdle" cx="80" cy="80" r="60" fill="none" stroke="#FBBF24"
+                                    stroke-width="18" stroke-dasharray="0 377" stroke-dashoffset="94.25"
+                                    stroke-linecap="round"
+                                    style="transition: stroke-dasharray 1.5s ease, stroke-dashoffset 1.5s ease;" />
+                                <circle id="donutMaint" cx="80" cy="80" r="60" fill="none"
+                                    stroke="var(--text-secondary)" stroke-width="18" stroke-dasharray="0 377"
+                                    stroke-dashoffset="94.25" stroke-linecap="round"
+                                    style="transition: stroke-dasharray 1.5s ease, stroke-dashoffset 1.5s ease;" />
+                                <text x="80" y="76" text-anchor="middle" class="donut-label">78%</text>
+                                <text x="80" y="94" text-anchor="middle" class="donut-sublabel">Utilized</text>
+                            </svg>
+                            <div class="donut-legend">
+                                <div class="donut-legend-item"><span class="legend-dot"
+                                        style="background:#4F46E5"></span> Active (18)</div>
+                                <div class="donut-legend-item"><span class="legend-dot"
+                                        style="background:#FBBF24"></span> Idle (3)</div>
+                                <div class="donut-legend-item"><span class="legend-dot"
+                                        style="background:var(--text-secondary)"></span> Maintenance (2)</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Operational Cost Breakdown -->
+            <div class="report-grid">
+                <div class="report-card">
+                    <div class="report-card-header">
+                        <h3>Operational Cost Breakdown</h3>
+                    </div>
+                    <div class="chart-container">
+                        <svg id="costBarChart" class="svg-chart" viewBox="0 0 560 220" preserveAspectRatio="none"></svg>
+                        <div class="chart-legend">
+                            <span class="legend-dot"
+                                style="background:linear-gradient(135deg, #4F46E5, #818CF8)"></span> Fuel
+                            <span class="legend-dot"
+                                style="background:linear-gradient(135deg, #EF4444, #F97316); margin-left: 1rem;"></span>
+                            Maintenance
+                            <span class="legend-dot"
+                                style="background:linear-gradient(135deg, #8B5CF6, #C084FC); margin-left: 1rem;"></span>
+                            Other
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ROI per Vehicle -->
+                <div class="report-card">
+                    <div class="report-card-header">
+                        <h3>Vehicle ROI Rankings</h3>
+                        <span class="report-badge">Top 5</span>
+                    </div>
+                    <div class="roi-list" id="roiList">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Full Data Table -->
+            <div class="table-container report-table-container">
+                <div class="table-header">
+                    <h3 class="section-title">Vehicle Performance Details</h3>
+                    <div class="header-actions">
+                        <div class="search-box table-search">
+                            <i class="ph ph-magnifying-glass"></i>
+                            <input type="text" id="tableSearchInput" placeholder="Search vehicle...">
+                        </div>
+                    </div>
+                </div>
+                <div style="overflow-x: auto;">
+                    <table id="reportTable">
+                        <thead>
+                            <tr>
+                                <th>Vehicle</th>
+                                <th>Distance (km)</th>
+                                <th>Fuel (L)</th>
+                                <th>Efficiency (km/L)</th>
+                                <th>Fuel Cost</th>
+                                <th>Maintenance Cost</th>
+                                <th>Revenue</th>
+                                <th>Acq. Cost</th>
+                                <th>ROI</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reportTableBody">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Floating Tooltip -->
+    <div id="chartTooltip" class="chart-tooltip"></div>
+
+    <script>
+        // ===== MOCK DATA BY RANGE =====
+        const dataByRange = {
+            month: {
+                kpis: {
+                    fuel: 7.1,
+                    fuelTrend: '<i class="ph ph-trend-up"></i> 10.5%',
+                    fuelTrendClass: 'up',
+                    utilization: 82,
+                    utilTrend: '<i class="ph ph-trend-up"></i> 4.8%',
+                    utilTrendClass: 'up',
+                    opCost: 3850,
+                    costTrend: '<i class="ph ph-trend-down"></i> 6.2%',
+                    costTrendClass: 'down',
+                    roi: 28.4,
+                    roiTrend: '<i class="ph ph-trend-up"></i> 15.2%',
+                    roiTrendClass: 'up'
+                },
+                donut: { active: 19, idle: 2, maint: 1, activePct: 82, idlePct: 9 },
+                fuelChart: {
+                    data: [6.5, 6.7, 6.9, 6.8, 7.2, 7.1],
+                    months: ['Jun 5', 'Jun 10', 'Jun 15', 'Jun 20', 'Jun 25', 'Jun 30'],
+                    target: 7.0,
+                    minY: 5,
+                    maxY: 8
+                },
+                costChart: {
+                    months: ['Jun 5', 'Jun 10', 'Jun 15', 'Jun 20', 'Jun 25', 'Jun 30'],
+                    fuel: [1200, 1100, 1400, 1300, 1250, 1500],
+                    maint: [400, 600, 300, 800, 450, 500],
+                    other: [150, 100, 200, 120, 180, 160],
+                    maxVal: 3000
+                },
+                vehicles: [
+                    { id: 'TRK-001', model: 'Volvo FH16', distance: 3100, fuel: 430, fuelCost: 650, maintCost: 200, otherCost: 50, revenue: 4600, acqCost: 45000 },
+                    { id: 'TRK-002', model: 'Scania R500', distance: 2700, fuel: 395, fuelCost: 600, maintCost: 150, otherCost: 40, revenue: 4100, acqCost: 42000 },
+                    { id: 'TRK-003', model: 'MAN TGX', distance: 2400, fuel: 360, fuelCost: 540, maintCost: 300, otherCost: 80, revenue: 3700, acqCost: 38000 },
+                    { id: 'VAN-004', model: 'Mercedes Sprinter', distance: 1800, fuel: 180, fuelCost: 270, maintCost: 100, otherCost: 20, revenue: 2500, acqCost: 28000 },
+                    { id: 'TRK-005', model: 'DAF XF', distance: 2800, fuel: 400, fuelCost: 600, maintCost: 180, otherCost: 60, revenue: 4300, acqCost: 40000 },
+                    { id: 'VAN-006', model: 'Ford Transit', distance: 1700, fuel: 160, fuelCost: 240, maintCost: 90, otherCost: 30, revenue: 2100, acqCost: 24000 },
+                    { id: 'TRK-007', model: 'Iveco S-Way', distance: 2200, fuel: 345, fuelCost: 520, maintCost: 220, otherCost: 70, revenue: 3400, acqCost: 36000 },
+                    { id: 'TRK-008', model: 'Kenworth T680', distance: 3300, fuel: 460, fuelCost: 690, maintCost: 170, otherCost: 40, revenue: 5000, acqCost: 48000 },
+                    { id: 'VAN-009', model: 'Renault Master', distance: 1350, fuel: 145, fuelCost: 220, maintCost: 80, otherCost: 20, revenue: 1800, acqCost: 22000 },
+                    { id: 'TRK-010', model: 'Peterbilt 579', distance: 3500, fuel: 525, fuelCost: 790, maintCost: 270, otherCost: 100, revenue: 5200, acqCost: 52000 }
+                ]
+            },
+            quarter: {
+                kpis: {
+                    fuel: 6.8,
+                    fuelTrend: '<i class="ph ph-trend-up"></i> 8.2%',
+                    fuelTrendClass: 'up',
+                    utilization: 78,
+                    utilTrend: '<i class="ph ph-trend-up"></i> 3.1%',
+                    utilTrendClass: 'up',
+                    opCost: 12840,
+                    costTrend: '<i class="ph ph-trend-down"></i> 4.5%',
+                    costTrendClass: 'down',
+                    roi: 24.3,
+                    roiTrend: '<i class="ph ph-trend-up"></i> 12.7%',
+                    roiTrendClass: 'up'
+                },
+                donut: { active: 18, idle: 3, maint: 2, activePct: 78, idlePct: 13 },
+                fuelChart: {
+                    data: [5.8, 6.1, 6.4, 6.2, 6.7, 6.8],
+                    months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                    target: 7.0,
+                    minY: 5,
+                    maxY: 8
+                },
+                costChart: {
+                    months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                    fuel: [4200, 3800, 4500, 4100, 3900, 4600],
+                    maint: [1800, 2200, 1500, 2800, 1700, 2100],
+                    other: [600, 500, 700, 550, 620, 580],
+                    maxVal: 8000
+                },
+                vehicles: [
+                    { id: 'TRK-001', model: 'Volvo FH16', distance: 12400, fuel: 1720, fuelCost: 2580, maintCost: 850, otherCost: 210, revenue: 18500, acqCost: 45000 },
+                    { id: 'TRK-002', model: 'Scania R500', distance: 10800, fuel: 1580, fuelCost: 2370, maintCost: 620, otherCost: 180, revenue: 16200, acqCost: 42000 },
+                    { id: 'TRK-003', model: 'MAN TGX', distance: 9600, fuel: 1440, fuelCost: 2160, maintCost: 1200, otherCost: 350, revenue: 14800, acqCost: 38000 },
+                    { id: 'VAN-004', model: 'Mercedes Sprinter', distance: 7200, fuel: 720, fuelCost: 1080, maintCost: 420, otherCost: 90, revenue: 9800, acqCost: 28000 },
+                    { id: 'TRK-005', model: 'DAF XF', distance: 11200, fuel: 1600, fuelCost: 2400, maintCost: 780, otherCost: 260, revenue: 17100, acqCost: 40000 },
+                    { id: 'VAN-006', model: 'Ford Transit', distance: 6800, fuel: 640, fuelCost: 960, maintCost: 380, otherCost: 120, revenue: 8400, acqCost: 24000 },
+                    { id: 'TRK-007', model: 'Iveco S-Way', distance: 8900, fuel: 1380, fuelCost: 2070, maintCost: 950, otherCost: 280, revenue: 13600, acqCost: 36000 },
+                    { id: 'TRK-008', model: 'Kenworth T680', distance: 13200, fuel: 1850, fuelCost: 2775, maintCost: 700, otherCost: 190, revenue: 19800, acqCost: 48000 },
+                    { id: 'VAN-009', model: 'Renault Master', distance: 5400, fuel: 580, fuelCost: 870, maintCost: 310, otherCost: 80, revenue: 7200, acqCost: 22000 },
+                    { id: 'TRK-010', model: 'Peterbilt 579', distance: 14000, fuel: 2100, fuelCost: 3150, maintCost: 1100, otherCost: 400, revenue: 21000, acqCost: 52000 }
+                ]
+            },
+            year: {
+                kpis: {
+                    fuel: 6.6,
+                    fuelTrend: '<i class="ph ph-trend-up"></i> 5.4%',
+                    fuelTrendClass: 'up',
+                    utilization: 75,
+                    utilTrend: '<i class="ph ph-trend-up"></i> 1.2%',
+                    utilTrendClass: 'up',
+                    opCost: 48600,
+                    costTrend: '<i class="ph ph-trend-up"></i> 2.1%',
+                    costTrendClass: 'up',
+                    roi: 22.8,
+                    roiTrend: '<i class="ph ph-trend-up"></i> 8.5%',
+                    roiTrendClass: 'up'
+                },
+                donut: { active: 17, idle: 4, maint: 2, activePct: 74, idlePct: 17 },
+                fuelChart: {
+                    data: [5.6, 5.8, 5.9, 6.1, 6.0, 6.2, 6.3, 6.5, 6.4, 6.6, 6.7, 6.8],
+                    months: ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                    target: 7.0,
+                    minY: 5,
+                    maxY: 8
+                },
+                costChart: {
+                    months: ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                    fuel: [3900, 4100, 4000, 4300, 4200, 4500, 4200, 3800, 4500, 4100, 3900, 4600],
+                    maint: [1600, 1900, 1700, 2200, 2000, 2400, 1800, 2200, 1500, 2800, 1700, 2100],
+                    other: [500, 550, 520, 600, 580, 650, 600, 500, 700, 550, 620, 580],
+                    maxVal: 9000
+                },
+                vehicles: [
+                    { id: 'TRK-001', model: 'Volvo FH16', distance: 48500, fuel: 7300, fuelCost: 11000, maintCost: 3500, otherCost: 800, revenue: 74000, acqCost: 45000 },
+                    { id: 'TRK-002', model: 'Scania R500', distance: 43000, fuel: 6500, fuelCost: 9800, maintCost: 2600, otherCost: 750, revenue: 65000, acqCost: 42000 },
+                    { id: 'TRK-003', model: 'MAN TGX', distance: 38000, fuel: 5800, fuelCost: 8700, maintCost: 4800, otherCost: 1400, revenue: 59000, acqCost: 38000 },
+                    { id: 'VAN-004', model: 'Mercedes Sprinter', distance: 28000, fuel: 2850, fuelCost: 4200, maintCost: 1600, otherCost: 350, revenue: 38000, acqCost: 28000 },
+                    { id: 'TRK-005', model: 'DAF XF', distance: 44000, fuel: 6600, fuelCost: 9900, maintCost: 3100, otherCost: 1000, revenue: 68000, acqCost: 40000 },
+                    { id: 'VAN-006', model: 'Ford Transit', distance: 26000, fuel: 2450, fuelCost: 3700, maintCost: 1500, otherCost: 480, revenue: 33000, acqCost: 24000 },
+                    { id: 'TRK-007', model: 'Iveco S-Way', distance: 35000, fuel: 5300, fuelCost: 8000, maintCost: 3800, otherCost: 1100, revenue: 54000, acqCost: 36000 },
+                    { id: 'TRK-008', model: 'Kenworth T680', distance: 51000, fuel: 7600, fuelCost: 11400, maintCost: 2800, otherCost: 800, revenue: 79000, acqCost: 48000 },
+                    { id: 'VAN-009', model: 'Renault Master', distance: 21000, fuel: 2250, fuelCost: 3400, maintCost: 1200, otherCost: 300, revenue: 28000, acqCost: 22000 },
+                    { id: 'TRK-010', model: 'Peterbilt 579', distance: 55000, fuel: 8300, fuelCost: 12500, maintCost: 4400, otherCost: 1600, revenue: 84000, acqCost: 52000 }
+                ]
+            },
+            all: {
+                kpis: {
+                    fuel: 6.4,
+                    fuelTrend: '<i class="ph ph-trend-up"></i> 3.8%',
+                    fuelTrendClass: 'up',
+                    utilization: 72,
+                    utilTrend: '<i class="ph ph-trend-down"></i> 0.5%',
+                    utilTrendClass: 'down',
+                    opCost: 198500,
+                    costTrend: '<i class="ph ph-trend-up"></i> 1.5%',
+                    costTrendClass: 'up',
+                    roi: 20.6,
+                    roiTrend: '<i class="ph ph-trend-up"></i> 4.2%',
+                    roiTrendClass: 'up'
+                },
+                donut: { active: 16, idle: 5, maint: 2, activePct: 70, idlePct: 22 },
+                fuelChart: {
+                    data: [5.2, 5.5, 5.8, 6.1, 6.3, 6.4],
+                    months: ['2021', '2022', '2023', '2024', '2025', '2026'],
+                    target: 7.0,
+                    minY: 4,
+                    maxY: 8
+                },
+                costChart: {
+                    months: ['2021', '2022', '2023', '2024', '2025', '2026'],
+                    fuel: [18000, 24000, 32000, 45000, 52000, 68000],
+                    maint: [12000, 15000, 18000, 22000, 28000, 34000],
+                    other: [4000, 5000, 6000, 8000, 10000, 12000],
+                    maxVal: 120000
+                },
+                vehicles: [
+                    { id: 'TRK-001', model: 'Volvo FH16', distance: 198000, fuel: 31000, fuelCost: 46000, maintCost: 15000, otherCost: 4200, revenue: 290000, acqCost: 45000 },
+                    { id: 'TRK-002', model: 'Scania R500', distance: 172000, fuel: 26000, fuelCost: 39000, maintCost: 11000, otherCost: 3800, revenue: 250000, acqCost: 42000 },
+                    { id: 'TRK-003', model: 'MAN TGX', distance: 154000, fuel: 23500, fuelCost: 35000, maintCost: 20000, otherCost: 6500, revenue: 230000, acqCost: 38000 },
+                    { id: 'VAN-004', model: 'Mercedes Sprinter', distance: 112000, fuel: 11500, fuelCost: 17000, maintCost: 6800, otherCost: 1800, revenue: 150000, acqCost: 28000 },
+                    { id: 'TRK-005', model: 'DAF XF', distance: 178000, fuel: 27000, fuelCost: 40000, maintCost: 13500, otherCost: 4500, revenue: 260000, acqCost: 40000 },
+                    { id: 'VAN-006', model: 'Ford Transit', distance: 104000, fuel: 9800, fuelCost: 14500, maintCost: 6200, otherCost: 2100, revenue: 130000, acqCost: 24000 },
+                    { id: 'TRK-007', model: 'Iveco S-Way', distance: 142000, fuel: 21500, fuelCost: 32000, maintCost: 16000, otherCost: 5000, revenue: 210000, acqCost: 36000 },
+                    { id: 'TRK-008', model: 'Kenworth T680', distance: 208000, fuel: 32500, fuelCost: 48000, maintCost: 12000, otherCost: 4000, revenue: 310000, acqCost: 48000 },
+                    { id: 'VAN-009', model: 'Renault Master', distance: 86000, fuel: 9200, fuelCost: 13800, maintCost: 5100, otherCost: 1400, revenue: 110000, acqCost: 22000 },
+                    { id: 'TRK-010', model: 'Peterbilt 579', distance: 224000, fuel: 34500, fuelCost: 51000, maintCost: 18500, otherCost: 7200, revenue: 330000, acqCost: 52000 }
+                ]
+            }
+        };
+
+        // Precompute derived fields for all ranges
+        Object.keys(dataByRange).forEach(key => {
+            dataByRange[key].vehicles.forEach(v => {
+                v.efficiency = (v.distance / v.fuel).toFixed(1);
+                v.totalCost = v.fuelCost + v.maintCost + v.otherCost;
+                v.roi = (((v.revenue - (v.maintCost + v.fuelCost)) / v.acqCost) * 100).toFixed(1);
+            });
+        });
+
+        // Global State
+        let activeRange = 'quarter';
+        let activeVehicles = [];
+
+        // Tooltip Elements
+        const tooltip = document.getElementById('chartTooltip');
+
+        function showTooltip(e, content) {
+            tooltip.innerHTML = content;
+            tooltip.style.opacity = '1';
+            tooltip.style.transform = 'translate(-50%, -105%) scale(1)';
+            positionTooltip(e);
+        }
+
+        function positionTooltip(e) {
+            const rect = e.target.ownerSVGElement.getBoundingClientRect();
+            const scrollLeft = window.pageXOffset || document.documentElement.scrollLeft;
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+
+            // Render tooltip relative to viewport client coordinates
+            tooltip.style.left = `${e.clientX + scrollLeft}px`;
+            tooltip.style.top = `${e.clientY + scrollTop - 8}px`;
+        }
+
+        function hideTooltip() {
+            tooltip.style.opacity = '0';
+            tooltip.style.transform = 'translate(-50%, -105%) scale(0.95)';
+        }
+
+        // Count up animation helper
+        function animateValue(id, start, end, duration, formatFn) {
+            const obj = document.getElementById(id);
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                const currentVal = progress * (end - start) + start;
+                obj.textContent = formatFn ? formatFn(currentVal) : Math.floor(currentVal);
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                } else {
+                    obj.textContent = formatFn ? formatFn(end) : end;
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        // Helper to draw a smooth cubic bezier curve
+        function getBezierPath(points) {
+            if (points.length === 0) return '';
+            let d = `M ${points[0].x} ${points[0].y}`;
+            for (let i = 0; i < points.length - 1; i++) {
+                const p0 = points[i];
+                const p1 = points[i + 1];
+                // Smooth interpolation horizontal control points
+                const cp1x = p0.x + (p1.x - p0.x) * 0.45;
+                const cp1y = p0.y;
+                const cp2x = p0.x + (p1.x - p0.x) * 0.55;
+                const cp2y = p1.y;
+                d += ` C ${cp1x} ${cp1y}, ${cp2x} ${cp2y}, ${p1.x} ${p1.y}`;
+            }
+            return d;
+        }
+
+        // ===== DRAW FUEL EFFICIENCY CHART =====
+        function drawFuelChart() {
+            const chartData = dataByRange[activeRange].fuelChart;
+            const svg = document.getElementById('fuelChart');
+            if (!svg) return;
+
+            const w = 560, h = 220, pad = 40, top = 20;
+            const plotW = w - pad * 2, plotH = h - top - 30;
+            const minY = chartData.minY, maxY = chartData.maxY;
+
+            const scaleX = i => pad + (i / (chartData.data.length - 1)) * plotW;
+            const scaleY = v => top + plotH - ((v - minY) / (maxY - minY)) * plotH;
+
+            let markup = '';
+
+            // Grid lines & Y labels
+            for (let v = minY; v <= maxY; v += 0.5) {
+                const y = scaleY(v);
+                markup += `<line x1="${pad}" y1="${y}" x2="${w - pad}" y2="${y}" stroke="var(--border)" stroke-width="0.5" stroke-dasharray="4 4" opacity="0.6"/>`;
+                if (v % 1 === 0 || v === minY || v === maxY) {
+                    markup += `<text x="${pad - 10}" y="${y + 4}" fill="var(--text-secondary)" font-size="10" font-family="'Inter', sans-serif" text-anchor="end">${v}</text>`;
+                }
+            }
+
+            // X labels (draw less items on mobile/yearly if overlapping)
+            chartData.months.forEach((m, i) => {
+                const showX = chartData.data.length > 8 ? (i % 2 === 0) : true;
+                if (showX) {
+                    markup += `<text x="${scaleX(i)}" y="${h - 5}" fill="var(--text-secondary)" font-size="10" font-family="'Inter', sans-serif" text-anchor="middle">${m}</text>`;
+                }
+            });
+
+            // Target line
+            const ty = scaleY(chartData.target);
+            markup += `<line x1="${pad}" y1="${ty}" x2="${w - pad}" y2="${ty}" stroke="#10B981" stroke-width="1.25" stroke-dasharray="6 4"/>`;
+            markup += `<text x="${w - pad - 40}" y="${ty - 6}" fill="#10B981" font-size="9" font-family="'Inter', sans-serif" font-weight="600">Target (7.0)</text>`;
+
+            // Data Points Array
+            const points = chartData.data.map((v, i) => ({ x: scaleX(i), y: scaleY(v) }));
+            const curveD = getBezierPath(points);
+
+            // Area fill (under the Bezier curve)
+            const fillD = `${curveD} L ${scaleX(chartData.data.length - 1)} ${scaleY(minY)} L ${scaleX(0)} ${scaleY(minY)} Z`;
+            markup += `<defs>
+                <linearGradient id="fuelGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#4F46E5" stop-opacity="0.25"/>
+                    <stop offset="100%" stop-color="#4F46E5" stop-opacity="0"/>
+                </linearGradient>
+            </defs>`;
+            markup += `<path id="fuelAreaPath" d="${fillD}" fill="url(#fuelGrad)" />`;
+
+            // Draw line path
+            markup += `<path id="fuelLinePath" d="${curveD}" fill="none" stroke="#4F46E5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
+
+            // Add crosshair line and snapping overlay tracker
+            markup += `<line class="chart-crosshair" id="fuelCrosshair" x1="${pad}" y1="${top}" x2="${pad}" y2="${top + plotH}"></line>`;
+            markup += `<rect id="fuelChartOverlay" x="${pad}" y="${top}" width="${plotW}" height="${plotH}" fill="transparent" style="cursor: crosshair; pointer-events: all;"></rect>`;
+
+            // Render interactive circles
+            points.forEach((pt, i) => {
+                // Glowing background / point indicator
+                markup += `<circle class="chart-point" cx="${pt.x}" cy="${pt.y}" r="4.5" fill="#4F46E5" stroke="var(--surface)" stroke-width="2"/>`;
+            });
+
+            svg.innerHTML = markup;
+
+            // Trigger stroke drawing animation
+            const path = document.getElementById('fuelLinePath');
+            const area = document.getElementById('fuelAreaPath');
+            if (path) {
+                const len = path.getTotalLength();
+                path.style.strokeDasharray = len;
+                path.style.strokeDashoffset = len;
+                path.getBoundingClientRect(); // Trigger reflow
+                path.style.transition = 'stroke-dashoffset 1.2s cubic-bezier(0.4, 0, 0.2, 1)';
+                path.style.strokeDashoffset = '0';
+            }
+            if (area) {
+                area.style.opacity = '0';
+                area.getBoundingClientRect(); // Trigger reflow
+                area.style.transition = 'opacity 1.5s ease-out';
+                area.style.opacity = '1';
+            }
+
+            // Snapping tracking crosshair line logic
+            const overlay = svg.querySelector('#fuelChartOverlay');
+            const crosshair = svg.querySelector('#fuelCrosshair');
+
+            if (overlay && crosshair) {
+                const handleMove = (e) => {
+                    const rect = svg.getBoundingClientRect();
+                    const mouseX = e.clientX - rect.left;
+                    const svgX = (mouseX / rect.width) * w;
+
+                    let closestIdx = 0;
+                    let minDiff = Infinity;
+                    points.forEach((pt, idx) => {
+                        const diff = Math.abs(pt.x - svgX);
+                        if (diff < minDiff) {
+                            minDiff = diff;
+                            closestIdx = idx;
+                        }
+                    });
+
+                    const pt = points[closestIdx];
+                    const monthVal = chartData.months[closestIdx];
+                    const dataVal = chartData.data[closestIdx];
+
+                    // Position crosshair
+                    crosshair.setAttribute('x1', pt.x);
+                    crosshair.setAttribute('x2', pt.x);
+                    crosshair.style.opacity = '1';
+
+                    // Update circle radius/fill style for selected point
+                    svg.querySelectorAll('.chart-point').forEach((circle, idx) => {
+                        if (idx === closestIdx) {
+                            circle.setAttribute('r', '6.5');
+                            circle.style.fill = '#FFFFFF';
+                            circle.style.stroke = '#4F46E5';
+                            circle.style.strokeWidth = '3.5px';
+                            circle.style.filter = 'drop-shadow(0 0 6px rgba(79, 70, 229, 0.6))';
+                        } else {
+                            circle.setAttribute('r', '4.5');
+                            circle.style.fill = '#4F46E5';
+                            circle.style.stroke = 'var(--surface)';
+                            circle.style.strokeWidth = '2px';
+                            circle.style.filter = 'none';
+                        }
+                    });
+
+                    // Position snapping tooltip
+                    const scrollLeft = window.pageXOffset || document.documentElement.scrollLeft;
+                    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+                    const pointScreenX = rect.left + (pt.x * rect.width / w) + scrollLeft;
+                    const pointScreenY = rect.top + (pt.y * rect.height / h) + scrollTop;
+
+                    tooltip.innerHTML = `<strong>${monthVal}</strong><br/>${dataVal} km/L`;
+                    tooltip.style.opacity = '1';
+                    tooltip.style.transform = 'translate(-50%, -105%) scale(1)';
+                    tooltip.style.left = `${pointScreenX}px`;
+                    tooltip.style.top = `${pointScreenY - 8}px`;
+                };
+
+                overlay.addEventListener('mousemove', handleMove);
+                overlay.addEventListener('mouseenter', handleMove);
+
+                overlay.addEventListener('mouseleave', () => {
+                    crosshair.style.opacity = '0';
+                    hideTooltip();
+                    svg.querySelectorAll('.chart-point').forEach((circle) => {
+                        circle.setAttribute('r', '4.5');
+                        circle.style.fill = '#4F46E5';
+                        circle.style.stroke = 'var(--surface)';
+                        circle.style.strokeWidth = '2px';
+                        circle.style.filter = 'none';
+                    });
+                });
+            }
+        }
+
+        // ===== DRAW OPERATIONAL COST BAR CHART =====
+        function drawCostChart() {
+            const chartData = dataByRange[activeRange].costChart;
+            const svg = document.getElementById('costBarChart');
+            if (!svg) return;
+
+            const w = 560, h = 220, pad = 50, top = 20;
+            const plotW = w - pad * 2, plotH = h - top - 30;
+            const maxVal = chartData.maxVal;
+            const groupW = plotW / chartData.months.length;
+            const barW = Math.max(6, Math.min(14, groupW / 4.5));
+
+            let markup = `<defs>
+                <linearGradient id="fuelGradBar" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#4F46E5"/>
+                    <stop offset="100%" stop-color="#818CF8"/>
+                </linearGradient>
+                <linearGradient id="maintGradBar" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#EF4444"/>
+                    <stop offset="100%" stop-color="#F97316"/>
+                </linearGradient>
+                <linearGradient id="otherGradBar" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#8B5CF6"/>
+                    <stop offset="100%" stop-color="#C084FC"/>
+                </linearGradient>
+            </defs>`;
+
+            // Y axis grid lines & values
+            for (let v = 0; v <= maxVal; v += maxVal / 4) {
+                const y = top + plotH - (v / maxVal) * plotH;
+                markup += `<line x1="${pad}" y1="${y}" x2="${w - pad}" y2="${y}" stroke="var(--border)" stroke-width="0.5" stroke-dasharray="4 4" opacity="0.6"/>`;
+
+                let label = '';
+                if (v >= 1000) {
+                    label = `$${(v / 1000).toFixed(0)}k`;
+                } else {
+                    label = `$${v}`;
+                }
+                markup += `<text x="${pad - 10}" y="${y + 4}" fill="var(--text-secondary)" font-size="10" font-family="'Inter', sans-serif" text-anchor="end">${label}</text>`;
+            }
+
+            // X Labels and Bars
+            chartData.months.forEach((m, i) => {
+                const cx = pad + groupW * i + groupW / 2;
+                const showX = chartData.months.length > 8 ? (i % 2 === 0) : true;
+                if (showX) {
+                    markup += `<text x="${cx}" y="${h - 5}" fill="var(--text-secondary)" font-size="10" font-family="'Inter', sans-serif" text-anchor="middle">${m}</text>`;
+                }
+
+                const drawBar = (val, offset, color, category) => {
+                    const bh = (val / maxVal) * plotH;
+                    const y = top + plotH - bh;
+
+                    // Create standard rect bar with custom animated classes
+                    markup += `<rect class="bar-rect" x="${cx + offset}" y="${y}" width="${barW}" height="${bh}" rx="3" ry="3" fill="${color}" opacity="0.85" data-label="${m} (${category})" data-value="$${val.toLocaleString()}" style="cursor: pointer;">
+                        <animate attributeName="height" from="0" to="${bh}" dur="0.8s" fill="freeze"/>
+                        <animate attributeName="y" from="${top + plotH}" to="${y}" dur="0.8s" fill="freeze"/>
+                    </rect>`;
+                };
+
+                // Offset calculation for grouped bars using gradients
+                drawBar(chartData.fuel[i], -barW * 1.5, 'url(#fuelGradBar)', 'Fuel');
+                drawBar(chartData.maint[i], -barW * 0.2, 'url(#maintGradBar)', 'Maintenance');
+                drawBar(chartData.other[i], barW * 1.1, 'url(#otherGradBar)', 'Other');
+            });
+
+            svg.innerHTML = markup;
+
+            // Hook tooltips
+            svg.querySelectorAll('.bar-rect').forEach(rect => {
+                rect.addEventListener('mouseenter', (e) => {
+                    const label = e.target.getAttribute('data-label');
+                    const val = e.target.getAttribute('data-value');
+                    showTooltip(e, `<strong>${label}</strong><br/>Cost: ${val}`);
+                });
+                rect.addEventListener('mousemove', (e) => positionTooltip(e));
+                rect.addEventListener('mouseleave', () => hideTooltip());
+            });
+        }
+
+        // ===== DRAW DONUT CHART =====
+        function drawDonutChart() {
+            const data = dataByRange[activeRange].donut;
+            const circ = 2 * Math.PI * 60; // 376.99
+
+            const activePct = data.activePct;
+            const idlePct = data.idlePct;
+            const maintPct = 100 - activePct - idlePct;
+
+            const activeStroke = circ * (activePct / 100);
+            const idleStroke = circ * (idlePct / 100);
+            const maintStroke = circ * (maintPct / 100);
+
+            const activeCircle = document.getElementById('donutActive');
+            const idleCircle = document.getElementById('donutIdle');
+            const maintCircle = document.getElementById('donutMaint');
+
+            const startOffset = 94.25;
+
+            if (activeCircle && idleCircle && maintCircle) {
+                // Active starts at 12 o'clock
+                activeCircle.setAttribute('stroke-dasharray', `${activeStroke} ${circ}`);
+                activeCircle.setAttribute('stroke-dashoffset', `${startOffset}`);
+
+                // Idle starts immediately after Active
+                idleCircle.setAttribute('stroke-dasharray', `${idleStroke} ${circ}`);
+                idleCircle.setAttribute('stroke-dashoffset', `${startOffset - activeStroke}`);
+
+                // Maintenance starts immediately after Idle
+                maintCircle.setAttribute('stroke-dasharray', `${maintStroke} ${circ}`);
+                maintCircle.setAttribute('stroke-dashoffset', `${startOffset - activeStroke - idleStroke}`);
+            }
+
+            // Legend labels
+            const legend = document.querySelector('.donut-legend');
+            if (legend) {
+                legend.innerHTML = `
+                    <div class="donut-legend-item"><span class="legend-dot" style="background:#4F46E5"></span> Active (${data.active})</div>
+                    <div class="donut-legend-item"><span class="legend-dot" style="background:#FBBF24"></span> Idle (${data.idle})</div>
+                    <div class="donut-legend-item"><span class="legend-dot" style="background:var(--text-secondary)"></span> Maintenance (${data.maint})</div>
+                `;
+            }
+
+            // Central percentage value
+            const labelEl = document.querySelector('.donut-label');
+            const sublabelEl = document.querySelector('.donut-sublabel');
+            if (labelEl) {
+                labelEl.textContent = `${activePct}%`;
+            }
+            if (sublabelEl) {
+                sublabelEl.textContent = 'Utilized';
+            }
+
+            // Hook segment hovers to dynamically update center label
+            const updateCenter = (val, txt) => {
+                if (labelEl) labelEl.textContent = val;
+                if (sublabelEl) sublabelEl.textContent = txt;
+            };
+
+            const segments = [
+                { el: activeCircle, val: `${activePct}%`, label: 'Active', count: data.active },
+                { el: idleCircle, val: `${idlePct}%`, label: 'Idle', count: data.idle },
+                { el: maintCircle, val: `${maintPct.toFixed(0)}%`, label: 'Maint.', count: data.maint }
+            ];
+
+            segments.forEach(seg => {
+                if (!seg.el) return;
+
+                // Use onmouseenter/onmouseleave to avoid stacking handlers across dashboard updates
+                seg.el.onmouseenter = () => {
+                    updateCenter(`${seg.count}`, seg.label);
+                };
+                seg.el.onmouseleave = () => {
+                    updateCenter(`${activePct}%`, 'Utilized');
+                };
+            });
+        }
+
+        // ===== RENDER ROI RANKINGS =====
+        function renderRoiList() {
+            const roiList = document.getElementById('roiList');
+            if (!roiList) return;
+
+            const sorted = [...activeVehicles].sort((a, b) => parseFloat(b.roi) - parseFloat(a.roi)).slice(0, 5);
+            const maxRoi = Math.max(1, parseFloat(sorted[0].roi));
+
+            roiList.innerHTML = sorted.map((v, i) => {
+                const fillWidth = ((parseFloat(v.roi) / maxRoi) * 100).toFixed(0);
+                return `
+                <div class="roi-item" style="opacity: 0; transform: translateX(-10px); animation: slideInLeft 0.4s ease forwards ${i * 0.1}s;">
+                    <div class="roi-rank">#${i + 1}</div>
+                    <div class="roi-info">
+                        <div class="roi-vehicle">${v.id} <span>${v.model}</span></div>
+                        <div class="roi-bar-track">
+                            <div class="roi-bar-fill" style="width: 0%;" data-w="${fillWidth}%"></div>
+                        </div>
+                    </div>
+                    <div class="roi-value">${v.roi}%</div>
+                </div>
+                `;
+            }).join('');
+
+            // Trigger animation on ROI fills after render
+            setTimeout(() => {
+                roiList.querySelectorAll('.roi-bar-fill').forEach(bar => {
+                    bar.style.width = bar.getAttribute('data-w');
+                });
+            }, 100);
+        }
+
+        // ===== RENDER DATA TABLE =====
+        const tbody = document.getElementById('reportTableBody');
+        function renderTable(data) {
+            if (!tbody) return;
+            tbody.innerHTML = data.map((v, i) => `
+                <tr class="table-row-animate" style="opacity: 0; transform: translateY(10px); animation: fadeInUp 0.3s ease forwards ${Math.min(1.5, i * 0.04)}s;">
+                    <td><span class="vehicle-id">${v.id}</span><br><small style="color:var(--text-secondary)">${v.model}</small></td>
+                    <td>${v.distance.toLocaleString()}</td>
+                    <td>${v.fuel.toLocaleString()}</td>
+                    <td><span class="badge ${parseFloat(v.efficiency) >= 7 ? 'badge-available' : parseFloat(v.efficiency) >= 5 ? 'badge-shop' : 'badge-retired'}">${v.efficiency}</span></td>
+                    <td>$${v.fuelCost.toLocaleString()}</td>
+                    <td>$${v.maintCost.toLocaleString()}</td>
+                    <td>$${v.revenue.toLocaleString()}</td>
+                    <td>$${v.acqCost.toLocaleString()}</td>
+                    <td><span class="badge ${parseFloat(v.roi) >= 25 ? 'badge-available' : parseFloat(v.roi) >= 15 ? 'badge-trip' : 'badge-retired'}">${v.roi}%</span></td>
+                </tr>
+            `).join('');
+        }
+
+        // ===== UPDATE DASHBOARD CONTROLLER =====
+        let isFirstLoad = true;
+        function updateDashboard(rangeKey) {
+            activeRange = rangeKey;
+            const data = dataByRange[rangeKey];
+            activeVehicles = data.vehicles;
+
+            // Sync dateRangeFilter dropdown
+            const dateFilterSelect = document.getElementById('dateRangeFilter');
+            if (dateFilterSelect && dateFilterSelect.value !== rangeKey) {
+                dateFilterSelect.value = rangeKey;
+            }
+
+            // Sync fuel chart tabs
+            const tabs = document.querySelectorAll('.filter-tab[data-chart="fuel"]');
+            tabs.forEach(tab => {
+                const range = tab.getAttribute('data-range');
+                if ((range === '6m' && rangeKey === 'quarter') || (range === '1y' && rangeKey === 'year')) {
+                    tab.classList.add('active');
+                } else {
+                    tab.classList.remove('active');
+                }
+            });
+
+            // Animate KPI statistics count-up
+            if (isFirstLoad) {
+                // Initial counts from 0
+                animateValue('kpiFuelEff', 0, data.kpis.fuel, 1000, v => v.toFixed(1) + ' km/L');
+                animateValue('kpiUtilization', 0, data.kpis.utilization, 1000, v => Math.floor(v) + '%');
+                animateValue('kpiOpCost', 0, data.kpis.opCost, 1000, v => '$' + Math.floor(v).toLocaleString());
+                animateValue('kpiROI', 0, data.kpis.roi, 1000, v => v.toFixed(1) + '%');
+                isFirstLoad = false;
+            } else {
+                // Transition counts from previous values, or simply restart from 0 for fresh look
+                animateValue('kpiFuelEff', 0, data.kpis.fuel, 800, v => v.toFixed(1) + ' km/L');
+                animateValue('kpiUtilization', 0, data.kpis.utilization, 800, v => Math.floor(v) + '%');
+                animateValue('kpiOpCost', 0, data.kpis.opCost, 800, v => '$' + Math.floor(v).toLocaleString());
+                animateValue('kpiROI', 0, data.kpis.roi, 800, v => v.toFixed(1) + '%');
+            }
+
+            // Update KPI Trends indicators
+            const trendContainers = document.querySelectorAll('.kpi-trend');
+            const kpiKeys = ['fuelTrend', 'utilTrend', 'costTrend', 'roiTrend'];
+            const trendClassKeys = ['fuelTrendClass', 'utilTrendClass', 'costTrendClass', 'roiTrendClass'];
+
+            trendContainers.forEach((container, idx) => {
+                const key = kpiKeys[idx];
+                const classKey = trendClassKeys[idx];
+                container.className = `kpi-trend ${data.kpis[classKey]}`;
+                container.innerHTML = data.kpis[key];
+            });
+
+            // Redraw/Re-render charts & widgets
+            drawFuelChart();
+            drawCostChart();
+            drawDonutChart();
+            renderRoiList();
+
+            // Reset table search input and display full table
+            const tableSearchInput = document.getElementById('tableSearchInput');
+            if (tableSearchInput) tableSearchInput.value = '';
+            renderTable(activeVehicles);
+        }
+
+        // Initialize on load
+        updateDashboard('quarter');
+
+        // ===== EVENT LISTENERS =====
+
+        // Global Range select filter
+        document.getElementById('dateRangeFilter').addEventListener('change', (e) => {
+            updateDashboard(e.target.value);
+        });
+
+        // Local chart filter tabs
+        document.querySelectorAll('.filter-tab').forEach(tab => {
+            tab.addEventListener('click', (e) => {
+                const range = e.target.getAttribute('data-range');
+                if (range === '6m') {
+                    updateDashboard('quarter');
+                } else if (range === '1y') {
+                    updateDashboard('year');
+                }
+            });
+        });
+
+        // Table Search
+        document.getElementById('tableSearchInput').addEventListener('input', (e) => {
+            const q = e.target.value.toLowerCase();
+            const filtered = activeVehicles.filter(v => v.id.toLowerCase().includes(q) || v.model.toLowerCase().includes(q));
+            renderTable(filtered);
+        });
+
+        // Intersection Observer for scroll-triggered rendering & animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+
+                    // Trigger redraw of SVGs inside for smooth rendering animations
+                    if (entry.target.querySelector('#fuelChart')) {
+                        drawFuelChart();
+                    }
+                    if (entry.target.querySelector('#costBarChart')) {
+                        drawCostChart();
+                    }
+                    if (entry.target.querySelector('#utilizationDonut')) {
+                        drawDonutChart();
+                    }
+                }
+            });
+        }, { threshold: 0.15 });
+
+        // Set up cards initial styles for lazy load entrance
+        document.querySelectorAll('.report-card, .table-container, .metrics-grid > div').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(15px)';
+            el.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+            observer.observe(el);
+        });
+
+        // ===== CSV EXPORT =====
+        document.getElementById('exportCsvBtn').addEventListener('click', () => {
+            const headers = ['Vehicle ID', 'Model', 'Distance (km)', 'Fuel (L)', 'Efficiency (km/L)', 'Fuel Cost ($)', 'Maintenance Cost ($)', 'Other Cost ($)', 'Total Op Cost ($)', 'Revenue ($)', 'Acquisition Cost ($)', 'ROI (%)'];
+            const rows = activeVehicles.map(v => [v.id, v.model, v.distance, v.fuel, v.efficiency, v.fuelCost, v.maintCost, v.otherCost, v.totalCost, v.revenue, v.acqCost, v.roi]);
+            let csv = headers.join(',') + '\n';
+            rows.forEach(r => csv += r.join(',') + '\n');
+
+            // Summary Info
+            const currentData = dataByRange[activeRange];
+            csv += `\nSummary\nAvg Fuel Efficiency,${currentData.kpis.fuel} km/L\nFleet Utilization,${currentData.kpis.utilization}%\nTotal Operational Cost,$${currentData.kpis.opCost}\nAvg Vehicle ROI,${currentData.kpis.roi}%\n`;
+
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `TransitOps_Report_${activeRange}_${new Date().toISOString().slice(0, 10)}.csv`;
+            a.click();
+            URL.revokeObjectURL(a.href);
+
+            // Button visual feedback
+            const btn = document.getElementById('exportCsvBtn');
+            const orig = btn.innerHTML;
+            btn.innerHTML = '<i class="ph ph-check"></i> Exported!';
+            btn.style.background = '#10B981';
+            setTimeout(() => {
+                btn.innerHTML = orig;
+                btn.style.background = '';
+            }, 2000);
+        });
+
+        // ===== PDF EXPORT =====
+        document.getElementById('exportPdfBtn').addEventListener('click', () => {
+            window.print();
+        });
+
+        // ===== THEME TOGGLE =====
+        const htmlEl = document.documentElement;
+        const themeToggle = document.getElementById('themeToggleBtn');
+        const themeIcon = themeToggle.querySelector('i');
+
+        if (localStorage.getItem('theme') === 'dark') {
+            htmlEl.setAttribute('data-theme', 'dark');
+            themeIcon.classList.replace('ph-moon', 'ph-sun');
+        }
+
+        themeToggle.addEventListener('click', () => {
+            if (htmlEl.getAttribute('data-theme') === 'dark') {
+                htmlEl.removeAttribute('data-theme');
+                localStorage.setItem('theme', 'light');
+                themeIcon.classList.replace('ph-sun', 'ph-moon');
+            } else {
+                htmlEl.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark');
+                themeIcon.classList.replace('ph-moon', 'ph-sun');
+            }
+            drawFuelChart();
+            drawCostChart();
+            drawDonutChart();
+        });
+
+        // ===== MOBILE MENU =====
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const sidebar = document.querySelector('.sidebar');
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', () => sidebar.classList.toggle('active'));
+            document.addEventListener('click', (e) => {
+                if (window.innerWidth <= 768 && !sidebar.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+                    sidebar.classList.remove('active');
+                }
+            });
+        }
+    </script>
+</body>
+
+</html>

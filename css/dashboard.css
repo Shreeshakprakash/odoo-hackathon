@@ -27,6 +27,24 @@
     display: flex;
     align-items: center;
     gap: 1rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    
+    /* Animation */
+    opacity: 0;
+}
+
+.animate-container.is-visible .dashboard-metric-card {
+    animation: fadeInUp 0.6s ease-out forwards;
+}
+
+.dashboard-metric-card:nth-child(1) { animation-delay: 0.1s; }
+.dashboard-metric-card:nth-child(2) { animation-delay: 0.2s; }
+.dashboard-metric-card:nth-child(3) { animation-delay: 0.3s; }
+.dashboard-metric-card:nth-child(4) { animation-delay: 0.4s; }
+
+.dashboard-metric-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
 }
 
 .dashboard-metric-card p {
@@ -94,7 +112,7 @@
 
 .dashboard-bottom-grid {
     display: grid;
-    grid-template-columns: 1.2fr 1fr 1.2fr;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: 1.5rem;
 }
 
@@ -103,6 +121,30 @@
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
     padding: 1.5rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    
+    /* Animation */
+    opacity: 0;
+}
+
+.animate-container.is-visible .dashboard-card {
+    animation: fadeInUp 0.6s ease-out forwards;
+}
+
+/* Main Grid Cards Animation Stagger */
+.dashboard-main-grid .dashboard-card:nth-child(1) { animation-delay: 0.3s; }
+.dashboard-main-grid .dashboard-card:nth-child(2) { animation-delay: 0.4s; }
+
+/* Bottom Grid Cards Animation Stagger */
+.dashboard-bottom-grid .dashboard-card:nth-child(1) { animation-delay: 0.5s; }
+.dashboard-bottom-grid .dashboard-card:nth-child(2) { animation-delay: 0.6s; }
+.dashboard-bottom-grid .dashboard-card:nth-child(3) { animation-delay: 0.7s; }
+.dashboard-bottom-grid .dashboard-card:nth-child(4) { animation-delay: 0.8s; }
+.dashboard-bottom-grid .dashboard-card:nth-child(5) { animation-delay: 0.9s; }
+
+.dashboard-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
 }
 
 .card-heading {
@@ -153,10 +195,48 @@
 
 .modern-chart {
     height: 250px;
+    position: relative;
+    padding-left: 30px;
+    margin-top: 1.5rem;
+    padding-bottom: 25px; /* Space for X-axis labels */
+    border-bottom: 1px solid var(--border);
+}
+
+.chart-grid-lines {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 25px; /* Matching padding-bottom of modern-chart */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.grid-line {
+    border-top: 1px dashed var(--border);
+    position: relative;
+    width: 100%;
+}
+
+.grid-line span {
+    position: absolute;
+    left: 0;
+    top: -8px;
+    font-size: 0.65rem;
+    color: var(--text-secondary);
+    background: var(--surface);
+    padding-right: 5px;
+}
+
+.chart-columns {
+    height: 100%;
     display: flex;
     align-items: flex-end;
     justify-content: space-around;
-    border-bottom: 1px solid var(--border);
+    position: relative;
+    z-index: 1;
+    margin-left: 10px; /* Buffer from the numbers */
 }
 
 .chart-column {
@@ -166,6 +246,7 @@
     justify-content: flex-end;
     align-items: center;
     gap: 0.7rem;
+    position: relative;
 }
 
 .chart-bars {
@@ -176,15 +257,41 @@
 
 .revenue-bar {
     width: 25px;
-    background: #10b981;
+    background: linear-gradient(to top, #059669, #34d399);
+    border-radius: 4px 4px 0 0;
+    transform-origin: bottom;
+    transform: scaleY(0);
+    transition: height 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.animate-container.is-visible .revenue-bar {
+    animation: barGrow 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
 }
 
 .expense-bar {
     width: 25px;
-    background: #ef4444;
+    background: linear-gradient(to top, #dc2626, #fb7185);
+    border-radius: 4px 4px 0 0;
+    transform-origin: bottom;
+    transform: scaleY(0);
+    transition: height 0.8s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+.animate-container.is-visible .expense-bar {
+    animation: barGrow 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+/* Stagger Bar Charts */
+.chart-column:nth-child(1) .revenue-bar, .chart-column:nth-child(1) .expense-bar { animation-delay: 0.5s; }
+.chart-column:nth-child(2) .revenue-bar, .chart-column:nth-child(2) .expense-bar { animation-delay: 0.6s; }
+.chart-column:nth-child(3) .revenue-bar, .chart-column:nth-child(3) .expense-bar { animation-delay: 0.7s; }
+.chart-column:nth-child(4) .revenue-bar, .chart-column:nth-child(4) .expense-bar { animation-delay: 0.8s; }
+.chart-column:nth-child(5) .revenue-bar, .chart-column:nth-child(5) .expense-bar { animation-delay: 0.9s; }
+.chart-column:nth-child(6) .revenue-bar, .chart-column:nth-child(6) .expense-bar { animation-delay: 1.0s; }
+
 .chart-column span {
+    position: absolute;
+    bottom: -25px;
     font-size: 0.7rem;
     color: var(--text-secondary);
 }
@@ -238,8 +345,8 @@
 
 .fleet-status-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 0.7rem;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
     margin-top: 1.5rem;
 }
 
@@ -284,6 +391,11 @@
     display: flex;
     gap: 1rem;
     margin-top: 1.5rem;
+    transition: transform 0.2s ease;
+}
+
+.vehicle-rank:hover {
+    transform: translateX(4px);
 }
 
 .vehicle-rank>div {
@@ -324,15 +436,51 @@
     width: 130px;
     height: 130px;
     border-radius: 50%;
-    background: conic-gradient(#4f46e5 0 42%,
-            #2563eb 42% 70%,
-            #10b981 70% 90%,
-            #fbbf24 90%);
+    background: conic-gradient(#4f46e5 0 42%, #2563eb 42% 70%, #10b981 70% 90%, #fbbf24 90%);
     display: flex;
     align-items: center;
     justify-content: center;
-    color: white;
+    position: relative;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.expense-donut::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: 50%;
+    background: conic-gradient(transparent var(--pie-angle), var(--surface) var(--pie-angle));
+    z-index: 1;
+}
+
+.animate-container.is-visible .expense-donut::before {
+    animation: pieFill 1.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    animation-delay: 0.8s;
+}
+
+.expense-donut::after {
+    content: '';
+    position: absolute;
+    width: 90px;
+    height: 90px;
+    background: var(--surface);
+    border-radius: 50%;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    z-index: 2;
+}
+
+.expense-donut span {
+    position: relative;
+    z-index: 3;
+    color: var(--text-primary);
     font-weight: 700;
+    font-size: 1.25rem;
+    opacity: 0;
+}
+
+.animate-container.is-visible .expense-donut span {
+    animation: fadeIn 0.5s forwards;
+    animation-delay: 1.8s;
 }
 
 .expense-list {
@@ -455,6 +603,138 @@
     color: var(--text-secondary);
     font-size: 0.75rem;
     font-weight: 500;
+}
+
+/* Side Drawer Modal */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    z-index: 1000;
+    display: flex;
+    justify-content: flex-end;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.activity-drawer {
+    background: var(--surface);
+    width: 100%;
+    max-width: 450px;
+    height: 100vh;
+    box-shadow: -5px 0 25px rgba(0, 0, 0, 0.1);
+    transform: translateX(100%);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+}
+
+.modal-overlay.active .activity-drawer {
+    transform: translateX(0);
+}
+
+.activity-drawer-header {
+    padding: 1.5rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.activity-drawer-header h2 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.activity-drawer-body {
+    padding: 1.5rem;
+    overflow-y: auto;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    border-radius: var(--radius-sm);
+    padding: 0.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+.modal-close:hover {
+    background: var(--background);
+    color: var(--text-primary);
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes barGrow {
+    from { transform: scaleY(0); }
+    to { transform: scaleY(1); }
+}
+
+@keyframes activityPopup {
+    0% {
+        opacity: 0;
+        transform: scale(0.9) translateY(-15px);
+        background: rgba(79, 70, 229, 0.15);
+    }
+    50% {
+        background: rgba(79, 70, 229, 0.1);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+        background: transparent;
+    }
+}
+
+.activity-item.new-activity {
+    animation: activityPopup 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@property --pie-angle {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+}
+
+@keyframes pieFill {
+    from { --pie-angle: 0deg; }
+    to { --pie-angle: 360deg; }
 }
 
 /* Activity List */
