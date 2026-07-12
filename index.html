@@ -61,6 +61,10 @@
                 </div>
             </div>
             <div class="user-profile">
+                <button class="btn-icon notification-bell" title="Notifications">
+                    <i class="ph ph-bell" style="font-size: 1.25rem;"></i>
+                    <span class="notification-badge">3</span>
+                </button>
                 <button id="themeToggleBtn" class="btn-icon theme-toggle" title="Toggle Dark Mode">
                     <i class="ph ph-moon" style="font-size: 1.25rem;"></i>
                 </button>
@@ -72,115 +76,393 @@
             </div>
         </header>
 
-        <!-- Dashboard Body -->
         <div class="dashboard-container">
-            <div class="page-header">
-                <div class="page-title">
-                    <h1>Dashboard Overview</h1>
-                    <p>Monitor your fleet's real-time performance and key metrics.</p>
-                </div>
+
+        <div class="page-header">
+            <div class="page-title">
+                <h1>Dashboard Overview</h1>
+                <p>Monitor your fleet's real-time performance and key metrics.</p>
+            </div>
+
+            <div class="header-actions">
                 <button class="btn-primary">
-                    <i class="ph ph-download-simple"></i> Export Report
+                    <i class="ph ph-download-simple"></i>
+                    Export Report
+                </button>
+
+                <button class="date-filter">
+                    <i class="ph ph-calendar-blank"></i>
+                    May 20 - May 26, 2025
                 </button>
             </div>
+        </div>
 
-            <!-- Metrics Grid -->
-            <div class="metrics-grid">
-                <div class="metric-card">
-                    <div class="metric-title">Active Trips</div>
-                    <div class="metric-value">14</div>
+        <!-- KPI CARDS -->
+
+        <div class="dashboard-metrics">
+
+            <div class="dashboard-metric-card">
+                <div class="metric-icon purple">
+                    <i class="ph ph-truck"></i>
                 </div>
-                <div class="metric-card">
-                    <div class="metric-title">Total Revenue (This Month)</div>
-                    <div class="metric-value" style="color: var(--secondary);">$45,200</div>
-                </div>
-                <div class="metric-card">
-                    <div class="metric-title">Fuel & Expenses</div>
-                    <div class="metric-value" style="color: #EF4444;">$8,450</div>
-                </div>
-                <div class="metric-card">
-                    <div class="metric-title">Fleet Efficiency</div>
-                    <div class="metric-value" style="color: var(--primary);">87%</div>
+
+                <div>
+                    <p>Active Trips</p>
+                    <h2>14</h2>
+                    <span class="positive">↑ 16%</span>
+                    <small> vs last week</small>
                 </div>
             </div>
 
-            <!-- Dashboard Layout (Charts & Activity) -->
-            <div class="dashboard-layout">
-                <div class="dashboard-card chart-section">
+            <div class="dashboard-metric-card">
+                <div class="metric-icon green">
+                    <i class="ph ph-currency-dollar"></i>
+                </div>
+
+                <div>
+                    <p>Total Revenue</p>
+                    <h2>$45,200</h2>
+                    <span class="positive">↑ 23%</span>
+                    <small> vs last week</small>
+                </div>
+            </div>
+
+            <div class="dashboard-metric-card">
+                <div class="metric-icon red">
+                    <i class="ph ph-gas-pump"></i>
+                </div>
+
+                <div>
+                    <p>Fuel & Expenses</p>
+                    <h2>$8,450</h2>
+                    <span class="negative">↓ 8%</span>
+                    <small> vs last week</small>
+                </div>
+            </div>
+
+            <div class="dashboard-metric-card">
+                <div class="metric-icon blue">
+                    <i class="ph ph-gauge"></i>
+                </div>
+
+                <div>
+                    <p>Fleet Efficiency</p>
+                    <h2>87%</h2>
+                    <span class="positive">↑ 6%</span>
+                    <small> vs last week</small>
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- MAIN DASHBOARD -->
+
+        <div class="dashboard-main-grid">
+
+            <!-- CHART -->
+
+            <div class="dashboard-card">
+
+                <div class="card-heading">
                     <h3>Revenue vs Expenses</h3>
-                    <div class="chart-placeholder">
-                        <div class="bar-chart">
-                            <div class="bar-group">
-                                <div class="bar rev" style="height: 40%;" title="Revenue"></div>
-                                <div class="bar exp" style="height: 20%;" title="Expenses"></div>
-                            </div>
-                            <div class="bar-group">
-                                <div class="bar rev" style="height: 60%;"></div>
-                                <div class="bar exp" style="height: 30%;"></div>
-                            </div>
-                            <div class="bar-group">
-                                <div class="bar rev" style="height: 50%;"></div>
-                                <div class="bar exp" style="height: 25%;"></div>
-                            </div>
-                            <div class="bar-group">
-                                <div class="bar rev" style="height: 80%;"></div>
-                                <div class="bar exp" style="height: 40%;"></div>
-                            </div>
-                            <div class="bar-group">
-                                <div class="bar rev" style="height: 70%;"></div>
-                                <div class="bar exp" style="height: 35%;"></div>
-                            </div>
-                            <div class="bar-group">
-                                <div class="bar rev" style="height: 90%;"></div>
-                                <div class="bar exp" style="height: 45%;"></div>
-                            </div>
+
+                    <select>
+                        <option>This Week</option>
+                        <option>This Month</option>
+                    </select>
+                </div>
+
+                <div class="chart-legend">
+                    <span>
+                        <i class="legend-dot revenue-dot"></i>
+                        Revenue
+                    </span>
+
+                    <span>
+                        <i class="legend-dot expense-dot"></i>
+                        Expenses
+                    </span>
+                </div>
+
+                <div class="modern-chart">
+
+                    <div class="chart-column">
+                        <div class="chart-bars">
+                            <div class="revenue-bar" style="height:80px"></div>
+                            <div class="expense-bar" style="height:40px"></div>
                         </div>
-                        <div class="chart-labels">
-                            <span>Mon</span>
-                            <span>Tue</span>
-                            <span>Wed</span>
-                            <span>Thu</span>
-                            <span>Fri</span>
-                            <span>Sat</span>
+                        <span>Mon</span>
+                    </div>
+
+                    <div class="chart-column">
+                        <div class="chart-bars">
+                            <div class="revenue-bar" style="height:120px"></div>
+                            <div class="expense-bar" style="height:60px"></div>
+                        </div>
+                        <span>Tue</span>
+                    </div>
+
+                    <div class="chart-column">
+                        <div class="chart-bars">
+                            <div class="revenue-bar" style="height:90px"></div>
+                            <div class="expense-bar" style="height:45px"></div>
+                        </div>
+                        <span>Wed</span>
+                    </div>
+
+                    <div class="chart-column">
+                        <div class="chart-bars">
+                            <div class="revenue-bar" style="height:160px"></div>
+                            <div class="expense-bar" style="height:75px"></div>
+                        </div>
+                        <span>Thu</span>
+                    </div>
+
+                    <div class="chart-column">
+                        <div class="chart-bars">
+                            <div class="revenue-bar" style="height:130px"></div>
+                            <div class="expense-bar" style="height:65px"></div>
+                        </div>
+                        <span>Fri</span>
+                    </div>
+
+                    <div class="chart-column">
+                        <div class="chart-bars">
+                            <div class="revenue-bar" style="height:180px"></div>
+                            <div class="expense-bar" style="height:85px"></div>
+                        </div>
+                        <span>Sat</span>
+                    </div>
+
+                </div>
+
+                <div class="chart-summary">
+
+                    <div>
+                        <small>Total Revenue</small>
+                        <strong>$45,200</strong>
+                    </div>
+
+                    <div>
+                        <small>Total Expenses</small>
+                        <strong>$8,450</strong>
+                    </div>
+
+                    <div>
+                        <small>Net Profit</small>
+                        <strong>$36,750</strong>
+                    </div>
+
+                    <div>
+                        <small>Profit Margin</small>
+                        <strong>81.3%</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ACTIVITY -->
+
+            <div class="dashboard-card">
+
+                <div class="card-heading">
+                    <h3>Recent Activities</h3>
+                    <a href="#">View All</a>
+                </div>
+
+                <div class="activity-item">
+                    <div class="activity-icon blue">
+                        <i class="ph ph-truck"></i>
+                    </div>
+
+                    <div>
+                        <p><strong>Truck XYZ-9012</strong> completed trip to Boston.</p>
+                        <small>Trip #TRP-3487</small>
+                    </div>
+
+                    <span>10 mins ago</span>
+                </div>
+
+                <div class="activity-item">
+                    <div class="activity-icon orange">
+                        <i class="ph ph-warning"></i>
+                    </div>
+
+                    <div>
+                        <p><strong>Van ABC-1234</strong> reported engine warning.</p>
+                        <small>Maintenance required</small>
+                    </div>
+
+                    <span>2 hours ago</span>
+                </div>
+
+                <div class="activity-item">
+                    <div class="activity-icon green">
+                        <i class="ph ph-check-circle"></i>
+                    </div>
+
+                    <div>
+                        <p><strong>Maintenance</strong> completed for Fleet #42.</p>
+                        <small>Oil change & inspection</small>
+                    </div>
+
+                    <span>5 hours ago</span>
+                </div>
+
+                <div class="activity-item">
+                    <div class="activity-icon purple">
+                        <i class="ph ph-map-pin"></i>
+                    </div>
+
+                    <div>
+                        <p><strong>New Trip</strong> assigned to Driver Mike.</p>
+                        <small>Bangalore → Mangalore</small>
+                    </div>
+
+                    <span>8 hours ago</span>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- BOTTOM CARDS -->
+
+        <div class="dashboard-bottom-grid">
+
+            <div class="dashboard-card">
+
+                <div class="card-heading">
+                    <h3>Fleet Status</h3>
+                    <a href="vehicle-reg.html">View All</a>
+                </div>
+
+                <div class="fleet-status-grid">
+
+                    <div class="fleet-status available">
+                        <i class="ph ph-check-circle"></i>
+                        <strong>28</strong>
+                        <span>Available</span>
+                        <b>62%</b>
+                    </div>
+
+                    <div class="fleet-status trip">
+                        <i class="ph ph-truck"></i>
+                        <strong>14</strong>
+                        <span>On Trip</span>
+                        <b>31%</b>
+                    </div>
+
+                    <div class="fleet-status shop">
+                        <i class="ph ph-wrench"></i>
+                        <strong>4</strong>
+                        <span>In Shop</span>
+                        <b>9%</b>
+                    </div>
+
+                    <div class="fleet-status retired">
+                        <i class="ph ph-x-circle"></i>
+                        <strong>2</strong>
+                        <span>Retired</span>
+                        <b>4%</b>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="dashboard-card">
+
+                <div class="card-heading">
+                    <h3>Top Performing Vehicles</h3>
+                    <a href="#">View All</a>
+                </div>
+
+                <div class="vehicle-rank">
+                    <span>1</span>
+
+                    <div>
+                        <p>Truck XYZ-9012 <strong>92%</strong></p>
+                        <div class="rank-bar">
+                            <div style="width:92%"></div>
                         </div>
                     </div>
                 </div>
 
-                <div class="dashboard-card activity-section">
-                    <h3>Recent Activities</h3>
-                    <ul class="activity-list">
-                        <li>
-                            <div class="activity-icon info"><i class="ph ph-truck"></i></div>
-                            <div class="activity-details">
-                                <p><strong>Truck XYZ-9012</strong> completed trip to Boston.</p>
-                                <span>10 mins ago</span>
-                            </div>
-                        </li>
-                        <li>
-                            <div class="activity-icon warning"><i class="ph ph-warning-circle"></i></div>
-                            <div class="activity-details">
-                                <p><strong>Van ABC-1234</strong> reported engine warning.</p>
-                                <span>2 hours ago</span>
-                            </div>
-                        </li>
-                        <li>
-                            <div class="activity-icon success"><i class="ph ph-check-circle"></i></div>
-                            <div class="activity-details">
-                                <p><strong>Maintenance</strong> completed for Fleet #42.</p>
-                                <span>5 hours ago</span>
-                            </div>
-                        </li>
-                        <li>
-                            <div class="activity-icon info"><i class="ph ph-map-pin-line"></i></div>
-                            <div class="activity-details">
-                                <p><strong>New Trip</strong> assigned to Driver Mike.</p>
-                                <span>8 hours ago</span>
-                            </div>
-                        </li>
-                    </ul>
+                <div class="vehicle-rank">
+                    <span>2</span>
+
+                    <div>
+                        <p>Van ABC-1234 <strong>88%</strong></p>
+                        <div class="rank-bar">
+                            <div style="width:88%"></div>
+                        </div>
+                    </div>
                 </div>
+
+                <div class="vehicle-rank">
+                    <span>3</span>
+
+                    <div>
+                        <p>Truck LMN-5678 <strong>85%</strong></p>
+                        <div class="rank-bar">
+                            <div style="width:85%"></div>
+                        </div>
+                    </div>
+                </div>
+
             </div>
+
+
+            <div class="dashboard-card">
+
+                <div class="card-heading">
+                    <h3>Expense Breakdown</h3>
+                </div>
+
+                <div class="expense-content">
+
+                    <div class="expense-donut">
+                        <span>42%</span>
+                    </div>
+
+                    <div class="expense-list">
+
+                        <p>
+                            <span>🟣 Fuel</span>
+                            <strong>$3,570</strong>
+                        </p>
+
+                        <p>
+                            <span>🔵 Maintenance</span>
+                            <strong>$2,380</strong>
+                        </p>
+
+                        <p>
+                            <span>🟢 Repairs</span>
+                            <strong>$1,690</strong>
+                        </p>
+
+                        <p>
+                            <span>🟡 Others</span>
+                            <strong>$810</strong>
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
         </div>
+
+    </div>
+
     </main>
 
     <script>

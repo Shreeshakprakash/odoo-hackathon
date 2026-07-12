@@ -112,10 +112,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const form = document.getElementById('vehicleForm');
     const modalTitle = document.getElementById('modalTitle');
 
-    // View Modal Logic
     const viewModal = document.getElementById('viewModal');
     const closeViewBtn = document.getElementById('closeViewModalBtn');
-    const doneViewBtn = document.getElementById('doneViewModalBtn');
 
     function openModal(isEdit = false) {
         modalTitle.textContent = isEdit ? 'Edit Vehicle' : 'Register New Vehicle';
@@ -143,7 +141,6 @@ document.addEventListener('DOMContentLoaded', () => {
     cancelBtn.addEventListener('click', closeModal);
 
     closeViewBtn.addEventListener('click', closeViewModal);
-    doneViewBtn.addEventListener('click', closeViewModal);
 
     // Close on outside click
     modal.addEventListener('click', (e) => {
@@ -198,8 +195,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 document.getElementById('vehModel').value = vehicle.model;
                 document.getElementById('vehType').value = vehicle.type;
                 document.getElementById('vehCapacity').value = vehicle.capacity;
-                document.getElementById('vehOdometer').value = vehicle.odometer.replace(/,/g, '');
-                document.getElementById('vehCost').value = vehicle.cost.replace(/,/g, '');
+                document.getElementById('vehOdometer').value = String(vehicle.odometer || '').replace(/,/g, '');
+                document.getElementById('vehCost').value = String(vehicle.cost || '').replace(/,/g, '');
                 document.getElementById('vehStatus').value = vehicle.status;
 
                 openModal(true);
@@ -210,6 +207,16 @@ document.addEventListener('DOMContentLoaded', () => {
             const id = viewBtn.getAttribute('data-id');
             const vehicle = mockVehicles.find(v => v.id === id);
             if (vehicle) {
+                // Header elements
+                document.getElementById('viewMainModel').textContent = vehicle.model;
+                document.getElementById('viewRegNumberTitle').textContent = vehicle.id;
+                document.getElementById('viewTypeTitle').textContent = vehicle.type;
+                
+                const statusBadge = document.getElementById('viewStatusTitle');
+                statusBadge.textContent = vehicle.status;
+                statusBadge.className = `badge ${getStatusBadgeClass(vehicle.status)}`;
+                
+                // Detailed grid
                 document.getElementById('viewRegNumber').textContent = vehicle.id;
                 document.getElementById('viewModel').textContent = vehicle.model;
                 document.getElementById('viewType').textContent = vehicle.type;
@@ -220,6 +227,63 @@ document.addEventListener('DOMContentLoaded', () => {
                 const statusSpan = document.getElementById('viewStatus');
                 statusSpan.textContent = vehicle.status;
                 statusSpan.className = `badge ${getStatusBadgeClass(vehicle.status)}`;
+
+                // Load Capacity & Current Trip Logic
+                const capacity = parseInt(vehicle.capacity);
+                const capacitySection = document.getElementById('capacitySection');
+                const tripSection = document.getElementById('currentTripSection');
+                const progressBar = document.getElementById('capacityProgressBar');
+                
+                // Reset classes
+                progressBar.className = 'progress-bar';
+
+                if (vehicle.status === 'In Shop') {
+                    capacitySection.style.display = 'block';
+                    tripSection.style.display = 'none';
+                    document.getElementById('utilizationPercent').textContent = 'N/A';
+                    document.getElementById('utilizationLabel').textContent = 'Vehicle under maintenance';
+                    progressBar.style.width = '100%';
+                    progressBar.style.backgroundColor = '#F59E0B';
+                    document.getElementById('loadText').textContent = '-';
+                    document.getElementById('remainingLoadText').textContent = '-';
+                } else if (vehicle.status === 'Available' || vehicle.status === 'Retired') {
+                    capacitySection.style.display = 'block';
+                    tripSection.style.display = 'none';
+                    document.getElementById('utilizationPercent').textContent = '0% Utilized';
+                    document.getElementById('utilizationLabel').textContent = 'No active cargo';
+                    progressBar.style.width = '0%';
+                    document.getElementById('loadText').textContent = `0 kg loaded / ${capacity.toLocaleString()} kg max`;
+                    document.getElementById('remainingLoadText').textContent = `${capacity.toLocaleString()} kg remaining`;
+                } else if (vehicle.status === 'On Trip') {
+                    capacitySection.style.display = 'block';
+                    tripSection.style.display = 'block';
+                    
+                    // Generate mock load (random between 60% and 105% to test overload)
+                    const mockPercent = Math.floor(Math.random() * 46) + 60;
+                    const mockLoad = Math.floor(capacity * (mockPercent / 100));
+                    const remaining = capacity - mockLoad;
+                    
+                    document.getElementById('utilizationPercent').textContent = `${mockPercent}% Utilized`;
+                    document.getElementById('utilizationLabel').textContent = mockPercent > 100 ? 'Overload Warning' : 'Active Cargo';
+                    
+                    progressBar.style.width = `${Math.min(mockPercent, 100)}%`;
+                    if (mockPercent > 100) {
+                        progressBar.classList.add('progress-overload');
+                    } else if (mockPercent > 90) {
+                        progressBar.classList.add('progress-warning');
+                    } else {
+                        progressBar.classList.add('progress-normal');
+                    }
+                    
+                    document.getElementById('loadText').textContent = `${mockLoad.toLocaleString()} kg loaded / ${capacity.toLocaleString()} kg max`;
+                    document.getElementById('remainingLoadText').textContent = remaining < 0 ? 'Exceeds capacity!' : `${remaining.toLocaleString()} kg remaining`;
+                    
+                    // Mock trip details
+                    document.getElementById('tripSource').textContent = 'Warehouse A (NY)';
+                    document.getElementById('tripDest').textContent = 'Distribution Center (NJ)';
+                    document.getElementById('tripDriver').textContent = 'Marcus Johnson';
+                    document.getElementById('tripDistance').textContent = '45 miles';
+                }
 
                 openViewModal();
             }
@@ -249,18 +313,20 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // Mobile Menu Logic
+    // Mobile Menu Logic is handled below
     const mobileMenuBtn = document.getElementById('mobileMenuBtn');
     const sidebar = document.querySelector('.sidebar');
-
-    if (mobileMenuBtn) {
-        mobileMenuBtn.addEventListener('click', () => {
+    
+    if (mobileMenuBtn && sidebar) {
+        mobileMenuBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
             sidebar.classList.toggle('active');
         });
 
-        // Close sidebar when clicking outside on mobile
         document.addEventListener('click', (e) => {
-            if (window.innerWidth <= 768 && !sidebar.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+            if (window.innerWidth <= 768 && 
+                !sidebar.contains(e.target) && 
+                !mobileMenuBtn.contains(e.target)) {
                 sidebar.classList.remove('active');
             }
         });

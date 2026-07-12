@@ -205,14 +205,115 @@
         </div>
     </div>
 
-    <!-- View Details Modal -->
+    <!-- View Details Drawer -->
     <div class="modal-overlay" id="viewModal">
-        <div class="modal">
-            <div class="modal-header">
-                <h2>Vehicle Details</h2>
+        <div class="drawer">
+            <div class="drawer-header">
+                <div>
+                    <h2 id="viewMainModel" style="margin-bottom: 0.25rem; font-size: 1.5rem; font-weight: 700; color: var(--text-primary);">-</h2>
+                    <div style="display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap;">
+                        <span id="viewRegNumberTitle" style="color: var(--text-secondary); font-weight: 500;">-</span>
+                        <span style="color: var(--border);">|</span>
+                        <span id="viewTypeTitle" style="color: var(--text-secondary);"></span>
+                        <span style="color: var(--border);">|</span>
+                        <span id="viewStatusTitle" class="badge"></span>
+                    </div>
+                </div>
                 <button class="modal-close" id="closeViewModalBtn">&times;</button>
             </div>
-            <div class="modal-body">
+            <div class="drawer-body">
+                
+                <!-- Load Capacity Utilization Box -->
+                <div id="capacitySection" style="margin-bottom: 1.5rem;">
+                    <h4 style="font-size: 1rem; font-weight: 600; margin-bottom: 0.75rem; color: var(--text-primary);">Load Capacity Utilization</h4>
+                    <div id="capacityCard" style="background-color: var(--background); padding: 1.25rem; border-radius: var(--radius-md); border: 1px solid var(--border);">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.25rem;">
+                            <span id="utilizationPercent" style="font-weight: 700; font-size: 1.125rem;">-</span>
+                            <span id="utilizationLabel" style="font-size: 0.875rem; font-weight: 500;">-</span>
+                        </div>
+                        <div class="progress-container">
+                            <div id="capacityProgressBar" class="progress-bar progress-normal" style="width: 0%;"></div>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--text-secondary); margin-top: 0.5rem;">
+                            <span id="loadText">-</span>
+                            <span id="remainingLoadText">-</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Current Trip Section (Hidden by Default) -->
+                <div id="currentTripSection" style="margin-bottom: 1.5rem; display: none;">
+                    <h4 style="font-size: 1rem; font-weight: 600; margin-bottom: 0.75rem; color: var(--text-primary);">Current Trip</h4>
+                    <div style="background-color: var(--background); padding: 1rem; border-radius: var(--radius-md); border: 1px solid var(--border); display: grid; gap: 0.75rem; font-size: 0.875rem;">
+                        <div style="display: flex; justify-content: space-between;">
+                            <span style="color: var(--text-secondary);">Source</span>
+                            <span id="tripSource" style="font-weight: 500; color: var(--text-primary);">-</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between;">
+                            <span style="color: var(--text-secondary);">Destination</span>
+                            <span id="tripDest" style="font-weight: 500; color: var(--text-primary);">-</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between;">
+                            <span style="color: var(--text-secondary);">Driver</span>
+                            <span id="tripDriver" style="font-weight: 500; color: var(--text-primary);">-</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between;">
+                            <span style="color: var(--text-secondary);">Distance</span>
+                            <span id="tripDistance" style="font-weight: 500; color: var(--text-primary);">-</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Vehicle Health / Readiness Score Box -->
+                <div style="background-color: var(--background); padding: 1rem; border-radius: var(--radius-md); border: 1px solid var(--border); margin-bottom: 1.5rem;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+                        <span style="font-weight: 600; font-size: 1rem;">Vehicle Readiness</span>
+                        <span style="font-weight: 700; font-size: 1.125rem; color: #10B981;">92 / 100 🟢</span>
+                    </div>
+                    <ul style="list-style: none; padding: 0; margin: 0; font-size: 0.875rem; color: var(--text-secondary); line-height: 1.6;">
+                        <li><span style="color: #10B981; font-weight: 600;">✓</span> Available</li>
+                        <li><span style="color: #10B981; font-weight: 600;">✓</span> Documents valid</li>
+                        <li><span style="color: #10B981; font-weight: 600;">✓</span> No active maintenance</li>
+                        <li style="color: #F59E0B;"><span style="font-weight: 600;">⚠</span> Service due in 800 km</li>
+                    </ul>
+                </div>
+
+                <!-- Vehicle Activity Timeline -->
+                <div style="margin-bottom: 1.5rem;">
+                    <h3 style="font-size: 0.875rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.05em;">Vehicle Activity</h3>
+                    <div class="timeline">
+                        <div class="timeline-item recent">
+                            <div class="timeline-marker"></div>
+                            <div class="timeline-content">
+                                <span class="timeline-date">Today</span>
+                                <span class="timeline-event">Trip completed</span>
+                                <span class="timeline-details">Bangalore → Mangalore</span>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-marker"></div>
+                            <div class="timeline-content">
+                                <span class="timeline-date">8 Jul</span>
+                                <span class="timeline-event">Fuel logged &middot; 42 L</span>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-marker"></div>
+                            <div class="timeline-content">
+                                <span class="timeline-date">5 Jul</span>
+                                <span class="timeline-event">Oil change completed</span>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-marker"></div>
+                            <div class="timeline-content">
+                                <span class="timeline-date">1 Jul</span>
+                                <span class="timeline-event">Trip dispatched</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
                 <div class="form-grid">
                     <div class="form-group">
                         <label>Registration Number</label>
@@ -245,9 +346,29 @@
                         </div>
                     </div>
                 </div>
-            </div>
-            <div class="modal-footer">
-                <button class="btn-primary" id="doneViewModalBtn">Done</button>
+
+                <!-- Vehicle Documents Box -->
+                <div style="margin-top: 1.5rem;">
+                    <h4 style="font-size: 1rem; font-weight: 600; margin-bottom: 0.75rem; color: var(--text-primary);">Vehicle Documents</h4>
+                    <div style="background-color: var(--background); padding: 1rem; border-radius: var(--radius-md); border: 1px solid var(--border); display: grid; gap: 0.75rem; font-size: 0.875rem;">
+                        <div style="display: flex; justify-content: space-between;">
+                            <span style="color: var(--text-secondary);">Insurance</span>
+                            <span style="font-weight: 500; color: #10B981;">Valid</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between;">
+                            <span style="color: var(--text-secondary);">RC</span>
+                            <span style="font-weight: 500; color: #10B981;">Valid</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between;">
+                            <span style="color: var(--text-secondary);">Permit</span>
+                            <span style="font-weight: 500; color: #F59E0B;">Expires in 12 days</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between;">
+                            <span style="color: var(--text-secondary);">Pollution Cert</span>
+                            <span style="font-weight: 500; color: #EF4444;">Expired ⚠</span>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
