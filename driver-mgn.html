@@ -7,7 +7,8 @@
     <title>Driver Management | TransitOps</title>
 
     <link rel="stylesheet" href="css/vehicle-reg.css">
-    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="css/driver-mgn.css">
+    <link src="https://unpkg.com/@phosphor-icons/web"></link>
 </head>
 
 <body>
@@ -77,10 +78,17 @@
                     <p>Maintain driver information and availability.</p>
                 </div>
 
-                <button class="btn-primary" id="addDriverBtn">
-                    <i class="ph ph-plus"></i>
-                    Add Driver
-                </button>
+                <div class="header-actions">
+                    <button class="btn-secondary" id="loadSamplesBtn" type="button">
+                        <i class="ph ph-database"></i>
+                        Load Sample Data
+                    </button>
+
+                    <button class="btn-primary" id="addDriverBtn" type="button">
+                        <i class="ph ph-plus"></i>
+                        Add Driver
+                    </button>
+                </div>
 
             </div>
 
@@ -167,9 +175,21 @@
 
                             <input
                                 type="text"
-                                id="name"
+                                id="driverName"
                                 class="form-control"
                                 required>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label>Vehicle Registration</label>
+
+                            <input
+                                type="text"
+                                id="vehicleReg"
+                                class="form-control"
+                                placeholder="ABC-1234">
 
                         </div>
 
@@ -179,7 +199,7 @@
 
                             <input
                                 type="text"
-                                id="license_number"
+                                id="licenseNumber"
                                 class="form-control"
                                 required>
 
@@ -190,7 +210,7 @@
                             <label>License Category</label>
 
                             <select
-                                id="license_category"
+                                id="licenseCategory"
                                 class="form-control"
                                 required>
 
@@ -207,13 +227,14 @@
                             </select>
 
                         </div>
-                                                <div class="form-group">
+
+                        <div class="form-group">
 
                             <label>License Expiry</label>
 
                             <input
                                 type="date"
-                                id="license_expiry"
+                                id="licenseExpiry"
                                 class="form-control"
                                 required>
 
@@ -225,7 +246,7 @@
 
                             <input
                                 type="tel"
-                                id="contact_number"
+                                id="contactNumber"
                                 class="form-control"
                                 required>
 
@@ -237,7 +258,7 @@
 
                             <input
                                 type="number"
-                                id="safety_score"
+                                id="safetyScore"
                                 class="form-control"
                                 value="100"
                                 min="0"
@@ -250,7 +271,7 @@
                             <label>Status</label>
 
                             <select
-                                id="status"
+                                id="driverStatus"
                                 class="form-control">
 
                                 <option value="Available">Available</option>
@@ -293,35 +314,7 @@
 
     </div>
 
-    <script>
-
-        const modal = document.getElementById("driverModal");
-
-        document.getElementById("addDriverBtn").onclick = () => {
-            modal.style.display = "flex";
-        };
-
-        document.getElementById("closeModalBtn").onclick = () => {
-            modal.style.display = "none";
-        };
-
-        document.getElementById("cancelModalBtn").onclick = () => {
-            modal.style.display = "none";
-        };
-
-        window.onclick = function(e){
-
-            if(e.target===modal){
-
-                modal.style.display="none";
-
-            }
-
-        }
-
-    </script>
-
-    <script src="js/driver.js"></script>
+    <script src="js/driver-mgn.js"></script>
 
 </body>
 

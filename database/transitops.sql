@@ -96,15 +96,6 @@ VALUES
 
 ('David','DL11111','HMV','2026-10-20','9988776655',91,'Off Duty');
 
--- Additional sample drivers matching frontend mocks
-INSERT INTO drivers (driver_name,license_number,license_category,license_expiry,contact_number,safety_score,status)
-VALUES
-('John Doe','DL-9827415','Class A','2028-11-14','+15550192834',94,'Available'),
-('Alex Morgan','DL-2233445','Class B','2026-09-30','+15553342211',88,'On Trip'),
-('Priya Patel','DL-5566778','Class C','2025-04-12','+15557789900',76,'Off Duty'),
-('Carlos Rodriguez','DL-6677889','Special Heavy','2029-01-20','+15554412233',82,'Available'),
-('Maya Chen','DL-9988776','Class A','2027-07-08','+15559923344',91,'Available');
-
 
 CREATE TABLE trips (
 

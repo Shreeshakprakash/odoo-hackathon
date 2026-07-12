@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trips & Dispatch | TransitOps</title>
+    <link rel="stylesheet" href="css/vehicle-reg.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        /* Responsive Framework Adjustments */
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --secondary: #10b981;
+            --surface: #ffffff;
+            --background: #f3f4f6;
+            --text-main: #1f2937;
+            --text-muted: #6b7280;
+            --border: #e5e7eb;
+        }
+
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .workspace-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        /* Responsive 2-Column Layout for lower widgets */
+        .workspace-split-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 992px) {
+            .workspace-split-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Timeline Component Styles matching your uploaded asset */
+        .activity-card {
+            background: var(--surface);
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            padding: 1.5rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .activity-header {
+            font-size: 0.87rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            font-weight: 700;
+            margin-bottom: 1.25rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.5rem;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+            list-style: none;
+            margin: 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 8px;
+            bottom: 8px;
+            width: 2px;
+            background: #e5e7eb;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            transform: translateY(15px);
+            animation: fadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Staggered entry animations */
+        .timeline-item:nth-child(1) { animation-delay: 0.05s; }
+        .timeline-item:nth-child(2) { animation-delay: 0.15s; }
+        .timeline-item:nth-child(3) { animation-delay: 0.25s; }
+
+        .timeline-badge {
+            position: absolute;
+            left: -2.35rem;
+            top: 4px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #fff;
+            border: 2px solid #d1d5db;
+            z-index: 2;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item.active .timeline-badge {
+            background: #6366f1;
+            border-color: #6366f1;
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.2);
+        }
+
+        .timeline-date {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 0.25rem;
+        }
+
+        .timeline-item.active .timeline-date {
+            color: #6366f1;
+        }
+
+        .timeline-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .timeline-desc {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-top: 0.15rem;
+        }
+
+        /* Quick Fleet Actions Block to balance right side space */
+        .quick-actions-panel {
+            background: var(--surface);
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            padding: 1.5rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .actions-tile-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .action-tile-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.25rem;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background: #fafafa;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+            text-align: center;
+            gap: 0.5rem;
+        }
+
+        .action-tile-btn i {
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .action-tile-btn span {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .action-tile-btn:hover {
+            background: #f0f4ff;
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        /* Micro-Interactions */
+        tr {
+            transition: background 0.2s ease;
+            cursor: pointer;
+        }
+        tr:hover {
+            background-color: #f9fafb;
+        }
+        
+        tr.selected-row {
+            background-color: #f0fdf4 !important;
+            border-left: 4px solid var(--secondary);
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        /* Completely Upgraded Responsive Modal Shell UI Blueprint */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(4px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            padding: 1rem;
+        }
+
+        .modal {
+            background: var(--surface);
+            border-radius: 12px;
+            width: 100%;
+            max-width: 650px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            animation: modalPop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            overflow: hidden;
+        }
+
+        .modal-header {
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f8fafc;
+        }
+
+        .modal-header h2 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-main);
+            margin: 0;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.75rem;
+            cursor: pointer;
+            color: var(--text-muted);
+            line-height: 1;
+            padding: 0;
+            transition: color 0.2s ease;
+        }
+
+        .modal-close:hover {
+            color: #ef4444;
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.25rem;
+        }
+
+        @media (max-width: 640px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            .form-group.full-width-mobile {
+                grid-column: span 1 !important;
+            }
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.375rem;
+        }
+
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+
+        .form-group label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #475569;
+        }
+
+        .form-control {
+            padding: 0.65rem 0.75rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            color: var(--text-main);
+            background-color: #fff;
+            transition: all 0.2s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
+
+        .modal-footer {
+            padding: 1rem 1.5rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: flex-end;
+            gap: 0.75rem;
+            background: #f8fafc;
+        }
+
+        @keyframes modalPop {
+            from { transform: scale(0.96); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">T</div>
+            <div class="sidebar-title">TransitOps</div>
+        </div>
+        <nav class="nav-links">
+            <a href="index.html" class="nav-link"><i class="ph ph-squares-four"></i> Dashboard</a>
+            <a href="vehicle-reg.html" class="nav-link"><i class="ph ph-truck"></i> Vehicle Registry</a>
+            <a href="driver-mgn.html" class="nav-link"><i class="ph ph-steering-wheel"></i> Drivers</a>
+            <a href="trip-mng.html" class="nav-link active"><i class="ph ph-map-pin-line"></i> Trips & Dispatch</a>
+            <a href="maintenance.html" class="nav-link"><i class="ph ph-wrench"></i> Maintenance</a>
+            <a href="expense-mgn.html" class="nav-link"><i class="ph ph-receipt"></i> Expenses & Fuel</a>
+            <a href="report-analy.html" class="nav-link"><i class="ph ph-chart-bar"></i> Reports</a>
+        </nav>
+    </aside>
+
+    <!-- Main Content Work Area -->
+    <main class="main-content">
+        <header class="topbar">
+            <div class="search-box">
+                <i class="ph ph-magnifying-glass"></i>
+                <input type="text" id="manifestSearch" placeholder="Search trips, routes, assets..." onkeyup="filterManifest()">
+            </div>
+            <div class="user-profile">
+                <div class="user-info" style="text-align: right;">
+                    <div class="name">Sarah Jenkins</div>
+                    <div class="role">Fleet Manager</div>
+                </div>
+                <div class="user-avatar">SJ</div>
+            </div>
+        </header>
+
+        <div class="dashboard-container">
+            <div class="page-header">
+                <div class="page-title">
+                    <h1>Trips & Dispatch</h1>
+                    <p>Plan routes, track active dispatches, and manage the full trip lifecycle.</p>
+                </div>
+                <button class="btn-primary" id="createTripBtn">
+                    <i class="ph ph-plus"></i> Create Trip
+                </button>
+            </div>
+
+            <!-- Metrics Grid -->
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-title">Draft Proposals</div>
+                    <div class="metric-value" id="count-draft" style="color: #6B7280;">1</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-title">Active Dispatches</div>
+                    <div class="metric-value" id="count-dispatched" style="color: var(--primary);">1</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-title">Completed (This Month)</div>
+                    <div class="metric-value" id="count-completed" style="color: var(--secondary);">148</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-title">Cancelled Operations</div>
+                    <div class="metric-value" id="count-cancelled" style="color: #EF4444;">0</div>
+                </div>
+            </div>
+
+            <!-- Vertically Stacked Responsive Workspace Layout -->
+            <div class="workspace-stack">
+                
+                <!-- Top Stack Element: Trip Manifest Table -->
+                <div class="table-container" style="margin-top: 0;">
+                    <div class="table-header">
+                        <h2 style="font-size: 1.125rem; font-weight: 600;">Trip Manifest</h2>
+                    </div>
+                    <div style="overflow-x: auto;">
+                        <table id="manifestTable">
+                            <thead>
+                                <tr>
+                                    <th>Trip ID</th>
+                                    <th>Route</th>
+                                    <th>Vehicle</th>
+                                    <th>Driver</th>
+                                    <th>Cargo</th>
+                                    <th>Distance</th>
+                                    <th>Status</th>
+                                    <th>Lifecycle Action</th>
+                                    <th>Abort</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tripTableBody">
+                                <tr id="row-TRIP-9821" onclick="focusTripRow('TRIP-9821')">
+                                    <td><strong>TRIP-9821</strong></td>
+                                    <td class="route-cell">Warehouse A &rarr; Terminal 4</td>
+                                    <td class="vehicle-cell">Ford Transit 350 (ABC-1234)</td>
+                                    <td>Marcus Vance</td>
+                                    <td>1,450 kg</td>
+                                    <td>42.5 km</td>
+                                    <td><span class="status-badge" style="background: #E5E7EB; color: #374151;">Draft</span></td>
+                                    <td>
+                                        <button class="btn-primary" style="padding: 0.25rem 0.5rem; font-size: 0.75rem; background-color: var(--primary);" onclick="advanceLifecycle('TRIP-9821', event)">
+                                            <i class="ph ph-paper-plane-tilt"></i> Dispatch
+                                        </button>
+                                    </td>
+                                    <td>
+                                        <button class="btn-secondary" style="padding: 0.25rem 0.5rem; font-size: 0.75rem; border-color:#EF4444; color:#EF4444;" onclick="cancelTrip('TRIP-9821', event)">
+                                            <i class="ph ph-x-circle"></i> Abort
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr id="row-TRIP-9820" class="selected-row" onclick="focusTripRow('TRIP-9820')">
+                                    <td><strong>TRIP-9820</strong></td>
+                                    <td class="route-cell">Bangalore &rarr; Mangalore</td>
+                                    <td class="vehicle-cell">Heavy Truck (XYZ-7890)</td>
+                                    <td>Elena Rostova</td>
+                                    <td>8,200 kg</td>
+                                    <td>350.0 km</td>
+                                    <td><span class="status-badge" style="background: #DBEAFE; color: #1E40AF;">Dispatched</span></td>
+                                    <td>
+                                        <button class="btn-primary" style="padding: 0.25rem 0.5rem; font-size: 0.75rem; background-color: var(--secondary); border-color: var(--secondary);" onclick="advanceLifecycle('TRIP-9820', event)">
+                                            <i class="ph ph-check-circle"></i> Complete
+                                        </button>
+                                    </td>
+                                    <td>
+                                        <button class="btn-secondary" style="padding: 0.25rem 0.5rem; font-size: 0.75rem; border-color:#EF4444; color:#EF4444;" onclick="cancelTrip('TRIP-9820', event)">
+                                            <i class="ph ph-x-circle"></i> Abort
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Balanced Dual-Column Lower Insights Container -->
+                <div class="workspace-split-grid">
+                    
+                    <!-- Left Column Element: Vehicle Activity Timeline (3 Items Limit) -->
+                    <div class="activity-card">
+                        <div class="activity-header">Vehicle Activity Timeline</div>
+                        <div id="activityAssetScope" style="margin-bottom: 1rem; font-weight: 600; font-size: 0.875rem; color: var(--primary);">
+                            Asset Focus: Heavy Truck (XYZ-7890)
+                        </div>
+                        <ul class="timeline" id="timelineContainer">
+                            <li class="timeline-item active">
+                                <div class="timeline-badge"></div>
+                                <div class="timeline-date">Today</div>
+                                <div class="timeline-title">Active Route Operations</div>
+                                <div class="timeline-desc">Bangalore &rarr; Mangalore (In Transit)</div>
+                            </li>
+                            <li class="timeline-item">
+                                <div class="timeline-badge"></div>
+                                <div class="timeline-date">8 Jul</div>
+                                <div class="timeline-title">Fuel Registry Logged &middot; 42 L</div>
+                            </li>
+                            <li class="timeline-item">
+                                <div class="timeline-badge"></div>
+                                <div class="timeline-date">5 Jul</div>
+                                <div class="timeline-title">Pre-trip Safety Check Pass</div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Right Column Element: Control overrides to close the empty spaces -->
+                    <div class="quick-actions-panel">
+                        <div class="activity-header">Quick Actions Dashboard</div>
+                        <div class="actions-tile-container">
+                            <div class="action-tile-btn" onclick="alert('Exporting manifest for all active dispatches...')">
+                                <i class="ph ph-printer"></i>
+                                <span>Print Current Manifest</span>
+                            </div>
+                            <div class="action-tile-btn" onclick="alert('Transmitting safety warnings to en-route drivers...')">
+                                <i class="ph ph-broadcast"></i>
+                                <span>Broadcast Alert</span>
+                            </div>
+                            <div class="action-tile-btn" onclick="alert('Syncing telematics with yard logistics center...')">
+                                <i class="ph ph-arrows-clockwise"></i>
+                                <span>Sync Yard Logs</span>
+                            </div>
+                            <div class="action-tile-btn" onclick="alert('Accessing routing layers map system...')">
+                                <i class="ph ph-map-trifold"></i>
+                                <span>View Route Maps</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Fully Upgraded, Highly Responsive Create Modal Shell View -->
+    <div class="modal-overlay" id="tripModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Create New Logistics Trip</h2>
+                <button class="modal-close" id="closeTripModalBtn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="tripForm" onsubmit="handleFormSubmission(event)">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="formSource">Source Pickup Location *</label>
+                            <input type="text" id="formSource" class="form-control" placeholder="e.g., Mumbai Hub" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="formDest">Destination Delivery Point *</label>
+                            <input type="text" id="formDest" class="form-control" placeholder="e.g., Pune Depot" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="formVehicle">Assign Fleet Vehicle *</label>
+                            <select id="formVehicle" class="form-control" required>
+                                <option value="" disabled selected>Choose available asset...</option>
+                                <option value="Ford Transit 350 (ABC-1234)">Ford Transit 350 [ABC-1234]</option>
+                                <option value="Heavy Truck (XYZ-7890)">Volvo FH16 Heavy [XYZ-7890]</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="formDriver">Assign Duty Driver *</label>
+                            <select id="formDriver" class="form-control" required>
+                                <option value="" disabled selected>Choose active driver...</option>
+                                <option value="Marcus Vance">Marcus Vance</option>
+                                <option value="Elena Rostova">Elena Rostova</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="formWeight">Cargo Net Weight (kg) *</label>
+                            <input type="number" id="formWeight" class="form-control" placeholder="e.g., 2400" min="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="formDist">Planned Distance (km) *</label>
+                            <input type="number" step="0.1" id="formDist" class="form-control" placeholder="e.g., 148.2" min="0.1" required>
+                        </div>
+                        <div class="form-group full-width full-width-mobile">
+                            <label>Initial Lifecycle Placement</label>
+                            <input type="text" class="form-control" value="Draft" style="background:#f1f5f9; color:#64748b; cursor:not-allowed;" readonly>
+                        </div>
+                    </div>
+                    <div class="modal-footer" style="padding: 1.25rem 0 0 0; background:none; border:none;">
+                        <button type="button" class="btn-secondary" id="cancelTripModalBtn" style="padding: 0.65rem 1.25rem;">Cancel</button>
+                        <button type="submit" class="btn-primary" style="padding: 0.65rem 1.25rem; background-color: var(--primary);">Save Trip Plan</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- State & Interaction Pipeline Engine -->
+    <script>
+        let selectedTripId = 'TRIP-9820';
+
+        // Modal Open/Close Event Hooks
+        const modal = document.getElementById('tripModal');
+        const openBtn = document.getElementById('createTripBtn');
+        const closeBtn = document.getElementById('closeTripModalBtn');
+        const cancelBtn = document.getElementById('cancelTripModalBtn');
+
+        openBtn.addEventListener('click', () => modal.style.display = 'flex');
+        [closeBtn, cancelBtn].forEach(btn => btn.addEventListener('click', () => modal.style.display = 'none'));
+
+        // Handle overlay closing context when clicking the dark backdrop
+        window.addEventListener('click', (e) => {
+            if (e.target === modal) modal.style.display = 'none';
+        });
+
+        // Instant Manifest Table Filter Engine
+        function filterManifest() {
+            const input = document.getElementById('manifestSearch').value.toUpperCase();
+            const rows = document.getElementById('tripTableBody').getElementsByTagName('tr');
+            for (let row of rows) {
+                row.style.display = row.innerText.toUpperCase().includes(input) ? "" : "none";
+            }
+        }
+
+        // Row Selection Focus Logic
+        function focusTripRow(tripId) {
+            selectedTripId = tripId;
+            
+            // Toggle highlight visual classes
+            const rows = document.getElementById('tripTableBody').getElementsByTagName('tr');
+            for(let row of rows) row.classList.remove('selected-row');
+            
+            const targetRow = document.getElementById(`row-${tripId}`);
+            if(targetRow) {
+                targetRow.classList.add('selected-row');
+                renderTimelineForTrip(tripId);
+            }
+        }
+
+        // Core UI Engine: Renders a clean 3-event timeline depending on current record lifecycle state
+        function renderTimelineForTrip(tripId) {
+            const targetRow = document.getElementById(`row-${tripId}`);
+            if (!targetRow) return;
+
+            const vehicleName = targetRow.querySelector('.vehicle-cell').innerText;
+            const routeName = targetRow.querySelector('.route-cell').innerText;
+            const currentStatus = targetRow.querySelector('.status-badge').innerText;
+
+            document.getElementById('activityAssetScope').innerText = `Asset Focus: ${vehicleName} [${tripId}]`;
+            const container = document.getElementById('timelineContainer');
+            
+            // Clear prior nodes to re-trigger smooth cubic-bezier CSS animations
+            container.innerHTML = '';
+
+            if (currentStatus === 'Draft') {
+                container.innerHTML = `
+                    <li class="timeline-item active"><div class="timeline-badge"></div><div class="timeline-date">Just Now</div><div class="timeline-title">Draft Proposal Initialized</div><div class="timeline-desc">Awaiting allocation approval for ${routeName}</div></li>
+                    <li class="timeline-item"><div class="timeline-badge"></div><div class="timeline-date">10 Jul</div><div class="timeline-title">Asset Pre-allocation Hold</div></li>
+                    <li class="timeline-item"><div class="timeline-badge"></div><div class="timeline-date">09 Jul</div><div class="timeline-title">Route Requirements Analyzed</div></li>
+                `;
+            } else if (currentStatus === 'Dispatched') {
+                container.innerHTML = `
+                    <li class="timeline-item active"><div class="timeline-badge"></div><div class="timeline-date">Today</div><div class="timeline-title">Active Route Operations</div><div class="timeline-desc">${routeName} (In Transit)</div></li>
+                    <li class="timeline-item"><div class="timeline-badge"></div><div class="timeline-date">Yesterday</div><div class="timeline-title">Manifest Verification Completed</div></li>
+                    <li class="timeline-item"><div class="timeline-badge"></div><div class="timeline-date">10 Jul</div><div class="timeline-title">System Proposal Generated</div></li>
+                `;
+            } else if (currentStatus === 'Completed') {
+                container.innerHTML = `
+                    <li class="timeline-item active"><div class="timeline-badge"></div><div class="timeline-date">Just Now</div><div class="timeline-title">Trip Finished Successfully</div><div class="timeline-desc">Arrival confirmation processed at destination</div></li>
+                    <li class="timeline-item"><div class="timeline-badge"></div><div class="timeline-date">Today</div><div class="timeline-title">Dispatched to Route</div></li>
+                    <li class="timeline-item"><div class="timeline-badge"></div><div class="timeline-date">Yesterday</div><div class="timeline-title">Manifest Generated</div></li>
+                `;
+            } else if (currentStatus === 'Cancelled') {
+                container.innerHTML = `
+                    <li class="timeline-item active" style="color: #EF4444;"><div class="timeline-badge" style="border-color: #EF4444; background: #EF4444;"></div><div class="timeline-date" style="color:#EF4444;">Aborted</div><div class="timeline-title">Trip Cancelled</div><div class="timeline-desc">Resources immediately released to pool.</div></li>
+                    <li class="timeline-item"><div class="timeline-badge"></div><div class="timeline-date">System Log</div><div class="timeline-title">Proposal Terminated</div></li>
+                    <li class="timeline-item"><div class="timeline-badge"></div><div class="timeline-date">System Log</div><div class="timeline-title">History Archived</div></li>
+                `;
+            }
+        }
+
+        // Functional Action: Advance State Lifecycle Matrix
+        function advanceLifecycle(tripId, event) {
+            event.stopPropagation(); // Stops nested row-click highlights from breaking button contexts
+            const targetRow = document.getElementById(`row-${tripId}`);
+            const badge = targetRow.querySelector('.status-badge');
+            const actionCell = targetRow.cells[7];
+
+            if (badge.innerText === 'Draft') {
+                badge.innerText = 'Dispatched';
+                badge.style.background = '#DBEAFE';
+                badge.style.color = '#1E40AF';
+                actionCell.innerHTML = `<button class="btn-primary" style="padding: 0.25rem 0.5rem; font-size: 0.75rem; background-color: var(--secondary); border-color: var(--secondary);" onclick="advanceLifecycle('${tripId}', event)"><i class="ph ph-check-circle"></i> Complete</button>`;
+                
+                document.getElementById('count-draft').innerText = Math.max(0, parseInt(document.getElementById('count-draft').innerText) - 1);
+                document.getElementById('count-dispatched').innerText = parseInt(document.getElementById('count-dispatched').innerText) + 1;
+            } else if (badge.innerText === 'Dispatched') {
+                badge.innerText = 'Completed';
+                badge.style.background = '#D1FAE5';
+                badge.style.color = '#065F46';
+                actionCell.innerHTML = `<span style="color: var(--secondary); font-size: 0.8rem; font-weight:600;"><i class="ph ph-check-square"></i> Finalized</span>`;
+                targetRow.cells[8].innerHTML = '—'; // Clear abort capability
+                
+                document.getElementById('count-dispatched').innerText = Math.max(0, parseInt(document.getElementById('count-dispatched').innerText) - 1);
+                document.getElementById('count-completed').innerText = parseInt(document.getElementById('count-completed').innerText) + 1;
+            }
+            
+            if(selectedTripId === tripId) renderTimelineForTrip(tripId);
+        }
+
+        // Functional Action: Abort operational dispatch pipeline
+        function cancelTrip(tripId, event) {
+            event.stopPropagation();
+            const targetRow = document.getElementById(`row-${tripId}`);
+            const badge = targetRow.querySelector('.status-badge');
+            
+            if(badge.innerText === 'Draft') {
+                document.getElementById('count-draft').innerText = Math.max(0, parseInt(document.getElementById('count-draft').innerText) - 1);
+            } else if(badge.innerText === 'Dispatched') {
+                document.getElementById('count-dispatched').innerText = Math.max(0, parseInt(document.getElementById('count-dispatched').innerText) - 1);
+            }
+            document.getElementById('count-cancelled').innerText = parseInt(document.getElementById('count-cancelled').innerText) + 1;
+            
+            badge.innerText = 'Cancelled';
+            badge.style.background = '#FEE2E2';
+            badge.style.color = '#991B1B';
+            targetRow.cells[7].innerHTML = '—'; 
+            targetRow.cells[8].innerHTML = '—';
+
+            if(selectedTripId === tripId) renderTimelineForTrip(tripId);
+        }
+
+        // Form Management Pipeline Insertion Engine
+        function handleFormSubmission(e) {
+            e.preventDefault();
+            const id = 'TRIP-' + Math.floor(1000 + Math.random() * 9000);
+            const source = document.getElementById('formSource').value;
+            const dest = document.getElementById('formDest').value;
+            const vehicle = document.getElementById('formVehicle').value;
+            const driver = document.getElementById('formDriver').value;
+            const weight = document.getElementById('formWeight').value;
+            const dist = document.getElementById('formDist').value;
+
+            const tbody = document.getElementById('tripTableBody');
+            const newRow = document.createElement('tr');
+            newRow.id = `row-${id}`;
+            newRow.setAttribute('onclick', `focusTripRow('${id}')`);
+            newRow.innerHTML = `
+                <td><strong>${id}</strong></td>
+                <td class="route-cell">${source} &rarr; ${dest}</td>
+                <td class="vehicle-cell">${vehicle}</td>
+                <td>${driver}</td>
+                <td>${Number(weight).toLocaleString()} kg</td>
+                <td>${dist} km</td>
+                <td><span class="status-badge" style="background: #E5E7EB; color: #374151;">Draft</span></td>
+                <td><button class="btn-primary" style="padding: 0.25rem 0.5rem; font-size: 0.75rem; background-color: var(--primary);" onclick="advanceLifecycle('${id}', event)"><i class="ph ph-paper-plane-tilt"></i> Dispatch</button></td>
+                <td><button class="btn-secondary" style="padding: 0.25rem 0.5rem; font-size: 0.75rem; border-color:#EF4444; color:#EF4444;" onclick="cancelTrip('${id}', event)"><i class="ph ph-x-circle"></i> Abort</button></td>
+            `;
+            tbody.appendChild(newRow);
+            document.getElementById('count-draft').innerText = parseInt(document.getElementById('count-draft').innerText) + 1;
+            
+            modal.style.display = 'none';
+            document.getElementById('tripForm').reset();
+            focusTripRow(id);
+        }
+    </script>
+</body>
+
+</html>
