@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vehicle Registry | TransitOps</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">T</div>
+            <div class="sidebar-title">TransitOps</div>
+        </div>
+        <nav class="nav-links">
+            <a href="index.html" class="nav-link">
+                <i class="ph ph-squares-four"></i> Dashboard
+            </a>
+            <a href="vehicle-reg.html" class="nav-link active">
+                <i class="ph ph-truck"></i> Vehicle Registry
+            </a>
+            <a href="driver-mgn.html" class="nav-link">
+                <i class="ph ph-steering-wheel"></i> Drivers
+            </a>
+            <a href="trip-mng.html" class="nav-link">
+                <i class="ph ph-map-pin-line"></i> Trips & Dispatch
+            </a>
+            <a href="maintenance.html" class="nav-link">
+                <i class="ph ph-wrench"></i> Maintenance
+            </a>
+            <a href="expense-mgn.html" class="nav-link">
+                <i class="ph ph-receipt"></i> Expenses & Fuel
+            </a>
+            <a href="report-analy.html" class="nav-link">
+                <i class="ph ph-chart-bar"></i> Reports
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Navigation -->
+        <header class="topbar">
+            <div class="search-box">
+                <i class="ph ph-magnifying-glass"></i>
+                <input type="text" placeholder="Search vehicles, plates...">
+            </div>
+            <div class="user-profile">
+                <div class="user-info" style="text-align: right;">
+                    <div class="name">Sarah Jenkins</div>
+                    <div class="role">Fleet Manager</div>
+                </div>
+                <div class="user-avatar">SJ</div>
+            </div>
+        </header>
+
+        <!-- Dashboard Body -->
+        <div class="dashboard-container">
+            <div class="page-header">
+                <div class="page-title">
+                    <h1>Vehicle Registry</h1>
+                    <p>Manage fleet assets, monitor status, and add new vehicles.</p>
+                </div>
+                <button class="btn-primary" id="addVehicleBtn">
+                    <i class="ph ph-plus"></i> Add Vehicle
+                </button>
+            </div>
+
+            <!-- Metrics -->
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-title">Total Fleet Size</div>
+                    <div class="metric-value">42</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-title">Available Vehicles</div>
+                    <div class="metric-value" style="color: var(--secondary);">28</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-title">Currently On Trip</div>
+                    <div class="metric-value" style="color: var(--primary);">11</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-title">In Maintenance Shop</div>
+                    <div class="metric-value" style="color: #F59E0B;">3</div>
+                </div>
+            </div>
+
+            <!-- Vehicle Table -->
+            <div class="table-container">
+                <div class="table-header">
+                    <h2 style="font-size: 1.125rem; font-weight: 600;">Fleet Directory</h2>
+                    <div>
+                        <button class="btn-secondary" style="padding: 0.5rem 1rem; font-size: 0.75rem;">
+                            <i class="ph ph-funnel"></i> Filter
+                        </button>
+                    </div>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Registration No.</th>
+                            <th>Model / Name</th>
+                            <th>Type</th>
+                            <th>Capacity</th>
+                            <th>Odometer</th>
+                            <th>Acquisition</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="vehicleTableBody">
+                        <!-- Rows -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- Add Vehicle Modal -->
+    <div class="modal-overlay" id="vehicleModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Register New Vehicle</h2>
+                <button class="modal-close" id="closeModalBtn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="vehicleForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Registration Number *</label>
+                            <input type="text" class="form-control" placeholder="e.g., ABC-1234" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Vehicle Name / Model *</label>
+                            <input type="text" class="form-control" placeholder="e.g., Ford Transit 350" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Vehicle Type *</label>
+                            <select class="form-control" required>
+                                <option value="">Select type...</option>
+                                <option value="Van">Cargo Van</option>
+                                <option value="Truck">Heavy Truck</option>
+                                <option value="Reefer">Refrigerated</option>
+                                <option value="Pickup">Pickup</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Max Load Capacity (kg) *</label>
+                            <input type="number" class="form-control" placeholder="e.g., 2000" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Current Odometer (km)</label>
+                            <input type="number" class="form-control" placeholder="0">
+                        </div>
+                        <div class="form-group">
+                            <label>Acquisition Cost ($)</label>
+                            <input type="number" class="form-control" placeholder="e.g., 45000">
+                        </div>
+                        <div class="form-group full-width">
+                            <label>Initial Status</label>
+                            <select class="form-control">
+                                <option value="Available">Available</option>
+                                <option value="On Trip">On Trip</option>
+                                <option value="In Shop">In Shop</option>
+                            </select>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" id="cancelModalBtn">Cancel</button>
+                <button class="btn-primary" type="submit" form="vehicleForm">Save Vehicle</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/vehicle-reg.js"></script>
+</body>
+
+</html>
