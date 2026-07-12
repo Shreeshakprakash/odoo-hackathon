@@ -25,6 +25,15 @@ function renderTable() {
 
     mockVehicles.forEach(vehicle => {
         const row = document.createElement('tr');
+        // compute operational cost from localStorage (fuel + other)
+        const store = (() => {
+            try { return JSON.parse(localStorage.getItem('fleetExpenses') || '{}'); } catch (e) { return {}; }
+        })();
+        const vdata = store[vehicle.id] || { fuel: [], other: [] };
+        const totalFuelCost = (vdata.fuel || []).reduce((s, it) => s + Number(it.cost || 0), 0);
+        const totalOther = (vdata.other || []).reduce((s, it) => s + Number(it.amount || 0), 0);
+        const operational = (totalFuelCost + totalOther).toFixed(2);
+
         row.innerHTML = `
             <td class="vehicle-id">${vehicle.id}</td>
             <td class="vehicle-model">${vehicle.model}</td>
@@ -32,13 +41,14 @@ function renderTable() {
             <td class="capacity">${parseInt(vehicle.capacity).toLocaleString()} kg</td>
             <td>${vehicle.odometer} km</td>
             <td>$${parseInt(vehicle.cost.replace(',', '')).toLocaleString()}</td>
+            <td>$${operational}</td>
             <td>
                 <span class="badge ${getStatusBadgeClass(vehicle.status)}">${vehicle.status}</span>
             </td>
             <td>
                 <div class="actions">
                     <button class="btn-icon" title="Edit"><i class="ph ph-pencil-simple"></i></button>
-                    <button class="btn-icon" title="View Details"><i class="ph ph-eye"></i></button>
+                    <button class="btn-icon btn-view" data-vehicle-id="${vehicle.id}" title="Fuel & Expenses"><i class="ph ph-receipt"></i></button>
                 </div>
             </td>
         `;
@@ -82,5 +92,131 @@ document.addEventListener('DOMContentLoaded', () => {
 
         alert('Vehicle successfully registered!');
         closeModal();
+    });
+
+    // Expense / Fuel modal logic
+    const expenseModal = document.getElementById('expenseModal');
+    const expenseVehicleIdSpan = document.getElementById('expenseVehicleId');
+    const closeExpenseModalBtn = document.getElementById('closeExpenseModalBtn');
+    const closeExpenseFooterBtn = document.getElementById('closeExpenseFooterBtn');
+    const addFuelBtn = document.getElementById('addFuelBtn');
+    const addExpenseBtn = document.getElementById('addExpenseBtn');
+    const fuelDate = document.getElementById('fuelDate');
+    const fuelLiters = document.getElementById('fuelLiters');
+    const fuelCost = document.getElementById('fuelCost');
+    const expDate = document.getElementById('expDate');
+    const expCategory = document.getElementById('expCategory');
+    const expAmount = document.getElementById('expAmount');
+    const totalFuelCostSpan = document.getElementById('totalFuelCost');
+    const totalOtherCostSpan = document.getElementById('totalOtherCost');
+    const totalOperationalSpan = document.getElementById('totalOperational');
+    const entriesList = document.getElementById('entriesList');
+
+    let currentVehicleId = null;
+
+    function getExpensesStorage() {
+        try {
+            return JSON.parse(localStorage.getItem('fleetExpenses') || '{}');
+        } catch (e) {
+            return {};
+        }
+    }
+
+    function saveExpensesStorage(obj) {
+        localStorage.setItem('fleetExpenses', JSON.stringify(obj));
+    }
+
+    function openExpenseModal(vehicleId) {
+        currentVehicleId = vehicleId;
+        expenseVehicleIdSpan.textContent = vehicleId;
+        expenseModal.classList.add('active');
+        renderExpenseData();
+    }
+
+    function closeExpenseModal() {
+        expenseModal.classList.remove('active');
+        currentVehicleId = null;
+        // clear inputs
+        fuelDate.value = '';
+        fuelLiters.value = '';
+        fuelCost.value = '';
+        expDate.value = '';
+        expCategory.value = '';
+        expAmount.value = '';
+    }
+
+    function renderExpenseData() {
+        const store = getExpensesStorage();
+        const data = store[currentVehicleId] || { fuel: [], other: [] };
+
+        // compute totals
+        const totalFuelCost = data.fuel.reduce((s, it) => s + Number(it.cost || 0), 0);
+        const totalOther = data.other.reduce((s, it) => s + Number(it.amount || 0), 0);
+        totalFuelCostSpan.textContent = totalFuelCost.toFixed(2);
+        totalOtherCostSpan.textContent = totalOther.toFixed(2);
+        totalOperationalSpan.textContent = (totalFuelCost + totalOther).toFixed(2);
+
+        // render entries (recent first)
+        const entries = [];
+        data.fuel.forEach(f => entries.push({ type: 'Fuel', date: f.date, desc: `${f.liters} L`, amount: Number(f.cost) }));
+        data.other.forEach(o => entries.push({ type: o.category || 'Expense', date: o.date, desc: '', amount: Number(o.amount) }));
+        entries.sort((a, b) => new Date(b.date) - new Date(a.date));
+
+        entriesList.innerHTML = '';
+        if (entries.length === 0) {
+            entriesList.textContent = 'No entries yet.';
+        } else {
+            const ul = document.createElement('ul');
+            entries.forEach(en => {
+                const li = document.createElement('li');
+                li.textContent = `${en.date} — ${en.type} ${en.desc} — $${Number(en.amount).toFixed(2)}`;
+                ul.appendChild(li);
+            });
+            entriesList.appendChild(ul);
+        }
+    }
+
+    // delegate click on view buttons
+    document.getElementById('vehicleTableBody').addEventListener('click', (e) => {
+        const btn = e.target.closest('.btn-view');
+        if (btn) {
+            const vid = btn.getAttribute('data-vehicle-id');
+            openExpenseModal(vid);
+        }
+    });
+
+    closeExpenseModalBtn.addEventListener('click', closeExpenseModal);
+    closeExpenseFooterBtn.addEventListener('click', closeExpenseModal);
+
+    // add fuel
+    addFuelBtn.addEventListener('click', () => {
+        if (!currentVehicleId) return;
+        const date = fuelDate.value || new Date().toISOString().slice(0, 10);
+        const liters = parseFloat(fuelLiters.value) || 0;
+        const cost = parseFloat(fuelCost.value) || 0;
+        const store = getExpensesStorage();
+        store[currentVehicleId] = store[currentVehicleId] || { fuel: [], other: [] };
+        store[currentVehicleId].fuel.push({ date, liters, cost });
+        saveExpensesStorage(store);
+        renderExpenseData();
+        fuelDate.value = '';
+        fuelLiters.value = '';
+        fuelCost.value = '';
+    });
+
+    // add expense
+    addExpenseBtn.addEventListener('click', () => {
+        if (!currentVehicleId) return;
+        const date = expDate.value || new Date().toISOString().slice(0, 10);
+        const category = expCategory.value || 'Other';
+        const amount = parseFloat(expAmount.value) || 0;
+        const store = getExpensesStorage();
+        store[currentVehicleId] = store[currentVehicleId] || { fuel: [], other: [] };
+        store[currentVehicleId].other.push({ date, category, amount });
+        saveExpensesStorage(store);
+        renderExpenseData();
+        expDate.value = '';
+        expCategory.value = '';
+        expAmount.value = '';
     });
 });

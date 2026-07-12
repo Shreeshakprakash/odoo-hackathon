@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fuel & Expenses | TransitOps</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+
+<body>
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">T</div>
+            <div class="sidebar-title">TransitOps</div>
+        </div>
+        <nav class="nav-links">
+            <a href="index.html" class="nav-link">
+                <i class="ph ph-squares-four"></i> Dashboard
+            </a>
+            <a href="vehicle-reg.html" class="nav-link">
+                <i class="ph ph-truck"></i> Vehicle Registry
+            </a>
+            <a href="driver-mgn.html" class="nav-link">
+                <i class="ph ph-steering-wheel"></i> Drivers
+            </a>
+            <a href="trip-mng.html" class="nav-link">
+                <i class="ph ph-map-pin-line"></i> Trips & Dispatch
+            </a>
+            <a href="maintenance.html" class="nav-link">
+                <i class="ph ph-wrench"></i> Maintenance
+            </a>
+            <a href="expense-mgn.html" class="nav-link active">
+                <i class="ph ph-receipt"></i> Expenses & Fuel
+            </a>
+            <a href="report-analy.html" class="nav-link">
+                <i class="ph ph-chart-bar"></i> Reports
+            </a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div class="search-box">
+                <i class="ph ph-magnifying-glass"></i>
+                <input type="text" placeholder="Search expense entry...">
+            </div>
+            <div class="user-profile">
+                <div class="user-info user-info-right">
+                    <div class="name">Sarah Jenkins</div>
+                    <div class="role">Fleet Manager</div>
+                </div>
+                <div class="user-avatar">SJ</div>
+            </div>
+        </header>
+
+        <div class="dashboard-container">
+            <div class="page-header">
+                <div class="page-title">
+                    <h1>Fuel & Expense Management</h1>
+                    <p>Log fuel, tolls, maintenance, and compute the operational cost per vehicle.</p>
+                </div>
+            </div>
+
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-title">Registered Vehicles</div>
+                    <div class="metric-value" id="fleetVehiclesValue">0</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-title">Total Fuel Spend</div>
+                    <div class="metric-value" id="fuelSpendValue">$0.00</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-title">Maintenance & Other</div>
+                    <div class="metric-value" id="maintenanceSpendValue">$0.00</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-title">Total Operational Cost</div>
+                    <div class="metric-value" id="operationalCostValue">$0.00</div>
+                </div>
+            </div>
+
+            <div class="form-grid expense-section-spacing">
+                <div class="table-container">
+                    <div class="table-header">
+                        <h2 class="section-title">Log Fuel</h2>
+                    </div>
+                    <div class="modal-body">
+                        <form id="fuelForm">
+                            <div class="form-grid">
+                                <div class="form-group full-width">
+                                    <label for="fuelVehicle">Vehicle</label>
+                                    <select id="fuelVehicle" class="form-control" title="Choose the vehicle for this fuel log" required></select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="fuelDate">Date</label>
+                                    <input type="date" id="fuelDate" class="form-control" title="Fuel date" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="fuelLiters">Liters</label>
+                                    <input type="number" id="fuelLiters" class="form-control" step="0.01" min="0" placeholder="0.00" title="Fuel quantity in liters" required>
+                                </div>
+                                <div class="form-group full-width">
+                                    <label for="fuelCost">Cost ($)</label>
+                                    <input type="number" id="fuelCost" class="form-control" step="0.01" min="0" placeholder="0.00" title="Fuel cost in dollars" required>
+                                </div>
+                            </div>
+                            <div class="modal-footer expense-form-footer">
+                                <button class="btn-primary" type="submit">Save Fuel Log</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <div class="table-header">
+                        <h2 class="section-title">Log Other Expenses</h2>
+                    </div>
+                    <div class="modal-body">
+                        <form id="expenseForm">
+                            <div class="form-grid">
+                                <div class="form-group full-width">
+                                    <label for="expenseVehicle">Vehicle</label>
+                                    <select id="expenseVehicle" class="form-control" title="Choose the vehicle for this expense" required></select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="expenseDate">Date</label>
+                                    <input type="date" id="expenseDate" class="form-control" title="Expense date" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="expenseCategory">Category</label>
+                                    <input type="text" id="expenseCategory" class="form-control" placeholder="Toll, Maintenance..." title="Expense category" required>
+                                </div>
+                                <div class="form-group full-width">
+                                    <label for="expenseAmount">Amount ($)</label>
+                                    <input type="number" id="expenseAmount" class="form-control" step="0.01" min="0" placeholder="0.00" title="Expense amount in dollars" required>
+                                </div>
+                            </div>
+                            <div class="modal-footer expense-form-footer">
+                                <button class="btn-primary" type="submit">Save Expense</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-container expense-summary-spacing">
+                <div class="table-header">
+                    <h2 class="section-title">Vehicle Cost Summary</h2>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Vehicle ID</th>
+                            <th>Model</th>
+                            <th>Fuel (L)</th>
+                            <th>Fuel Cost</th>
+                            <th>Other Cost</th>
+                            <th>Operational Cost</th>
+                            <th>Last Entry</th>
+                        </tr>
+                    </thead>
+                    <tbody id="expenseTableBody"></tbody>
+                </table>
+            </div>
+
+            <div class="table-container">
+                <div class="table-header">
+                    <h2 class="section-title">Recent Activity</h2>
+                </div>
+                <ul id="activityList" class="activity-list"></ul>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/expense-mgn.js"></script>
+</body>
+
+</html>

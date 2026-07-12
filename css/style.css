@@ -387,7 +387,37 @@ tbody tr:hover {
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.3s ease;
+    -webkit-backdrop-filter: blur(4px);
     backdrop-filter: blur(4px);
+}
+
+.activity-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.activity-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.activity-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+    text-align: right;
+}
+
+.activity-empty {
+    padding: 1.5rem;
+    color: var(--text-secondary);
 }
 
 .modal-overlay.active {
@@ -407,6 +437,28 @@ tbody tr:hover {
 
 .modal-overlay.active .modal {
     transform: translateY(0);
+}
+
+.user-info-right {
+    text-align: right;
+}
+
+.expense-section-spacing {
+    margin-bottom: 2rem;
+}
+
+.section-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+}
+
+.expense-form-footer {
+    padding: 1.5rem 0 0;
+    justify-content: flex-start;
+}
+
+.expense-summary-spacing {
+    margin-bottom: 2rem;
 }
 
 .modal-header {
