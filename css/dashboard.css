@@ -1,4 +1,380 @@
 /* dashboard.css - Specific styles for the Dashboard layout */
+.header-actions {
+    display: flex;
+    gap: 1rem;
+}
+
+.date-filter {
+    padding: 0.75rem 1rem;
+    background: var(--surface);
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+}
+
+.dashboard-metrics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.dashboard-metric-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.dashboard-metric-card p {
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+}
+
+.dashboard-metric-card h2 {
+    margin: 0.4rem 0;
+    font-size: 1.6rem;
+}
+
+.metric-icon,
+.activity-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+.purple {
+    background: #ede9fe;
+    color: #7c3aed;
+}
+
+.green {
+    background: #d1fae5;
+    color: #059669;
+}
+
+.red {
+    background: #fee2e2;
+    color: #ef4444;
+}
+
+.blue {
+    background: #dbeafe;
+    color: #2563eb;
+}
+
+.orange {
+    background: #fef3c7;
+    color: #d97706;
+}
+
+.positive {
+    color: #10b981;
+    font-size: 0.75rem;
+}
+
+.negative {
+    color: #ef4444;
+    font-size: 0.75rem;
+}
+
+.dashboard-main-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.dashboard-bottom-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1.2fr;
+    gap: 1.5rem;
+}
+
+.dashboard-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+}
+
+.card-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.card-heading h3 {
+    font-size: 1rem;
+}
+
+.card-heading a {
+    color: var(--primary);
+    text-decoration: none;
+    font-size: 0.75rem;
+}
+
+.card-heading select {
+    padding: 0.5rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    color: var(--text-primary);
+}
+
+.chart-legend {
+    display: flex;
+    gap: 1.5rem;
+    margin: 1rem 0;
+    font-size: 0.75rem;
+}
+
+.legend-dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+}
+
+.revenue-dot {
+    background: #10b981;
+}
+
+.expense-dot {
+    background: #ef4444;
+}
+
+.modern-chart {
+    height: 250px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    border-bottom: 1px solid var(--border);
+}
+
+.chart-column {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 0.7rem;
+}
+
+.chart-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 5px;
+}
+
+.revenue-bar {
+    width: 25px;
+    background: #10b981;
+}
+
+.expense-bar {
+    width: 25px;
+    background: #ef4444;
+}
+
+.chart-column span {
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+}
+
+.chart-summary {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin-top: 1rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+}
+
+.chart-summary div {
+    padding: 0.8rem;
+    border-right: 1px solid var(--border);
+}
+
+.chart-summary div:last-child {
+    border: none;
+}
+
+.chart-summary small,
+.chart-summary strong {
+    display: block;
+}
+
+.chart-summary small {
+    color: var(--text-secondary);
+    font-size: 0.65rem;
+}
+
+.activity-item {
+    display: grid;
+    grid-template-columns: 48px 1fr auto;
+    gap: 1rem;
+    align-items: center;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.activity-item p {
+    font-size: 0.8rem;
+    margin-bottom: 0.3rem;
+}
+
+.activity-item small,
+.activity-item>span {
+    color: var(--text-secondary);
+    font-size: 0.65rem;
+}
+
+.fleet-status-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.7rem;
+    margin-top: 1.5rem;
+}
+
+.fleet-status {
+    padding: 1rem;
+    border-radius: var(--radius-md);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.fleet-status i {
+    font-size: 1.5rem;
+}
+
+.fleet-status strong {
+    font-size: 1.5rem;
+}
+
+.available {
+    background: #ecfdf5;
+    color: #059669;
+}
+
+.trip {
+    background: #eff6ff;
+    color: #2563eb;
+}
+
+.shop {
+    background: #fffbeb;
+    color: #d97706;
+}
+
+.retired {
+    background: #fef2f2;
+    color: #ef4444;
+}
+
+.vehicle-rank {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.vehicle-rank>div {
+    flex: 1;
+}
+
+.vehicle-rank p {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+}
+
+.vehicle-rank p strong {
+    color: #10b981;
+}
+
+.rank-bar {
+    height: 5px;
+    background: var(--border);
+    border-radius: 10px;
+    margin-top: 0.5rem;
+}
+
+.rank-bar div {
+    height: 100%;
+    background: #10b981;
+    border-radius: 10px;
+}
+
+.expense-content {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    margin-top: 1rem;
+}
+
+.expense-donut {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    background: conic-gradient(#4f46e5 0 42%,
+            #2563eb 42% 70%,
+            #10b981 70% 90%,
+            #fbbf24 90%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 700;
+}
+
+.expense-list {
+    flex: 1;
+}
+
+.expense-list p {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    margin: 1rem 0;
+}
+
+@media (max-width: 1100px) {
+    .dashboard-metrics {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dashboard-main-grid,
+    .dashboard-bottom-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .dashboard-metrics {
+        grid-template-columns: 1fr;
+    }
+
+    .header-actions {
+        flex-direction: column;
+    }
+
+    .chart-summary,
+    .fleet-status-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .expense-content {
+        flex-direction: column;
+    }
+}
 
 .dashboard-layout {
     display: grid;
@@ -65,7 +441,8 @@
 }
 
 .bar.exp {
-    background-color: #EF4444; /* red for expenses */
+    background-color: #EF4444;
+    /* red for expenses */
 }
 
 .bar:hover {
@@ -136,5 +513,29 @@
 @media (max-width: 992px) {
     .dashboard-layout {
         grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .bar-chart {
+        overflow-x: auto;
+        padding-bottom: 0.5rem;
+        justify-content: flex-start;
+        gap: 1rem;
+    }
+
+    .bar-group {
+        width: auto;
+        min-width: 30px;
+    }
+
+    .chart-labels {
+        justify-content: flex-start;
+        gap: 1rem;
+    }
+
+    .chart-labels span {
+        min-width: 30px;
+        text-align: center;
     }
 }
