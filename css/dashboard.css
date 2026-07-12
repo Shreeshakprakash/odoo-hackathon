@@ -261,10 +261,7 @@
     border-radius: 4px 4px 0 0;
     transform-origin: bottom;
     transform: scaleY(0);
-<<<<<<< Updated upstream
     transition: height 0.8s cubic-bezier(0.4, 0, 0.2, 1);
-=======
->>>>>>> Stashed changes
 }
 
 .animate-container.is-visible .revenue-bar {
@@ -277,10 +274,7 @@
     border-radius: 4px 4px 0 0;
     transform-origin: bottom;
     transform: scaleY(0);
-<<<<<<< Updated upstream
     transition: height 0.8s cubic-bezier(0.4, 0, 0.2, 1);
-=======
->>>>>>> Stashed changes
 }
 
 .animate-container.is-visible .expense-bar {
@@ -712,7 +706,6 @@
     to { transform: scaleY(1); }
 }
 
-<<<<<<< Updated upstream
 @keyframes activityPopup {
     0% {
         opacity: 0;
@@ -733,8 +726,6 @@
     animation: activityPopup 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
 }
 
-=======
->>>>>>> Stashed changes
 @property --pie-angle {
     syntax: '<angle>';
     initial-value: 0deg;

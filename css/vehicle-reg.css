@@ -577,7 +577,6 @@ tbody tr:hover {
     font-weight: 600;
 }
 
-<<<<<<< Updated upstream
 .section-subtitle {
     font-size: 0.85rem;
     color: var(--text-secondary);
@@ -844,8 +843,6 @@ tbody tr:hover {
     color: var(--text-secondary);
 }
 
-=======
->>>>>>> Stashed changes
 .expense-form-footer {
     padding: 1.5rem 0 0;
     justify-content: flex-start;
@@ -943,19 +940,11 @@ tbody tr:hover {
 
 /* Dark Mode Variables */
 [data-theme="dark"] {
-<<<<<<< Updated upstream
     --background: #09090b;
     --surface: #18181b;
     --text-primary: #f4f4f5;
     --text-secondary: #a1a1aa;
     --border: #27272a;
-=======
-    --background: #111827;
-    --surface: #1F2937;
-    --text-primary: #F9FAFB;
-    --text-secondary: #9CA3AF;
-    --border: #374151;
->>>>>>> Stashed changes
 
     --status-available-bg: #064E3B;
     --status-available-text: #34D399;
@@ -966,7 +955,6 @@ tbody tr:hover {
     --status-shop-bg: #78350F;
     --status-shop-text: #FBBF24;
     
-<<<<<<< Updated upstream
     --status-retired-bg: #27272a;
     --status-retired-text: #a1a1aa;
 }
@@ -977,18 +965,6 @@ tbody tr:hover {
 
 [data-theme="dark"] tbody tr:hover {
     background-color: #27272a;
-=======
-    --status-retired-bg: #374151;
-    --status-retired-text: #D1D5DB;
-}
-
-[data-theme="dark"] th {
-    background-color: #374151;
-}
-
-[data-theme="dark"] tbody tr:hover {
-    background-color: #374151;
->>>>>>> Stashed changes
 }
 
 [data-theme="dark"] .btn-secondary {
@@ -1073,38 +1049,6 @@ tbody tr:hover {
     .form-group.full-width {
         grid-column: span 1;
     }
-<<<<<<< Updated upstream
-=======
-
-    .page-header {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 1rem;
-    }
-
-    .page-header .btn-primary {
-        width: 100%;
-        justify-content: center;
-    }
-
-    .table-header {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0.75rem;
-    }
-
-    .table-header > div {
-        width: 100%;
-        display: flex;
-        justify-content: flex-end;
-    }
-
-    .table-container table th,
-    .table-container table td {
-        padding: 0.75rem 0.85rem;
-        white-space: nowrap;
-    }
->>>>>>> Stashed changes
 }
 
 /* Side Drawer Styles */
