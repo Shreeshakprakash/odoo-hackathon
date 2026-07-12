@@ -87,19 +87,19 @@
             <div class="metrics-grid">
                 <div class="metric-card">
                     <div class="metric-title">Total Fleet Size</div>
-                    <div class="metric-value">42</div>
+                    <div class="metric-value" id="metricTotal">42</div>
                 </div>
                 <div class="metric-card">
                     <div class="metric-title">Available Vehicles</div>
-                    <div class="metric-value" style="color: var(--secondary);">28</div>
+                    <div class="metric-value" id="metricAvailable" style="color: var(--secondary);">28</div>
                 </div>
                 <div class="metric-card">
                     <div class="metric-title">Currently On Trip</div>
-                    <div class="metric-value" style="color: var(--primary);">11</div>
+                    <div class="metric-value" id="metricOnTrip" style="color: var(--primary);">11</div>
                 </div>
                 <div class="metric-card">
                     <div class="metric-title">In Maintenance Shop</div>
-                    <div class="metric-value" style="color: #F59E0B;">3</div>
+                    <div class="metric-value" id="metricMaintenance" style="color: #F59E0B;">3</div>
                 </div>
             </div>
 
@@ -268,9 +268,9 @@
                 <div style="background-color: var(--background); padding: 1rem; border-radius: var(--radius-md); border: 1px solid var(--border); margin-bottom: 1.5rem;">
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
                         <span style="font-weight: 600; font-size: 1rem;">Vehicle Readiness</span>
-                        <span style="font-weight: 700; font-size: 1.125rem; color: #10B981;">92 / 100 🟢</span>
+                        <span id="viewReadinessScore" style="font-weight: 700; font-size: 1.125rem; color: #10B981;">92 / 100 🟢</span>
                     </div>
-                    <ul style="list-style: none; padding: 0; margin: 0; font-size: 0.875rem; color: var(--text-secondary); line-height: 1.6;">
+                    <ul id="viewReadinessList" style="list-style: none; padding: 0; margin: 0; font-size: 0.875rem; color: var(--text-secondary); line-height: 1.6;">
                         <li><span style="color: #10B981; font-weight: 600;">✓</span> Available</li>
                         <li><span style="color: #10B981; font-weight: 600;">✓</span> Documents valid</li>
                         <li><span style="color: #10B981; font-weight: 600;">✓</span> No active maintenance</li>

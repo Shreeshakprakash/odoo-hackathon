@@ -1,5 +1,6 @@
 
-let mockVehicles = [
+let mockVehicles = JSON.parse(localStorage.getItem('transitops_vehicles'));
+if (!mockVehicles) mockVehicles = [
     { id: 'XYZ-9012', model: 'Volvo VNL 860', type: 'Truck', capacity: '18000', odometer: '145,200', cost: '145,000', status: 'Available' },
     { id: 'ABC-1234', model: 'Ford Transit 350', type: 'Van', capacity: '2000', odometer: '45,000', cost: '45,000', status: 'On Trip' },
     { id: 'DEF-5678', model: 'Freightliner Cascadia', type: 'Truck', capacity: '25000', odometer: '120,500', cost: '160,000', status: 'In Shop' },
@@ -8,6 +9,30 @@ let mockVehicles = [
     { id: 'MNO-7890', model: 'Chevy Silverado 3500', type: 'Pickup', capacity: '3500', odometer: '12,400', cost: '60,000', status: 'Available' },
     { id: 'PQR-1234', model: 'Peterbilt 579', type: 'Truck', capacity: '24000', odometer: '210,000', cost: '155,000', status: 'On Trip' },
 ];
+if (!localStorage.getItem('transitops_vehicles')) {
+    localStorage.setItem('transitops_vehicles', JSON.stringify(mockVehicles));
+}
+
+function saveVehicles() {
+    localStorage.setItem('transitops_vehicles', JSON.stringify(mockVehicles));
+}
+
+function updateMetrics() {
+    const total = mockVehicles.length;
+    const available = mockVehicles.filter(v => v.status === 'Available').length;
+    const onTrip = mockVehicles.filter(v => v.status === 'On Trip').length;
+    const inShop = mockVehicles.filter(v => v.status === 'In Shop').length;
+
+    const metricTotal = document.getElementById('metricTotal');
+    const metricAvailable = document.getElementById('metricAvailable');
+    const metricOnTrip = document.getElementById('metricOnTrip');
+    const metricMaintenance = document.getElementById('metricMaintenance');
+
+    if (metricTotal) metricTotal.textContent = total;
+    if (metricAvailable) metricAvailable.textContent = available;
+    if (metricOnTrip) metricOnTrip.textContent = onTrip;
+    if (metricMaintenance) metricMaintenance.textContent = inShop;
+}
 let currentSearchQuery = '';
 let currentStatusFilter = 'All';
 
@@ -211,11 +236,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 document.getElementById('viewMainModel').textContent = vehicle.model;
                 document.getElementById('viewRegNumberTitle').textContent = vehicle.id;
                 document.getElementById('viewTypeTitle').textContent = vehicle.type;
-                
+
                 const statusBadge = document.getElementById('viewStatusTitle');
                 statusBadge.textContent = vehicle.status;
                 statusBadge.className = `badge ${getStatusBadgeClass(vehicle.status)}`;
-                
+
                 // Detailed grid
                 document.getElementById('viewRegNumber').textContent = vehicle.id;
                 document.getElementById('viewModel').textContent = vehicle.model;
@@ -233,7 +258,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const capacitySection = document.getElementById('capacitySection');
                 const tripSection = document.getElementById('currentTripSection');
                 const progressBar = document.getElementById('capacityProgressBar');
-                
+
                 // Reset classes
                 progressBar.className = 'progress-bar';
 
@@ -257,15 +282,15 @@ document.addEventListener('DOMContentLoaded', () => {
                 } else if (vehicle.status === 'On Trip') {
                     capacitySection.style.display = 'block';
                     tripSection.style.display = 'block';
-                    
+
                     // Generate mock load (random between 60% and 105% to test overload)
                     const mockPercent = Math.floor(Math.random() * 46) + 60;
                     const mockLoad = Math.floor(capacity * (mockPercent / 100));
                     const remaining = capacity - mockLoad;
-                    
+
                     document.getElementById('utilizationPercent').textContent = `${mockPercent}% Utilized`;
                     document.getElementById('utilizationLabel').textContent = mockPercent > 100 ? 'Overload Warning' : 'Active Cargo';
-                    
+
                     progressBar.style.width = `${Math.min(mockPercent, 100)}%`;
                     if (mockPercent > 100) {
                         progressBar.classList.add('progress-overload');
@@ -274,16 +299,68 @@ document.addEventListener('DOMContentLoaded', () => {
                     } else {
                         progressBar.classList.add('progress-normal');
                     }
-                    
+
                     document.getElementById('loadText').textContent = `${mockLoad.toLocaleString()} kg loaded / ${capacity.toLocaleString()} kg max`;
                     document.getElementById('remainingLoadText').textContent = remaining < 0 ? 'Exceeds capacity!' : `${remaining.toLocaleString()} kg remaining`;
+
+                    // Mock trip details based on vehicle ID
+                    const sources = ['Warehouse A (NY)', 'Port of LA (CA)', 'Distribution Center (TX)', 'Factory B (OH)', 'Logistics Hub (IL)'];
+                    const dests = ['Distribution Center (NJ)', 'Retail Store (NV)', 'Wholesale Market (AZ)', 'Warehouse C (MI)', 'Retail Store (WI)'];
+                    const drivers = ['Marcus Johnson', 'Sarah Connor', 'David Smith', 'Emily Davis', 'Michael Brown'];
                     
-                    // Mock trip details
-                    document.getElementById('tripSource').textContent = 'Warehouse A (NY)';
-                    document.getElementById('tripDest').textContent = 'Distribution Center (NJ)';
-                    document.getElementById('tripDriver').textContent = 'Marcus Johnson';
-                    document.getElementById('tripDistance').textContent = '45 miles';
+                    let hash = 0;
+                    for (let i = 0; i < vehicle.id.length; i++) {
+                        hash = vehicle.id.charCodeAt(i) + ((hash << 5) - hash);
+                    }
+                    hash = Math.abs(hash);
+                    
+                    document.getElementById('tripSource').textContent = sources[hash % sources.length];
+                    document.getElementById('tripDest').textContent = dests[(hash >> 1) % dests.length];
+                    document.getElementById('tripDriver').textContent = drivers[(hash >> 2) % drivers.length];
+                    document.getElementById('tripDistance').textContent = ((hash % 400) + 20) + ' miles';
                 }
+
+                // Vehicle Readiness Logic
+                let readinessScore = 100;
+                let readinessHtml = '';
+                
+                if (vehicle.status === 'Available') {
+                    readinessScore = 98;
+                    readinessHtml = `
+                        <li><span style="color: #10B981; font-weight: 600;">✓</span> Ready for dispatch</li>
+                        <li><span style="color: #10B981; font-weight: 600;">✓</span> Documents valid</li>
+                        <li><span style="color: #10B981; font-weight: 600;">✓</span> No active maintenance</li>
+                    `;
+                } else if (vehicle.status === 'On Trip') {
+                    readinessScore = 85;
+                    readinessHtml = `
+                        <li><span style="color: #F59E0B; font-weight: 600;">⚠</span> Currently deployed</li>
+                        <li><span style="color: #10B981; font-weight: 600;">✓</span> Documents valid</li>
+                        <li><span style="color: #10B981; font-weight: 600;">✓</span> Next service in 3,200 km</li>
+                    `;
+                } else if (vehicle.status === 'In Shop') {
+                    readinessScore = 40;
+                    readinessHtml = `
+                        <li><span style="color: #EF4444; font-weight: 600;">✗</span> Undergoing maintenance</li>
+                        <li><span style="color: #EF4444; font-weight: 600;">✗</span> Unavailable for dispatch</li>
+                        <li><span style="color: #F59E0B; font-weight: 600;">⚠</span> Est. completion: 2 days</li>
+                    `;
+                } else {
+                    readinessScore = 0;
+                    readinessHtml = `
+                        <li><span style="color: #EF4444; font-weight: 600;">✗</span> Vehicle retired</li>
+                        <li><span style="color: #EF4444; font-weight: 600;">✗</span> Documents expired</li>
+                    `;
+                }
+
+                const scoreColor = readinessScore > 80 ? '#10B981' : (readinessScore > 50 ? '#F59E0B' : '#EF4444');
+                const scoreIcon = readinessScore > 80 ? '🟢' : (readinessScore > 50 ? '🟡' : '🔴');
+                
+                const scoreEl = document.getElementById('viewReadinessScore');
+                scoreEl.textContent = `${readinessScore} / 100 ${scoreIcon}`;
+                scoreEl.style.color = scoreColor;
+                
+                document.getElementById('viewReadinessList').innerHTML = readinessHtml;
 
                 openViewModal();
             }
@@ -316,7 +393,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Mobile Menu Logic is handled below
     const mobileMenuBtn = document.getElementById('mobileMenuBtn');
     const sidebar = document.querySelector('.sidebar');
-    
+
     if (mobileMenuBtn && sidebar) {
         mobileMenuBtn.addEventListener('click', (e) => {
             e.stopPropagation();
@@ -324,8 +401,8 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         document.addEventListener('click', (e) => {
-            if (window.innerWidth <= 768 && 
-                !sidebar.contains(e.target) && 
+            if (window.innerWidth <= 768 &&
+                !sidebar.contains(e.target) &&
                 !mobileMenuBtn.contains(e.target)) {
                 sidebar.classList.remove('active');
             }

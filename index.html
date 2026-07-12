@@ -113,8 +113,42 @@
 >>>>>>> Stashed changes
                 </div>
 
-                <div class="header-actions">
-                    <button class="btn-primary">
+                <div class="header-actions" style="display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap;">
+                    
+                    <div class="custom-dropdown dashboard-filter-dropdown" id="typeFilterDropdown">
+                        <div class="dropdown-selected">All Types</div>
+                        <ul class="dropdown-options">
+                            <li data-value="all" class="active">All Types</li>
+                            <li data-value="Van">Cargo Van</li>
+                            <li data-value="Truck">Heavy Truck</li>
+                            <li data-value="Reefer">Refrigerated</li>
+                            <li data-value="Pickup">Pickup</li>
+                        </ul>
+                    </div>
+
+                    <div class="custom-dropdown dashboard-filter-dropdown" id="statusFilterDropdown">
+                        <div class="dropdown-selected">All Statuses</div>
+                        <ul class="dropdown-options">
+                            <li data-value="all" class="active">All Statuses</li>
+                            <li data-value="Available">Available</li>
+                            <li data-value="On Trip">On Trip</li>
+                            <li data-value="In Shop">In Shop</li>
+                            <li data-value="Retired">Retired</li>
+                        </ul>
+                    </div>
+
+                    <div class="custom-dropdown dashboard-filter-dropdown" id="regionFilterDropdown">
+                        <div class="dropdown-selected">All Regions</div>
+                        <ul class="dropdown-options">
+                            <li data-value="all" class="active">All Regions</li>
+                            <li data-value="north">North Region</li>
+                            <li data-value="south">South Region</li>
+                            <li data-value="east">East Region</li>
+                            <li data-value="west">West Region</li>
+                        </ul>
+                    </div>
+
+                    <button id="exportReportBtn" class="btn-primary">
                         <i class="ph ph-download-simple"></i>
                         Export Report
                     </button>
@@ -346,11 +380,10 @@
 
                     <div class="card-heading">
                         <h3>Revenue vs Expenses</h3>
-
-                        <select>
-                            <option>This Week</option>
-                            <option>This Month</option>
-                        </select>
+                        <div class="filter-tabs" id="revExpTabs">
+                            <button class="filter-tab active" data-range="week">This Week</button>
+                            <button class="filter-tab" data-range="month">This Month</button>
+                        </div>
                     </div>
 
                     <div class="chart-legend">
@@ -503,21 +536,7 @@
 
                             <span class="activity-time" data-offset-mins="300">5 hours ago</span>
                         </div>
-
-                        <div class="activity-item">
-                            <div class="activity-icon purple">
-                                <i class="ph ph-map-pin"></i>
-                            </div>
-
-                            <div>
-                                <p><strong>New Trip</strong> assigned to Driver Mike.</p>
-                                <small>Bangalore → Mangalore</small>
-                            </div>
-
-                            <span class="activity-time" data-offset-mins="480">8 hours ago</span>
-                        </div>
                     </div>
-
                 </div>
 
             </div>
@@ -1223,8 +1242,50 @@
             // 1. Graph Fluctuation Logic
             const revenueBars = document.querySelectorAll('.revenue-bar');
             const expenseBars = document.querySelectorAll('.expense-bar');
-            const baseRevenueHeights = [80, 120, 90, 160, 130, 180];
-            const baseExpenseHeights = [40, 60, 45, 75, 65, 85];
+            const chartLabels = document.querySelectorAll('.chart-column span');
+            
+            const dataSets = {
+                week: {
+                    labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+                    rev: [80, 120, 90, 160, 130, 180],
+                    exp: [40, 60, 45, 75, 65, 85]
+                },
+                month: {
+                    labels: ['Wk1', 'Wk2', 'Wk3', 'Wk4', 'Wk5', 'Wk6'],
+                    rev: [150, 140, 170, 190, 160, 180],
+                    exp: [70, 65, 80, 90, 85, 95]
+                }
+            };
+            
+            let activeDataSet = 'week';
+            let baseRevenueHeights = [...dataSets[activeDataSet].rev];
+            let baseExpenseHeights = [...dataSets[activeDataSet].exp];
+
+            // Tab Switching Logic
+            const revExpTabs = document.querySelectorAll('#revExpTabs .filter-tab');
+            revExpTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    revExpTabs.forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                    
+                    activeDataSet = tab.getAttribute('data-range');
+                    baseRevenueHeights = [...dataSets[activeDataSet].rev];
+                    baseExpenseHeights = [...dataSets[activeDataSet].exp];
+                    
+                    // Update Labels
+                    chartLabels.forEach((label, index) => {
+                        label.textContent = dataSets[activeDataSet].labels[index];
+                    });
+                    
+                    // Animate transition to new base heights immediately
+                    revenueBars.forEach((bar, index) => {
+                        bar.style.height = `${baseRevenueHeights[index]}px`;
+                    });
+                    expenseBars.forEach((bar, index) => {
+                        bar.style.height = `${baseExpenseHeights[index]}px`;
+                    });
+                });
+            });
 
             setInterval(() => {
                 revenueBars.forEach((bar, index) => {
@@ -1242,38 +1303,49 @@
             }, 10000);
 
             // 2. Dynamic Truck Activities Logic
-            const newActivitiesPool = [
-                {
-                    icon: 'ph-truck',
-                    color: 'blue',
-                    text: '<strong>Truck DEF-5678</strong> arrived at warehouse.',
-                    sub: 'Cargo checked & unloaded'
-                },
-                {
-                    icon: 'ph-gas-pump',
-                    color: 'orange',
-                    text: '<strong>Van PQR-9012</strong> refueled 48 L.',
-                    sub: 'Expense logged: $68.00'
-                },
-                {
-                    icon: 'ph-steering-wheel',
-                    color: 'purple',
-                    text: '<strong>Driver Sarah</strong> started route to Bangalore.',
-                    sub: 'Trip #TRP-4921'
-                },
-                {
-                    icon: 'ph-check-circle',
-                    color: 'green',
-                    text: '<strong>Inspection</strong> passed for Truck LMN-1234.',
-                    sub: 'Annual safety clearance'
-                },
-                {
-                    icon: 'ph-warning',
-                    color: 'red',
-                    text: '<strong>Truck XYZ-9012</strong> engine overheating alert.',
-                    sub: 'Pulled over safely'
-                }
-            ];
+            const vehicles = ['Truck DEF-5678', 'Van PQR-9012', 'Truck XYZ-9012', 'Van ABC-1234', 'Truck LMN-1234', 'Van MNO-7890', 'Truck JKL-3456'];
+            const drivers = ['Sarah', 'Mike', 'David', 'Elena', 'John', 'Alice'];
+            const locations = ['warehouse', 'Boston', 'Bangalore', 'Mangalore', 'Chicago', 'Seattle', 'Miami', 'service center'];
+            
+            function generateRandomActivity() {
+                const types = [
+                    {
+                        icon: 'ph-truck',
+                        color: 'blue',
+                        text: () => `<strong>${vehicles[Math.floor(Math.random()*vehicles.length)]}</strong> arrived at ${locations[Math.floor(Math.random()*locations.length)]}.`,
+                        sub: () => `Cargo checked & unloaded`
+                    },
+                    {
+                        icon: 'ph-gas-pump',
+                        color: 'orange',
+                        text: () => {
+                            const liters = Math.floor(Math.random() * 80) + 20;
+                            return `<strong>${vehicles[Math.floor(Math.random()*vehicles.length)]}</strong> refueled ${liters} L.`;
+                        },
+                        sub: () => `Expense logged: $${(Math.random() * 100 + 40).toFixed(2)}`
+                    },
+                    {
+                        icon: 'ph-steering-wheel',
+                        color: 'purple',
+                        text: () => `<strong>Driver ${drivers[Math.floor(Math.random()*drivers.length)]}</strong> started route to ${locations[Math.floor(Math.random()*locations.length)]}.`,
+                        sub: () => `Trip #TRP-${Math.floor(Math.random()*9000) + 1000}`
+                    },
+                    {
+                        icon: 'ph-check-circle',
+                        color: 'green',
+                        text: () => `<strong>Inspection</strong> passed for ${vehicles[Math.floor(Math.random()*vehicles.length)]}.`,
+                        sub: () => `Safety clearance completed`
+                    },
+                    {
+                        icon: 'ph-warning',
+                        color: 'red',
+                        text: () => `<strong>${vehicles[Math.floor(Math.random()*vehicles.length)]}</strong> reported a minor issue.`,
+                        sub: () => `Flagged for review`
+                    }
+                ];
+                const type = types[Math.floor(Math.random() * types.length)];
+                return { icon: type.icon, color: type.color, text: type.text(), sub: type.sub() };
+            }
 
             const recentList = document.getElementById('recentActivitiesList');
             const drawerBody = document.querySelector('.activity-drawer-body');
@@ -1321,7 +1393,7 @@
             setInterval(updateAllRelativeTimes, 5000);
 
             function addNewActivity() {
-                const activity = newActivitiesPool[Math.floor(Math.random() * newActivitiesPool.length)];
+                const activity = generateRandomActivity();
                 const now = Date.now();
 
                 const createHtml = () => `
@@ -1341,7 +1413,7 @@
                     newEl.innerHTML = createHtml();
                     recentList.insertBefore(newEl, recentList.firstChild);
 
-                    if (recentList.children.length > 4) {
+                    if (recentList.children.length > 3) {
                         recentList.removeChild(recentList.lastChild);
                     }
                 }
@@ -1354,6 +1426,10 @@
                     newEl.style.paddingBottom = '1rem';
                     newEl.style.marginBottom = '1rem';
                     drawerBody.insertBefore(newEl, drawerBody.firstChild);
+                    
+                    if (drawerBody.children.length > 10) {
+                        drawerBody.removeChild(drawerBody.lastChild);
+                    }
                 }
 
                 updateAllRelativeTimes();
@@ -1431,7 +1507,82 @@
                     });
                 }
             });
+<<<<<<< Updated upstream
 =======
+>>>>>>> Stashed changes
+=======
+            // 4. Export Report Functionality
+            const exportReportBtn = document.getElementById('exportReportBtn');
+            if (exportReportBtn) {
+                exportReportBtn.addEventListener('click', () => {
+                    const originalText = exportReportBtn.innerHTML;
+                    exportReportBtn.innerHTML = '<i class="ph ph-spinner ph-spin"></i> Exporting...';
+                    
+                    setTimeout(() => {
+                        const csvContent = "Date,Metric,Value\n" +
+                                           "2025-05-20,Total Revenue,124500\n" +
+                                           "2025-05-20,Total Expenses,84200\n" +
+                                           "2025-05-20,Active Vehicles,142\n" +
+                                           "2025-05-20,Maintenance Alerts,8";
+                        
+                        const blob = new Blob([csvContent], { type: 'text/csv' });
+                        const url = window.URL.createObjectURL(blob);
+                        const a = document.createElement('a');
+                        a.href = url;
+                        a.download = `dashboard-report-${new Date().toISOString().split('T')[0]}.csv`;
+                        document.body.appendChild(a);
+                        a.click();
+                        document.body.removeChild(a);
+                        window.URL.revokeObjectURL(url);
+                        
+                        exportReportBtn.innerHTML = '<i class="ph ph-check"></i> Exported!';
+                        setTimeout(() => {
+                            exportReportBtn.innerHTML = originalText;
+                        }, 2000);
+                    }, 800);
+                });
+            }
+            // 5. Custom Dropdown Filter Change Simulation
+            const filterDropdowns = document.querySelectorAll('.dashboard-filter-dropdown');
+            filterDropdowns.forEach(dropdown => {
+                const selected = dropdown.querySelector('.dropdown-selected');
+                const options = dropdown.querySelectorAll('.dropdown-options li');
+                
+                selected.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    // Close others
+                    filterDropdowns.forEach(d => {
+                        if (d !== dropdown) d.classList.remove('open');
+                    });
+                    dropdown.classList.toggle('open');
+                });
+                
+                options.forEach(option => {
+                    option.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        options.forEach(opt => opt.classList.remove('active'));
+                        option.classList.add('active');
+                        selected.textContent = option.textContent;
+                        dropdown.classList.remove('open');
+                        
+                        // Simulate KPI updates
+                        const metrics = document.querySelectorAll('.dashboard-metric-card h2');
+                        metrics.forEach((metric, index) => {
+                            if (index === 0) metric.textContent = Math.floor(Math.random() * 20) + 5;
+                            if (index === 1) metric.textContent = '$' + (Math.floor(Math.random() * 40000) + 10000).toLocaleString();
+                            if (index === 2) metric.textContent = '$' + (Math.floor(Math.random() * 8000) + 2000).toLocaleString();
+                            if (index === 3) metric.textContent = (Math.floor(Math.random() * 20) + 75) + '%';
+                        });
+                    });
+                });
+            });
+
+            // Close dropdowns on outside click
+            document.addEventListener('click', () => {
+                filterDropdowns.forEach(dropdown => {
+                    dropdown.classList.remove('open');
+                });
+            });
 >>>>>>> Stashed changes
         });
     </script>
