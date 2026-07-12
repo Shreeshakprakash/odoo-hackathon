@@ -5,10 +5,86 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Driver Management | TransitOps</title>
-
     <link rel="stylesheet" href="css/vehicle-reg.css">
-    <link rel="stylesheet" href="css/driver-mgn.css">
-    <link src="https://unpkg.com/@phosphor-icons/web"></link>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        /* --- Existing Essential Framework UI Support Styles --- */
+        .filter-container {
+            position: relative;
+            display: inline-block;
+        }
+
+        .filter-dropdown {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 100%;
+            background: white;
+            min-width: 160px;
+            box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+            border-radius: 6px;
+            z-index: 100;
+            margin-top: 4px;
+            border: 1px solid #E5E7EB;
+            overflow: hidden;
+        }
+
+        .filter-dropdown div {
+            padding: 8px 16px;
+            font-size: 0.875rem;
+            color: #374151;
+            cursor: pointer;
+            text-align: left;
+        }
+
+        .filter-dropdown div:hover {
+            background-color: #F3F4F6;
+        }
+
+        .filter-dropdown div.active {
+            background-color: #EFF6FF;
+            color: #2563EB;
+            font-weight: 600;
+        }
+        
+        .action-actions-wrapper {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        /* --- TARGETED MODAL RESPONSIVENESS PATCH --- */
+        @media screen and (max-width: 640px) {
+            .modal-overlay {
+                padding: 1rem;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .modal {
+                width: 100% !important;
+                max-width: 100% !important;
+                max-height: 90vh !important; /* Prevents modal running off screen */
+                overflow-y: auto !important; /* Adds vertical scrolling inside small mobile viewports */
+                margin: 0 auto;
+                border-radius: 8px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr !important; /* Collapses dual columns down into a sleek single stacked column */
+                gap: 1rem !important;
+            }
+
+            .modal-footer {
+                flex-direction: column-reverse; /* Stacks structural CTA save/cancel buttons comfortably on mobile touch interfaces */
+                gap: 0.75rem;
+            }
+
+            .modal-footer button {
+                width: 100% !important; /* Full width touch targeting */
+                text-align: center;
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -18,32 +94,25 @@
             <div class="sidebar-logo">T</div>
             <div class="sidebar-title">TransitOps</div>
         </div>
-
         <nav class="nav-links">
             <a href="index.html" class="nav-link">
                 <i class="ph ph-squares-four"></i> Dashboard
             </a>
-
             <a href="vehicle-reg.html" class="nav-link">
                 <i class="ph ph-truck"></i> Vehicle Registry
             </a>
-
             <a href="driver-mgn.html" class="nav-link active">
                 <i class="ph ph-steering-wheel"></i> Drivers
             </a>
-
             <a href="trip-mng.html" class="nav-link">
                 <i class="ph ph-map-pin-line"></i> Trips & Dispatch
             </a>
-
             <a href="maintenance.html" class="nav-link">
                 <i class="ph ph-wrench"></i> Maintenance
             </a>
-
             <a href="expense-mgn.html" class="nav-link">
                 <i class="ph ph-receipt"></i> Expenses & Fuel
             </a>
-
             <a href="report-analy.html" class="nav-link">
                 <i class="ph ph-chart-bar"></i> Reports
             </a>
@@ -51,271 +120,410 @@
     </aside>
 
     <main class="main-content">
-
         <header class="topbar">
-
             <div class="search-box">
                 <i class="ph ph-magnifying-glass"></i>
-                <input type="text" placeholder="Search drivers...">
+                <input type="text" id="searchInput" placeholder="Search drivers, licenses, phone...">
             </div>
-
             <div class="user-profile">
-                <div class="user-info" style="text-align:right;">
-                    <div class="name">Fleet Manager</div>
-                    <div class="role">Admin</div>
+                <div class="user-info" style="text-align: right;">
+                    <div class="name">Sarah Jenkins</div>
+                    <div class="role">Fleet Manager</div>
                 </div>
-                <div class="user-avatar">FM</div>
+                <div class="user-avatar">SJ</div>
             </div>
-
         </header>
 
         <div class="dashboard-container">
-
             <div class="page-header">
-
                 <div class="page-title">
                     <h1>Driver Management</h1>
-                    <p>Maintain driver information and availability.</p>
+                    <p>Maintain driver profiles, monitor safety scores, and update status credentials.</p>
                 </div>
-
-                <div class="header-actions">
-                    <button class="btn-secondary" id="loadSamplesBtn" type="button">
-                        <i class="ph ph-database"></i>
-                        Load Sample Data
-                    </button>
-
-                    <button class="btn-primary" id="addDriverBtn" type="button">
-                        <i class="ph ph-plus"></i>
-                        Add Driver
-                    </button>
-                </div>
-
+                <button class="btn-primary" id="addDriverBtn">
+                    <i class="ph ph-plus"></i> Add Driver
+                </button>
             </div>
 
             <div class="metrics-grid">
-
                 <div class="metric-card">
-                    <div class="metric-title">Total Drivers</div>
-                    <div class="metric-value" id="totalDrivers">0</div>
+                    <div class="metric-title">Total Active Drivers</div>
+                    <div class="metric-value" id="metricTotal">0</div>
                 </div>
-
                 <div class="metric-card">
-                    <div class="metric-title">Available</div>
-                    <div class="metric-value" id="availableDrivers">0</div>
+                    <div class="metric-title">Available Drivers</div>
+                    <div class="metric-value" id="metricAvailable" style="color: var(--secondary);">0</div>
                 </div>
-
                 <div class="metric-card">
-                    <div class="metric-title">On Trip</div>
-                    <div class="metric-value" id="tripDrivers">0</div>
+                    <div class="metric-title">Currently On Trip</div>
+                    <div class="metric-value" id="metricOnTrip" style="color: var(--primary);">0</div>
                 </div>
-
                 <div class="metric-card">
-                    <div class="metric-title">Off Duty</div>
-                    <div class="metric-value" id="offDrivers">0</div>
+                    <div class="metric-title">Suspended / Off Duty</div>
+                    <div class="metric-value" id="metricInactive" style="color: #F59E0B;">0</div>
                 </div>
-
             </div>
 
             <div class="table-container">
-
                 <div class="table-header">
-                    <h2>Driver Directory</h2>
+                    <h2 style="font-size: 1.125rem; font-weight: 600;">Driver Directory</h2>
+                    <div class="filter-container">
+                        <button class="btn-secondary" id="filterBtn" style="padding: 0.5rem 1rem; font-size: 0.75rem;">
+                            <i class="ph ph-funnel"></i> Filter: All
+                        </button>
+                        <div class="filter-dropdown" id="filterDropdown">
+                            <div class="filter-opt active" data-value="All">All Drivers</div>
+                            <div class="filter-opt" data-value="Available">Available</div>
+                            <div class="filter-opt" data-value="On Trip">On Trip</div>
+                            <div class="filter-opt" data-value="Off Duty">Off Duty</div>
+                            <div class="filter-opt" data-value="Suspended">Suspended</div>
+                        </div>
+                    </div>
                 </div>
-
                 <table>
-
                     <thead>
-
                         <tr>
                             <th>Name</th>
-                            <th>License</th>
+                            <th>License Number</th>
                             <th>Category</th>
-                            <th>Expiry</th>
-                            <th>Contact</th>
-                            <th>Safety</th>
+                            <th>License Expiry</th>
+                            <th>Contact Number</th>
+                            <th>Safety Score</th>
                             <th>Status</th>
-                            <th>Action</th>
+                            <th>Actions</th>
                         </tr>
-
                     </thead>
-
                     <tbody id="driverTableBody">
-
-                    </tbody>
-
+                        </tbody>
                 </table>
-
             </div>
-
         </div>
-
     </main>
 
     <div class="modal-overlay" id="driverModal">
-
         <div class="modal">
-
             <div class="modal-header">
-
-                <h2>Add Driver</h2>
-
+                <h2 id="modalTitle">Register New Driver</h2>
                 <button class="modal-close" id="closeModalBtn">&times;</button>
-
             </div>
-
             <div class="modal-body">
-
                 <form id="driverForm">
-
                     <div class="form-grid">
-
                         <div class="form-group">
-
-                            <label>Name</label>
-
-                            <input
-                                type="text"
-                                id="driverName"
-                                class="form-control"
-                                required>
-
+                            <label>Full Name *</label>
+                            <input type="text" class="form-control" placeholder="e.g., Alex Morgan" required>
                         </div>
-
                         <div class="form-group">
-
-                            <label>Vehicle Registration</label>
-
-                            <input
-                                type="text"
-                                id="vehicleReg"
-                                class="form-control"
-                                placeholder="ABC-1234">
-
+                            <label>License Number *</label>
+                            <input type="text" class="form-control" placeholder="e.g., DL-1234567" required>
                         </div>
-
                         <div class="form-group">
-
-                            <label>License Number</label>
-
-                            <input
-                                type="text"
-                                id="licenseNumber"
-                                class="form-control"
-                                required>
-
-                        </div>
-
-                        <div class="form-group">
-
-                            <label>License Category</label>
-
-                            <select
-                                id="licenseCategory"
-                                class="form-control"
-                                required>
-
-                                <option value="">Select</option>
-
-                                <option>Class A</option>
-
-                                <option>Class B</option>
-
-                                <option>Class C</option>
-
-                                <option>Special Heavy</option>
-
+                            <label>License Category *</label>
+                            <select class="form-control" required>
+                                <option value="">Select category...</option>
+                                <option value="Class A">Class A CDL</option>
+                                <option value="Class B">Class B CDL</option>
+                                <option value="Class C">Class C Standard</option>
+                                <option value="Special Heavy">Special Heavy Vehicle</option>
                             </select>
-
                         </div>
-
                         <div class="form-group">
-
-                            <label>License Expiry</label>
-
-                            <input
-                                type="date"
-                                id="licenseExpiry"
-                                class="form-control"
-                                required>
-
+                            <label>License Expiry Date *</label>
+                            <input type="date" class="form-control" required>
                         </div>
-
                         <div class="form-group">
-
-                            <label>Contact Number</label>
-
-                            <input
-                                type="tel"
-                                id="contactNumber"
-                                class="form-control"
-                                required>
-
+                            <label>Contact Number *</label>
+                            <input type="tel" class="form-control" placeholder="e.g., +1 234-567-8900" required>
                         </div>
-
                         <div class="form-group">
-
-                            <label>Safety Score</label>
-
-                            <input
-                                type="number"
-                                id="safetyScore"
-                                class="form-control"
-                                value="100"
-                                min="0"
-                                max="100">
-
+                            <label>Initial Safety Score (0-100)</label>
+                            <input type="number" class="form-control" min="0" max="100" placeholder="100" value="100">
                         </div>
-
                         <div class="form-group full-width">
-
-                            <label>Status</label>
-
-                            <select
-                                id="driverStatus"
-                                class="form-control">
-
+                            <label>Initial Status</label>
+                            <select class="form-control">
                                 <option value="Available">Available</option>
                                 <option value="On Trip">On Trip</option>
                                 <option value="Off Duty">Off Duty</option>
                                 <option value="Suspended">Suspended</option>
-
                             </select>
-
                         </div>
-
                     </div>
-
                 </form>
-
             </div>
-
             <div class="modal-footer">
-
-                <button
-                    class="btn-secondary"
-                    id="cancelModalBtn">
-
-                    Cancel
-
-                </button>
-
-                <button
-                    class="btn-primary"
-                    type="submit"
-                    form="driverForm">
-
-                    Save Driver
-
-                </button>
-
+                <button class="btn-secondary" id="cancelModalBtn">Cancel</button>
+                <button class="btn-primary" type="submit" form="driverForm">Save Driver</button>
             </div>
-
         </div>
-
     </div>
 
-    <script src="js/driver-mgn.js"></script>
+    <script>
+        // --- 1. Rich Sample Datasets ---
+        let drivers = [
+            {
+                id: "1",
+                name: "John Doe",
+                licenseNumber: "DL-9827415",
+                licenseCategory: "Class A",
+                licenseExpiryDate: "2028-11-14",
+                contactNumber: "+1 (555) 019-2834",
+                safetyScore: 94,
+                status: "Available"
+            },
+            {
+                id: "2",
+                name: "Marcus Aurelius",
+                licenseNumber: "DL-4561239",
+                licenseCategory: "Class A",
+                licenseExpiryDate: "2027-05-22",
+                contactNumber: "+1 (555) 014-7890",
+                safetyScore: 82,
+                status: "On Trip"
+            },
+            {
+                id: "3",
+                name: "Sarah Jenkins",
+                licenseNumber: "DL-3344112",
+                licenseCategory: "Class B",
+                licenseExpiryDate: "2029-01-15",
+                contactNumber: "+1 (555) 012-4455",
+                safetyScore: 98,
+                status: "Available"
+            },
+            {
+                id: "4",
+                name: "Robert Chen",
+                licenseNumber: "DL-7894561",
+                licenseCategory: "Class A",
+                licenseExpiryDate: "2026-12-01",
+                contactNumber: "+1 (555) 015-3214",
+                safetyScore: 65,
+                status: "Suspended"
+            },
+            {
+                id: "5",
+                name: "Elena Rostova",
+                licenseNumber: "DL-8877990",
+                licenseCategory: "Class C",
+                licenseExpiryDate: "2028-08-30",
+                contactNumber: "+1 (555) 017-6699",
+                safetyScore: 89,
+                status: "Off Duty"
+            },
+            {
+                id: "6",
+                name: "David Miller",
+                licenseNumber: "DL-2233445",
+                licenseCategory: "Special Heavy",
+                licenseExpiryDate: "2027-10-12",
+                contactNumber: "+1 (555) 013-1122",
+                safetyScore: 74,
+                status: "On Trip"
+            }
+        ];
 
+        let currentEditingId = null;
+        let activeFilter = "All";
+        let searchQuery = "";
+
+        // --- 2. Element DOM Mapping Engine ---
+        const modal = document.getElementById('driverModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const driverForm = document.getElementById('driverForm');
+        const tableBody = document.getElementById('driverTableBody');
+        
+        const openBtn = document.getElementById('addDriverBtn');
+        const closeBtn = document.getElementById('closeModalBtn');
+        const cancelBtn = document.getElementById('cancelModalBtn');
+        
+        const filterBtn = document.getElementById('filterBtn');
+        const filterDropdown = document.getElementById('filterDropdown');
+        const searchInput = document.getElementById('searchInput');
+
+        // Form Inputs Mapping Sequentially by Document Index Structures
+        const inputs = driverForm.querySelectorAll('input');
+        const selects = driverForm.querySelectorAll('select');
+        
+        const nameInp     = inputs[0];
+        const licenseInp  = inputs[1];
+        const categorySel = selects[0];
+        const expiryInp   = inputs[2];
+        const contactInp  = inputs[3];
+        const scoreInp    = inputs[4];
+        const statusSel   = selects[1];
+
+        // --- 3. Reactive View Interface Rendering ---
+        function render() {
+            tableBody.innerHTML = '';
+
+            // Apply global state mutations for filtering & live typing query tracking
+            const dataset = drivers.filter(d => {
+                const matchesFilter = (activeFilter === "All" || d.status === activeFilter);
+                const matchesSearch = d.name.toLowerCase().includes(searchQuery) || 
+                                      d.licenseNumber.toLowerCase().includes(searchQuery) ||
+                                      d.contactNumber.includes(searchQuery);
+                return matchesFilter && matchesSearch;
+            });
+
+            if (dataset.length === 0) {
+                tableBody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding: 2rem; color: #6B7280;">No driver profiles found.</td></tr>`;
+                updateMetrics();
+                return;
+            }
+
+            dataset.forEach(d => {
+                const tr = document.createElement('tr');
+                
+                // Set Design Badges for explicit visibility states
+                let badgeBg = "#F3F4F6", badgeColor = "#374151";
+                if (d.status === "Available") { badgeBg = "#ECFDF5"; badgeColor = "#059669"; }
+                else if (d.status === "On Trip") { badgeBg = "#EFF6FF"; badgeColor = "#2563EB"; }
+                else if (d.status === "Off Duty") { badgeBg = "#F9FAFB"; badgeColor = "#4B5563"; }
+                else if (d.status === "Suspended") { badgeBg = "#FEF2F2"; badgeColor = "#DC2626"; }
+
+                // Manage Safe Metric Text color changes
+                let scoreColor = "#10B981";
+                if (d.safetyScore < 70) scoreColor = "#EF4444";
+                else if (d.safetyScore < 85) scoreColor = "#F59E0B";
+
+                tr.innerHTML = `
+                    <td><strong>${d.name}</strong></td>
+                    <td>${d.licenseNumber}</td>
+                    <td>${d.licenseCategory}</td>
+                    <td>${d.licenseExpiryDate}</td>
+                    <td>${d.contactNumber}</td>
+                    <td><span style="font-weight: 600; color: ${scoreColor};">${d.safetyScore} / 100</span></td>
+                    <td><span style="background: ${badgeBg}; color: ${badgeColor}; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.75rem; font-weight: 500;">${d.status}</span></td>
+                    <td>
+                        <div class="action-actions-wrapper">
+                            <button class="btn-secondary edit-action-btn" data-id="${d.id}" style="padding: 0.25rem 0.5rem; font-size: 0.75rem; cursor: pointer;">
+                                <i class="ph ph-pencil"></i>
+                            </button>
+                        </div>
+                    </td>
+                `;
+                tableBody.appendChild(tr);
+            });
+
+            // Re-instantiate Event Triggers to dynamically populated element targets
+            document.querySelectorAll('.edit-action-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const id = e.currentTarget.getAttribute('data-id');
+                    openEdit(id);
+                });
+            });
+
+            updateMetrics();
+        }
+
+        // --- 4. Counter Metrics Processor ---
+        function updateMetrics() {
+            document.getElementById('metricTotal').textContent = drivers.length;
+            document.getElementById('metricAvailable').textContent = drivers.filter(d => d.status === "Available").length;
+            document.getElementById('metricOnTrip').textContent = drivers.filter(d => d.status === "On Trip").length;
+            document.getElementById('metricInactive').textContent = drivers.filter(d => d.status === "Suspended" || d.status === "Off Duty").length;
+        }
+
+        // --- 5. Modal Controller Event Handlers ---
+        function openAdd() {
+            currentEditingId = null;
+            modalTitle.textContent = "Register New Driver";
+            driverForm.reset();
+            scoreInp.value = "100";
+            modal.style.display = 'flex';
+        }
+
+        function openEdit(id) {
+            const d = drivers.find(item => item.id === id);
+            if (!d) return;
+
+            currentEditingId = id;
+            modalTitle.textContent = "Edit Driver Profile";
+
+            // Populate mapping to active inputs
+            nameInp.value = d.name;
+            licenseInp.value = d.licenseNumber;
+            categorySel.value = d.licenseCategory;
+            expiryInp.value = d.licenseExpiryDate;
+            contactInp.value = d.contactNumber;
+            scoreInp.value = d.safetyScore;
+            statusSel.value = d.status;
+
+            modal.style.display = 'flex';
+        }
+
+        function closeModal() {
+            modal.style.display = 'none';
+            driverForm.reset();
+            currentEditingId = null;
+        }
+
+        // --- 6. Form Submission Data Dispatcher ---
+        driverForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const record = {
+                name: nameInp.value,
+                licenseNumber: licenseInp.value,
+                licenseCategory: categorySel.value,
+                licenseExpiryDate: expiryInp.value,
+                contactNumber: contactInp.value,
+                safetyScore: parseInt(scoreInp.value) || 0,
+                status: statusSel.value
+            };
+
+            if (currentEditingId) {
+                const index = drivers.findIndex(item => item.id === currentEditingId);
+                if (index !== -1) {
+                    drivers[index] = { id: currentEditingId, ...record };
+                }
+            } else {
+                record.id = Date.now().toString();
+                drivers.push(record);
+            }
+
+            render();
+            closeModal();
+        });
+
+        // Click Event Bindings
+        openBtn.addEventListener('click', openAdd);
+        closeBtn.addEventListener('click', closeModal);
+        cancelBtn.addEventListener('click', closeModal);
+
+        // Filter Dropdown Handler Actions
+        filterBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            filterDropdown.style.display = filterDropdown.style.display === 'block' ? 'none' : 'block';
+        });
+
+        document.querySelectorAll('.filter-opt').forEach(opt => {
+            opt.addEventListener('click', (e) => {
+                document.querySelectorAll('.filter-opt').forEach(el => el.classList.remove('active'));
+                opt.classList.add('active');
+                
+                activeFilter = opt.getAttribute('data-value');
+                filterBtn.innerHTML = `<i class="ph ph-funnel"></i> Filter: ${activeFilter}`;
+                filterDropdown.style.display = 'none';
+                render();
+            });
+        });
+
+        // Context drop close interaction rules
+        document.addEventListener('click', () => {
+            filterDropdown.style.display = 'none';
+        });
+
+        // Live Search Handler tracking 
+        searchInput.addEventListener('input', (e) => {
+            searchQuery = e.target.value.toLowerCase();
+            render();
+        });
+
+        // Initialize App State
+        document.addEventListener("DOMContentLoaded", render);
+    </script>
 </body>
 
 </html>
