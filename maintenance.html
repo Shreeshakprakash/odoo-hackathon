@@ -153,7 +153,7 @@
                             <small>Brake failure detected - Immediate action required</small>
                             <span class="alert-time">2 hours ago</span>
                         </div>
-                        <button class="btn-secondary" style="font-size: 0.75rem;">Schedule</button>
+                        <button class="btn-secondary alert-schedule-btn" style="font-size: 0.75rem;" data-vehicle="Van ABC-1234" data-category="Brake Service" data-priority="Critical" data-notes="Brake failure detected - Immediate action required">Schedule</button>
                     </div>
 
                     <div class="alert-item high">
@@ -165,7 +165,7 @@
                             <small>Engine oil level critically low</small>
                             <span class="alert-time">5 hours ago</span>
                         </div>
-                        <button class="btn-secondary" style="font-size: 0.75rem;">Schedule</button>
+                        <button class="btn-secondary alert-schedule-btn" style="font-size: 0.75rem;" data-vehicle="Truck XYZ-9012" data-category="Oil Change" data-priority="High" data-notes="Engine oil level critically low">Schedule</button>
                     </div>
 
                     <div class="alert-item medium">
@@ -177,7 +177,7 @@
                             <small>Tire replacement due (15,000 km overdue)</small>
                             <span class="alert-time">1 day ago</span>
                         </div>
-                        <button class="btn-secondary" style="font-size: 0.75rem;">Schedule</button>
+                        <button class="btn-secondary alert-schedule-btn" style="font-size: 0.75rem;" data-vehicle="Truck LMN-5678" data-category="Tire Service" data-priority="Medium" data-notes="Tire replacement due (15,000 km overdue)">Schedule</button>
                     </div>
 
                     <div class="alert-item low">
@@ -189,7 +189,7 @@
                             <small>Routine inspection due in 3 days</small>
                             <span class="alert-time">2 days ago</span>
                         </div>
-                        <button class="btn-secondary" style="font-size: 0.75rem;">Schedule</button>
+                        <button class="btn-secondary alert-schedule-btn" style="font-size: 0.75rem;" data-vehicle="Van DEF-7890" data-category="Inspection" data-priority="Low" data-notes="Routine inspection due in 3 days">Schedule</button>
                     </div>
                 </div>
 
@@ -810,6 +810,9 @@
 
             // Initial Render
             renderMaintenanceList();
+            
+            // Attach alert schedule button listeners
+            attachAlertScheduleButtonsListeners();
 
             // Scroll Animation
             const animateObserver = new IntersectionObserver((entries) => {
@@ -822,6 +825,38 @@
 
             document.querySelectorAll('.animate-container').forEach(container => animateObserver.observe(container));
         });
+        
+        function attachAlertScheduleButtonsListeners() {
+            const scheduleButtons = document.querySelectorAll('.alert-schedule-btn');
+            scheduleButtons.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation(); // Prevent triggering the drawer or other events
+                    openScheduleModalFromAlert(e.target.closest('button'));
+                });
+            });
+        }
+        
+        function openScheduleModalFromAlert(button) {
+            const vehicle = button.dataset.vehicle;
+            const category = button.dataset.category;
+            const priority = button.dataset.priority;
+            const notes = button.dataset.notes;
+            
+            document.getElementById('maintenanceModalTitle').textContent = 'Schedule Maintenance from Alert';
+            document.getElementById('editMaintenanceId').value = '';
+            document.getElementById('maintenanceForm').reset();
+            
+            // Set form values from alert data
+            // Extract vehicle plate (like "ABC-1234" from "Van ABC-1234")
+            const vehiclePlate = vehicle.split(' ')[1];
+            document.getElementById('maintenanceVehicle').value = vehiclePlate || vehicle;
+            document.getElementById('maintenanceCategory').value = category;
+            document.getElementById('maintenancePriority').value = priority;
+            document.getElementById('maintenanceDate').valueAsDate = new Date();
+            document.getElementById('maintenanceNotes').value = notes;
+            
+            document.getElementById('maintenanceModal').classList.add('active');
+        }
 
         function renderMaintenanceList() {
             const container = document.getElementById('maintenanceList');
@@ -899,8 +934,10 @@
 
         function saveMaintenance() {
             const editId = document.getElementById('editMaintenanceId').value;
+            const vehicleSelect = document.getElementById('maintenanceVehicle');
+            const vehicleFullName = vehicleSelect.options[vehicleSelect.selectedIndex].text;
             const maintenance = {
-                vehicle: document.getElementById('maintenanceVehicle').value,
+                vehicle: vehicleFullName,
                 type: document.getElementById('maintenanceType').value,
                 category: document.getElementById('maintenanceCategory').value,
                 priority: document.getElementById('maintenancePriority').value,
@@ -932,7 +969,9 @@
 
             document.getElementById('maintenanceModalTitle').textContent = 'Edit Maintenance';
             document.getElementById('editMaintenanceId').value = item.id;
-            document.getElementById('maintenanceVehicle').value = item.vehicle;
+            // Extract plate (like "ABC-1234" from "Van ABC-1234")
+            const vehiclePlate = item.vehicle.split(' ')[1];
+            document.getElementById('maintenanceVehicle').value = vehiclePlate || item.vehicle;
             document.getElementById('maintenanceType').value = item.type;
             document.getElementById('maintenanceCategory').value = item.category;
             document.getElementById('maintenancePriority').value = item.priority;
@@ -971,11 +1010,11 @@
         function renderAlertsList() {
             const container = document.getElementById('alertsList');
             const alerts = [
-                { vehicle: 'Van ABC-1234', message: 'Brake failure detected - Immediate action required', priority: 'critical', time: '2 hours ago' },
-                { vehicle: 'Truck XYZ-9012', message: 'Engine oil level critically low', priority: 'high', time: '5 hours ago' },
-                { vehicle: 'Truck LMN-5678', message: 'Tire replacement due (15,000 km overdue)', priority: 'medium', time: '1 day ago' },
-                { vehicle: 'Van DEF-7890', message: 'Routine inspection due in 3 days', priority: 'low', time: '2 days ago' },
-                { vehicle: 'Truck PQR-3456', message: 'Battery voltage low - replacement recommended', priority: 'medium', time: '3 days ago' }
+                { vehicle: 'Van ABC-1234', message: 'Brake failure detected - Immediate action required', priority: 'critical', time: '2 hours ago', category: 'Brake Service' },
+                { vehicle: 'Truck XYZ-9012', message: 'Engine oil level critically low', priority: 'high', time: '5 hours ago', category: 'Oil Change' },
+                { vehicle: 'Truck LMN-5678', message: 'Tire replacement due (15,000 km overdue)', priority: 'medium', time: '1 day ago', category: 'Tire Service' },
+                { vehicle: 'Van DEF-7890', message: 'Routine inspection due in 3 days', priority: 'low', time: '2 days ago', category: 'Inspection' },
+                { vehicle: 'Truck PQR-3456', message: 'Battery voltage low - replacement recommended', priority: 'medium', time: '3 days ago', category: 'Electrical' }
             ];
 
             container.innerHTML = alerts.map(alert => `
@@ -988,9 +1027,12 @@
                         <small>${alert.message}</small>
                         <span class="alert-time">${alert.time}</span>
                     </div>
-                    <button class="btn-secondary" style="font-size: 0.75rem;">Schedule</button>
+                    <button class="btn-secondary alert-schedule-btn" style="font-size: 0.75rem;" data-vehicle="${alert.vehicle}" data-category="${alert.category}" data-priority="${alert.priority.charAt(0).toUpperCase() + alert.priority.slice(1)}" data-notes="${alert.message}">Schedule</button>
                 </div>
             `).join('');
+            
+            // Re-attach event listeners after rendering
+            attachAlertScheduleButtonsListeners();
         }
 
         function renderHistoryList() {
