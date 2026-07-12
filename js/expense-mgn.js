@@ -186,17 +186,26 @@ function updateMetrics() {
 
     const totalFleet = totalFuel + totalMaint + totalOthers;
 
-    document.getElementById('metricTotalFuel').textContent = `$${totalFuel.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-    document.getElementById('metricTotalMaint').textContent = `$${totalMaint.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-    document.getElementById('metricTotalOthers').textContent = `$${totalOthers.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-    document.getElementById('metricTotalFleet').textContent = `$${totalFleet.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    const fleetVehiclesValue = document.getElementById('fleetVehiclesValue');
+    const fuelSpendValue = document.getElementById('fuelSpendValue');
+    const maintenanceSpendValue = document.getElementById('maintenanceSpendValue');
+    const operationalCostValue = document.getElementById('operationalCostValue');
 
-    // Update budget bar (Budget target: $20,000)
+    if (fleetVehiclesValue) fleetVehiclesValue.textContent = mockVehicles.length.toString();
+    if (fuelSpendValue) fuelSpendValue.textContent = `$${totalFuel.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    if (maintenanceSpendValue) maintenanceSpendValue.textContent = `$${(totalMaint + totalOthers).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    if (operationalCostValue) operationalCostValue.textContent = `$${totalFleet.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
     const budgetTarget = 20000;
     const progressPercent = Math.min((totalFleet / budgetTarget) * 100, 100);
     const progressFill = document.getElementById('fleetBudgetBar');
-    progressFill.style.width = `${progressPercent}%`;
-    progressFill.parentElement.nextElementSibling.textContent = `${progressPercent.toFixed(0)}% of monthly budget utilized ($${totalFleet.toLocaleString('en-US', {maximumFractionDigits:0})} / $${budgetTarget.toLocaleString()})`;
+    if (progressFill) {
+        progressFill.style.width = `${progressPercent}%`;
+        const budgetCaption = progressFill.parentElement?.nextElementSibling;
+        if (budgetCaption) {
+            budgetCaption.textContent = `${progressPercent.toFixed(0)}% of monthly budget utilized ($${totalFleet.toLocaleString('en-US', {maximumFractionDigits:0})} / $${budgetTarget.toLocaleString()})`;
+        }
+    }
 }
 
 // Build SVG Donut Chart (Spending Breakdown)
@@ -474,107 +483,103 @@ function renderTimeline() {
     });
 }
 
-// Switch between Fuel and Expense form types
-function initFormToggle() {
-    const fuelBtn = document.getElementById('btnSwitchFuel');
-    const expBtn = document.getElementById('btnSwitchExp');
-    const fuelInputs = document.getElementById('fuelFormInputs');
-    const expInputs = document.getElementById('generalFormInputs');
+function populateVehicleSelects() {
+    const fuelSelect = document.getElementById('fuelVehicle');
+    const expenseSelect = document.getElementById('expenseVehicle');
 
-    fuelBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        formType = 'Fuel';
-        fuelBtn.classList.add('active');
-        expBtn.classList.remove('active');
-        fuelInputs.style.display = 'block';
-        expInputs.style.display = 'none';
-        
-        // update validation requirements
-        document.getElementById('fuelLiters').required = true;
-        document.getElementById('fuelCost').required = true;
-        document.getElementById('expAmount').required = false;
+    [fuelSelect, expenseSelect].forEach(select => {
+        if (!select) return;
+        select.innerHTML = '<option value="">Choose a vehicle...</option>';
+        mockVehicles.forEach(vehicle => {
+            const option = document.createElement('option');
+            option.value = vehicle.id;
+            option.textContent = `${vehicle.model} (${vehicle.id})`;
+            select.appendChild(option);
+        });
     });
-
-    expBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        formType = 'Expense';
-        expBtn.classList.add('active');
-        fuelBtn.classList.remove('active');
-        fuelInputs.style.display = 'none';
-        expInputs.style.display = 'block';
-        
-        // update validation requirements
-        document.getElementById('fuelLiters').required = false;
-        document.getElementById('fuelCost').required = false;
-        document.getElementById('expAmount').required = true;
-    });
-
-    // Populate Vehicle Dropdown
-    const select = document.getElementById('expVehicleSelect');
-    select.innerHTML = '<option value="">Choose a vehicle...</option>';
-    mockVehicles.forEach(v => {
-        const opt = document.createElement('option');
-        opt.value = v.id;
-        opt.textContent = `${v.model} (${v.id})`;
-        select.appendChild(opt);
-    });
-
-    // Set default date to today
-    document.getElementById('expLogDate').value = new Date().toISOString().slice(0, 10);
 }
 
-// Handle form submissions to append new transactions
-function handleFormSubmit() {
-    const form = document.getElementById('expenseForm');
-    form.addEventListener('submit', (e) => {
-        e.preventDefault();
+function bindFormHandlers() {
+    const fuelForm = document.getElementById('fuelForm');
+    const expenseForm = document.getElementById('expenseForm');
+    const today = new Date().toISOString().slice(0, 10);
 
-        const vehicleId = document.getElementById('expVehicleSelect').value;
-        const date = document.getElementById('expLogDate').value;
+    const fuelDate = document.getElementById('fuelDate');
+    const expenseDate = document.getElementById('expenseDate');
+    if (fuelDate) fuelDate.value = today;
+    if (expenseDate) expenseDate.value = today;
 
-        if (!vehicleId || !date) {
-            alert('Please select vehicle and transaction date.');
-            return;
-        }
+    if (fuelForm) {
+        fuelForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const vehicleId = document.getElementById('fuelVehicle').value;
+            const date = document.getElementById('fuelDate').value;
 
-        const store = getStorage();
-        store[vehicleId] = store[vehicleId] || { fuel: [], other: [] };
+            if (!vehicleId || !date) {
+                alert('Please select a vehicle and date for this fuel entry.');
+                return;
+            }
 
-        if (formType === 'Fuel') {
             const liters = parseFloat(document.getElementById('fuelLiters').value);
             const cost = parseFloat(document.getElementById('fuelCost').value);
 
             if (isNaN(liters) || isNaN(cost) || liters <= 0 || cost <= 0) {
-                alert('Please input valid numeric refill values.');
+                alert('Please enter valid fuel quantity and cost.');
                 return;
             }
 
+            const store = getStorage();
+            store[vehicleId] = store[vehicleId] || { fuel: [], other: [] };
             store[vehicleId].fuel.push({ date, liters, cost });
-        } else {
-            const category = document.getElementById('expCategory').value;
-            const amount = parseFloat(document.getElementById('expAmount').value);
+            saveStorage(store);
 
-            if (isNaN(amount) || amount <= 0) {
-                alert('Please input valid numeric amount.');
+            processExpenses();
+            updateMetrics();
+            renderDonutChart();
+            renderLineChart();
+            renderTimeline();
+
+            fuelForm.reset();
+            if (fuelDate) fuelDate.value = today;
+            alert('Fuel entry logged successfully!');
+        });
+    }
+
+    if (expenseForm) {
+        expenseForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const vehicleId = document.getElementById('expenseVehicle').value;
+            const date = document.getElementById('expenseDate').value;
+
+            if (!vehicleId || !date) {
+                alert('Please select a vehicle and date for this expense.');
                 return;
             }
 
+            const category = document.getElementById('expenseCategory').value.trim();
+            const amount = parseFloat(document.getElementById('expenseAmount').value);
+
+            if (!category || isNaN(amount) || amount <= 0) {
+                alert('Please enter a category and valid amount.');
+                return;
+            }
+
+            const store = getStorage();
+            store[vehicleId] = store[vehicleId] || { fuel: [], other: [] };
             store[vehicleId].other.push({ date, category, amount });
-        }
+            saveStorage(store);
 
-        // Save back & redraw
-        saveStorage(store);
-        processExpenses();
-        updateMetrics();
-        renderDonutChart();
-        renderLineChart();
-        renderTimeline();
+            processExpenses();
+            updateMetrics();
+            renderDonutChart();
+            renderLineChart();
+            renderTimeline();
 
-        // Reset inputs
-        form.reset();
-        document.getElementById('expLogDate').value = new Date().toISOString().slice(0, 10);
-        alert('Transaction logged successfully!');
-    });
+            expenseForm.reset();
+            if (expenseDate) expenseDate.value = today;
+            alert('Expense entry logged successfully!');
+        });
+    }
 }
 
 // Set up UI filtering controls
@@ -590,21 +595,23 @@ function initFilters() {
     });
 
     const searchInput = document.getElementById('globalSearchInput');
-    searchInput.addEventListener('input', (e) => {
-        currentSearch = e.target.value;
-        renderTimeline();
-    });
+    if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+            currentSearch = e.target.value;
+            renderTimeline();
+        });
+    }
 }
 
 // DOM Setup on load
 document.addEventListener('DOMContentLoaded', () => {
     seedSampleData();
+    populateVehicleSelects();
     processExpenses();
     updateMetrics();
     renderDonutChart();
     renderLineChart();
     renderTimeline();
-    initFormToggle();
-    handleFormSubmit();
+    bindFormHandlers();
     initFilters();
 });
