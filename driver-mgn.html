@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Driver Management | TransitOps</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">T</div>
+            <div class="sidebar-title">TransitOps</div>
+        </div>
+        <nav class="nav-links">
+            <a href="index.html" class="nav-link">
+                <i class="ph ph-squares-four"></i> Dashboard
+            </a>
+            <a href="vehicle-reg.html" class="nav-link">
+                <i class="ph ph-truck"></i> Vehicle Registry
+            </a>
+            <a href="driver-mgn.html" class="nav-link active">
+                <i class="ph ph-steering-wheel"></i> Drivers
+            </a>
+            <a href="trip-mng.html" class="nav-link">
+                <i class="ph ph-map-pin-line"></i> Trips & Dispatch
+            </a>
+            <a href="maintenance.html" class="nav-link">
+                <i class="ph ph-wrench"></i> Maintenance
+            </a>
+            <a href="expense-mgn.html" class="nav-link">
+                <i class="ph ph-receipt"></i> Expenses & Fuel
+            </a>
+            <a href="report-analy.html" class="nav-link">
+                <i class="ph ph-chart-bar"></i> Reports
+            </a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div class="search-box">
+                <i class="ph ph-magnifying-glass"></i>
+                <input type="text" placeholder="Search drivers, licenses, phone...">
+            </div>
+            <div class="user-profile">
+                <div class="user-info" style="text-align: right;">
+                    <div class="name">Sarah Jenkins</div>
+                    <div class="role">Fleet Manager</div>
+                </div>
+                <div class="user-avatar">SJ</div>
+            </div>
+        </header>
+
+        <div class="dashboard-container">
+            <div class="page-header">
+                <div class="page-title">
+                    <h1>Driver Management</h1>
+                    <p>Maintain driver profiles, monitor safety scores, and update status credentials.</p>
+                </div>
+                <button class="btn-primary" id="addDriverBtn">
+                    <i class="ph ph-plus"></i> Add Driver
+                </button>
+            </div>
+
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-title">Total Active Drivers</div>
+                    <div class="metric-value">36</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-title">Available Drivers</div>
+                    <div class="metric-value" style="color: var(--secondary);">18</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-title">Currently On Trip</div>
+                    <div class="metric-value" style="color: var(--primary);">14</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-title">Suspended / Off Duty</div>
+                    <div class="metric-value" style="color: #F59E0B;">4</div>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <div class="table-header">
+                    <h2 style="font-size: 1.125rem; font-weight: 600;">Driver Directory</h2>
+                    <div>
+                        <button class="btn-secondary" style="padding: 0.5rem 1rem; font-size: 0.75rem;">
+                            <i class="ph ph-funnel"></i> Filter
+                        </button>
+                    </div>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>License Number</th>
+                            <th>Category</th>
+                            <th>License Expiry</th>
+                            <th>Contact Number</th>
+                            <th>Safety Score</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="driverTableBody">
+                        <tr>
+                            <td><strong>John Doe</strong></td>
+                            <td>DL-9827415</td>
+                            <td>Class A CDL</td>
+                            <td>2028-11-14</td>
+                            <td>+1 (555) 019-2834</td>
+                            <td><span style="font-weight: 600; color: #10B981;">94 / 100</span></td>
+                            <td><span class="status-badge available" style="background: #ECFDF5; color: #059669; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.75rem; font-weight: 500;">Available</span></td>
+                            <td>
+                                <button class="btn-secondary" style="padding: 0.25rem 0.5rem; font-size: 0.75rem;"><i class="ph ph-pencil"></i></button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <div class="modal-overlay" id="driverModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Register New Driver</h2>
+                <button class="modal-close" id="closeModalBtn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="driverForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Full Name *</label>
+                            <input type="text" class="form-control" placeholder="e.g., Alex Morgan" required>
+                        </div>
+                        <div class="form-group">
+                            <label>License Number *</label>
+                            <input type="text" class="form-control" placeholder="e.g., DL-1234567" required>
+                        </div>
+                        <div class="form-group">
+                            <label>License Category *</label>
+                            <select class="form-control" required>
+                                <option value="">Select category...</option>
+                                <option value="Class A">Class A CDL</option>
+                                <option value="Class B">Class B CDL</option>
+                                <option value="Class C">Class C Standard</option>
+                                <option value="Special Heavy">Special Heavy Vehicle</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>License Expiry Date *</label>
+                            <input type="date" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Contact Number *</label>
+                            <input type="tel" class="form-control" placeholder="e.g., +1 234-567-8900" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Initial Safety Score (0-100)</label>
+                            <input type="number" class="form-control" min="0" max="100" placeholder="100" value="100">
+                        </div>
+                        <div class="form-group full-width">
+                            <label>Initial Status</label>
+                            <select class="form-control">
+                                <option value="Available">Available</option>
+                                <option value="On Trip">On Trip</option>
+                                <option value="Off Duty">Off Duty</option>
+                                <option value="Suspended">Suspended</option>
+                            </select>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" id="cancelModalBtn">Cancel</button>
+                <button class="btn-primary" type="submit" form="driverForm">Save Driver</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const modal = document.getElementById('driverModal');
+        const openBtn = document.getElementById('addDriverBtn');
+        const closeBtn = document.getElementById('closeModalBtn');
+        const cancelBtn = document.getElementById('cancelModalBtn');
+
+        openBtn.addEventListener('click', () => modal.style.display = 'flex');
+        [closeBtn, cancelBtn].forEach(btn => btn.addEventListener('click', () => modal.style.display = 'none'));
+    </script>
+</body>
+
+</html>
