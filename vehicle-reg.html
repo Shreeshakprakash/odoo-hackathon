@@ -210,7 +210,9 @@
         <div class="drawer">
             <div class="drawer-header">
                 <div>
-                    <h2 id="viewMainModel" style="margin-bottom: 0.25rem; font-size: 1.5rem; font-weight: 700; color: var(--text-primary);">-</h2>
+                    <h2 id="viewMainModel"
+                        style="margin-bottom: 0.25rem; font-size: 1.5rem; font-weight: 700; color: var(--text-primary);">
+                        -</h2>
                     <div style="display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap;">
                         <span id="viewRegNumberTitle" style="color: var(--text-secondary); font-weight: 500;">-</span>
                         <span style="color: var(--border);">|</span>
@@ -222,11 +224,13 @@
                 <button class="modal-close" id="closeViewModalBtn">&times;</button>
             </div>
             <div class="drawer-body">
-                
+
                 <!-- Load Capacity Utilization Box -->
                 <div id="capacitySection" style="margin-bottom: 1.5rem;">
-                    <h4 style="font-size: 1rem; font-weight: 600; margin-bottom: 0.75rem; color: var(--text-primary);">Load Capacity Utilization</h4>
-                    <div id="capacityCard" style="background-color: var(--background); padding: 1.25rem; border-radius: var(--radius-md); border: 1px solid var(--border);">
+                    <h4 style="font-size: 1rem; font-weight: 600; margin-bottom: 0.75rem; color: var(--text-primary);">
+                        Load Capacity Utilization</h4>
+                    <div id="capacityCard"
+                        style="background-color: var(--background); padding: 1.25rem; border-radius: var(--radius-md); border: 1px solid var(--border);">
                         <div style="display: flex; justify-content: space-between; margin-bottom: 0.25rem;">
                             <span id="utilizationPercent" style="font-weight: 700; font-size: 1.125rem;">-</span>
                             <span id="utilizationLabel" style="font-size: 0.875rem; font-weight: 500;">-</span>
@@ -234,7 +238,8 @@
                         <div class="progress-container">
                             <div id="capacityProgressBar" class="progress-bar progress-normal" style="width: 0%;"></div>
                         </div>
-                        <div style="display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--text-secondary); margin-top: 0.5rem;">
+                        <div
+                            style="display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--text-secondary); margin-top: 0.5rem;">
                             <span id="loadText">-</span>
                             <span id="remainingLoadText">-</span>
                         </div>
@@ -243,8 +248,10 @@
 
                 <!-- Current Trip Section (Hidden by Default) -->
                 <div id="currentTripSection" style="margin-bottom: 1.5rem; display: none;">
-                    <h4 style="font-size: 1rem; font-weight: 600; margin-bottom: 0.75rem; color: var(--text-primary);">Current Trip</h4>
-                    <div style="background-color: var(--background); padding: 1rem; border-radius: var(--radius-md); border: 1px solid var(--border); display: grid; gap: 0.75rem; font-size: 0.875rem;">
+                    <h4 style="font-size: 1rem; font-weight: 600; margin-bottom: 0.75rem; color: var(--text-primary);">
+                        Current Trip</h4>
+                    <div
+                        style="background-color: var(--background); padding: 1rem; border-radius: var(--radius-md); border: 1px solid var(--border); display: grid; gap: 0.75rem; font-size: 0.875rem;">
                         <div style="display: flex; justify-content: space-between;">
                             <span style="color: var(--text-secondary);">Source</span>
                             <span id="tripSource" style="font-weight: 500; color: var(--text-primary);">-</span>
@@ -265,12 +272,15 @@
                 </div>
 
                 <!-- Vehicle Health / Readiness Score Box -->
-                <div style="background-color: var(--background); padding: 1rem; border-radius: var(--radius-md); border: 1px solid var(--border); margin-bottom: 1.5rem;">
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+                <div
+                    style="background-color: var(--background); padding: 1rem; border-radius: var(--radius-md); border: 1px solid var(--border); margin-bottom: 1.5rem;">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
                         <span style="font-weight: 600; font-size: 1rem;">Vehicle Readiness</span>
                         <span style="font-weight: 700; font-size: 1.125rem; color: #10B981;">92 / 100 🟢</span>
                     </div>
-                    <ul style="list-style: none; padding: 0; margin: 0; font-size: 0.875rem; color: var(--text-secondary); line-height: 1.6;">
+                    <ul
+                        style="list-style: none; padding: 0; margin: 0; font-size: 0.875rem; color: var(--text-secondary); line-height: 1.6;">
                         <li><span style="color: #10B981; font-weight: 600;">✓</span> Available</li>
                         <li><span style="color: #10B981; font-weight: 600;">✓</span> Documents valid</li>
                         <li><span style="color: #10B981; font-weight: 600;">✓</span> No active maintenance</li>
@@ -280,7 +290,9 @@
 
                 <!-- Vehicle Activity Timeline -->
                 <div style="margin-bottom: 1.5rem;">
-                    <h3 style="font-size: 0.875rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.05em;">Vehicle Activity</h3>
+                    <h3
+                        style="font-size: 0.875rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.05em;">
+                        Vehicle Activity</h3>
                     <div class="timeline">
                         <div class="timeline-item recent">
                             <div class="timeline-marker"></div>
@@ -349,8 +361,10 @@
 
                 <!-- Vehicle Documents Box -->
                 <div style="margin-top: 1.5rem;">
-                    <h4 style="font-size: 1rem; font-weight: 600; margin-bottom: 0.75rem; color: var(--text-primary);">Vehicle Documents</h4>
-                    <div style="background-color: var(--background); padding: 1rem; border-radius: var(--radius-md); border: 1px solid var(--border); display: grid; gap: 0.75rem; font-size: 0.875rem;">
+                    <h4 style="font-size: 1rem; font-weight: 600; margin-bottom: 0.75rem; color: var(--text-primary);">
+                        Vehicle Documents</h4>
+                    <div
+                        style="background-color: var(--background); padding: 1rem; border-radius: var(--radius-md); border: 1px solid var(--border); display: grid; gap: 0.75rem; font-size: 0.875rem;">
                         <div style="display: flex; justify-content: space-between;">
                             <span style="color: var(--text-secondary);">Insurance</span>
                             <span style="font-weight: 500; color: #10B981;">Valid</span>
@@ -373,46 +387,46 @@
         </div>
     </div>
 
-            <!-- Expenses & Fuel Modal -->
-            <div class="modal-overlay" id="expenseModal">
-                <div class="modal">
-                    <div class="modal-header">
-                        <h2>Fuel & Expenses — <span id="expenseVehicleId"></span></h2>
-                        <button class="modal-close" id="closeExpenseModalBtn">&times;</button>
+    <!-- Expenses & Fuel Modal -->
+    <div class="modal-overlay" id="expenseModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Fuel & Expenses — <span id="expenseVehicleId"></span></h2>
+                <button class="modal-close" id="closeExpenseModalBtn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Add Fuel Log</label>
+                        <input type="date" id="fuelDate">
+                        <input type="number" id="fuelLiters" placeholder="Liters" step="0.01">
+                        <input type="number" id="fuelCost" placeholder="Cost ($)" step="0.01">
+                        <button class="btn-primary" id="addFuelBtn">Add Fuel</button>
                     </div>
-                    <div class="modal-body">
-                        <div class="form-grid">
-                            <div class="form-group">
-                                <label>Add Fuel Log</label>
-                                <input type="date" id="fuelDate">
-                                <input type="number" id="fuelLiters" placeholder="Liters" step="0.01">
-                                <input type="number" id="fuelCost" placeholder="Cost ($)" step="0.01">
-                                <button class="btn-primary" id="addFuelBtn">Add Fuel</button>
-                            </div>
-                            <div class="form-group">
-                                <label>Add Expense</label>
-                                <input type="date" id="expDate">
-                                <input type="text" id="expCategory" placeholder="Category (e.g., Toll, Maintenance)">
-                                <input type="number" id="expAmount" placeholder="Amount ($)" step="0.01">
-                                <button class="btn-primary" id="addExpenseBtn">Add Expense</button>
-                            </div>
-                            <div class="form-group full-width" style="margin-top:1rem;">
-                                <h3>Summary</h3>
-                                <div>Total Fuel Cost: $<span id="totalFuelCost">0.00</span></div>
-                                <div>Total Maintenance/Other: $<span id="totalOtherCost">0.00</span></div>
-                                <div><strong>Total Operational Cost:</strong> $<span id="totalOperational">0.00</span></div>
-                            </div>
-                            <div class="form-group full-width" style="margin-top:1rem;">
-                                <h3>Recent Entries</h3>
-                                <div id="entriesList"></div>
-                            </div>
-                        </div>
+                    <div class="form-group">
+                        <label>Add Expense</label>
+                        <input type="date" id="expDate">
+                        <input type="text" id="expCategory" placeholder="Category (e.g., Toll, Maintenance)">
+                        <input type="number" id="expAmount" placeholder="Amount ($)" step="0.01">
+                        <button class="btn-primary" id="addExpenseBtn">Add Expense</button>
                     </div>
-                    <div class="modal-footer">
-                        <button class="btn-secondary" id="closeExpenseFooterBtn">Close</button>
+                    <div class="form-group full-width" style="margin-top:1rem;">
+                        <h3>Summary</h3>
+                        <div>Total Fuel Cost: $<span id="totalFuelCost">0.00</span></div>
+                        <div>Total Maintenance/Other: $<span id="totalOtherCost">0.00</span></div>
+                        <div><strong>Total Operational Cost:</strong> $<span id="totalOperational">0.00</span></div>
+                    </div>
+                    <div class="form-group full-width" style="margin-top:1rem;">
+                        <h3>Recent Entries</h3>
+                        <div id="entriesList"></div>
                     </div>
                 </div>
             </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" id="closeExpenseFooterBtn">Close</button>
+            </div>
+        </div>
+    </div>
 
     <script src="js/vehicle-reg.js"></script>
 </body>
