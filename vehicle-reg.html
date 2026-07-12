@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Vehicle Registry | TransitOps</title>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/vehicle-reg.css">
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
 </head>
 
@@ -46,12 +46,20 @@
     <main class="main-content">
         <!-- Top Navigation -->
         <header class="topbar">
-            <div class="search-box">
-                <i class="ph ph-magnifying-glass"></i>
-                <input type="text" placeholder="Search vehicles, plates...">
+            <div class="topbar-left">
+                <button id="mobileMenuBtn" class="btn-icon mobile-menu-btn">
+                    <i class="ph ph-list" style="font-size: 1.5rem;"></i>
+                </button>
+                <div class="search-box">
+                    <i class="ph ph-magnifying-glass"></i>
+                    <input type="text" id="searchInput" placeholder="Search vehicles, plates...">
+                </div>
             </div>
             <div class="user-profile">
-                <div class="user-info" style="text-align: right;">
+                <button id="themeToggleBtn" class="btn-icon theme-toggle" title="Toggle Dark Mode">
+                    <i class="ph ph-moon" style="font-size: 1.25rem;"></i>
+                </button>
+                <div class="user-info">
                     <div class="name">Sarah Jenkins</div>
                     <div class="role">Fleet Manager</div>
                 </div>
@@ -96,9 +104,16 @@
                 <div class="table-header">
                     <h2 style="font-size: 1.125rem; font-weight: 600;">Fleet Directory</h2>
                     <div>
-                        <button class="btn-secondary" style="padding: 0.5rem 1rem; font-size: 0.75rem;">
-                            <i class="ph ph-funnel"></i> Filter
-                        </button>
+                        <div class="custom-dropdown" id="statusFilterDropdown">
+                            <div class="dropdown-selected" id="dropdownSelected">All Statuses</div>
+                            <ul class="dropdown-options" id="dropdownOptions">
+                                <li data-value="All" class="active">All Statuses</li>
+                                <li data-value="Available">Available</li>
+                                <li data-value="On Trip">On Trip</li>
+                                <li data-value="In Shop">In Shop</li>
+                                <li data-value="Retired">Retired</li>
+                            </ul>
+                        </div>
                     </div>
                 </div>
                 <table>
@@ -122,27 +137,31 @@
         </div>
     </main>
 
-    <!-- Add Vehicle Modal -->
+    <!-- Add/Edit Vehicle Modal -->
     <div class="modal-overlay" id="vehicleModal">
         <div class="modal">
             <div class="modal-header">
-                <h2>Register New Vehicle</h2>
+                <h2 id="modalTitle">Register New Vehicle</h2>
                 <button class="modal-close" id="closeModalBtn">&times;</button>
             </div>
             <div class="modal-body">
                 <form id="vehicleForm">
+                    <!-- Hidden ID for edit mode -->
+                    <input type="hidden" id="editVehicleId">
                     <div class="form-grid">
                         <div class="form-group">
                             <label>Registration Number *</label>
-                            <input type="text" class="form-control" placeholder="e.g., ABC-1234" required>
+                            <input type="text" id="regNumber" class="form-control" placeholder="e.g., ABC-1234"
+                                required>
                         </div>
                         <div class="form-group">
                             <label>Vehicle Name / Model *</label>
-                            <input type="text" class="form-control" placeholder="e.g., Ford Transit 350" required>
+                            <input type="text" id="vehModel" class="form-control" placeholder="e.g., Ford Transit 350"
+                                required>
                         </div>
                         <div class="form-group">
                             <label>Vehicle Type *</label>
-                            <select class="form-control" required>
+                            <select id="vehType" class="form-control" required>
                                 <option value="">Select type...</option>
                                 <option value="Van">Cargo Van</option>
                                 <option value="Truck">Heavy Truck</option>
@@ -152,22 +171,24 @@
                         </div>
                         <div class="form-group">
                             <label>Max Load Capacity (kg) *</label>
-                            <input type="number" class="form-control" placeholder="e.g., 2000" required>
+                            <input type="number" id="vehCapacity" class="form-control" placeholder="e.g., 2000"
+                                required>
                         </div>
                         <div class="form-group">
                             <label>Current Odometer (km)</label>
-                            <input type="number" class="form-control" placeholder="0">
+                            <input type="number" id="vehOdometer" class="form-control" placeholder="0">
                         </div>
                         <div class="form-group">
                             <label>Acquisition Cost ($)</label>
-                            <input type="number" class="form-control" placeholder="e.g., 45000">
+                            <input type="number" id="vehCost" class="form-control" placeholder="e.g., 45000">
                         </div>
                         <div class="form-group full-width">
                             <label>Initial Status</label>
-                            <select class="form-control">
+                            <select id="vehStatus" class="form-control">
                                 <option value="Available">Available</option>
                                 <option value="On Trip">On Trip</option>
                                 <option value="In Shop">In Shop</option>
+                                <option value="Retired">Retired</option>
                             </select>
                         </div>
                     </div>
@@ -175,7 +196,54 @@
             </div>
             <div class="modal-footer">
                 <button class="btn-secondary" id="cancelModalBtn">Cancel</button>
-                <button class="btn-primary" type="submit" form="vehicleForm">Save Vehicle</button>
+                <button class="btn-primary" type="submit" form="vehicleForm" id="saveVehicleBtn">Save Vehicle</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- View Details Modal -->
+    <div class="modal-overlay" id="viewModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Vehicle Details</h2>
+                <button class="modal-close" id="closeViewModalBtn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Registration Number</label>
+                        <div id="viewRegNumber" style="font-weight: 600; padding-top: 0.25rem;">-</div>
+                    </div>
+                    <div class="form-group">
+                        <label>Vehicle Model</label>
+                        <div id="viewModel" style="font-weight: 600; padding-top: 0.25rem;">-</div>
+                    </div>
+                    <div class="form-group">
+                        <label>Type</label>
+                        <div id="viewType" style="padding-top: 0.25rem;">-</div>
+                    </div>
+                    <div class="form-group">
+                        <label>Max Capacity</label>
+                        <div id="viewCapacity" style="padding-top: 0.25rem;">-</div>
+                    </div>
+                    <div class="form-group">
+                        <label>Odometer</label>
+                        <div id="viewOdometer" style="padding-top: 0.25rem;">-</div>
+                    </div>
+                    <div class="form-group">
+                        <label>Acquisition Cost</label>
+                        <div id="viewCost" style="padding-top: 0.25rem;">-</div>
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Current Status</label>
+                        <div style="padding-top: 0.25rem;">
+                            <span id="viewStatus" class="badge badge-available">Available</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-primary" id="doneViewModalBtn">Done</button>
             </div>
         </div>
     </div>
